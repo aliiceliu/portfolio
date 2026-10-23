@@ -74,7 +74,7 @@
         flex: none;
         align-items: center;
         gap: 10px;
-        width: 114px;
+        width: 124px;
         min-height: 32px;
         padding: 8px 10px;
         box-sizing: border-box;
@@ -103,7 +103,9 @@
        * (narrow windows, tablets, phones) it collapses to a small strip of dots on the left
        * edge that shows reading progress; tapping it opens a drawer with the section list.
        */
-      .case-study-local-nav__label { min-width: 0; }
+      /* The current link turns bold; each label reserves its bold width up front so it never re-wraps. */
+      .case-study-local-nav__label { display: inline-grid; min-width: 0; }
+      .case-study-local-nav__label::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
       .case-study-local-nav__rail { display: none; }
       .case-study-local-nav[data-mode="drawer"] {
         top: 50% !important;
@@ -260,6 +262,7 @@
       const text = document.createElement("span");
       text.className = "case-study-local-nav__label";
       text.textContent = label;
+      text.dataset.text = label;
       link.append(dot, text);
       linkList.append(link);
       return link;
@@ -364,9 +367,20 @@
       link.style.setProperty("font-weight", isCurrent ? "700" : "500", "important");
     }
 
-    // The full labeled list when it clears the content column by 24px; the dots + drawer otherwise.
+    // The full labeled list when it clears the content by 24px; the dots + drawer otherwise. "Content" is
+    // the text and media inside the sections, not the section boxes, which start well left of the text.
+    function contentLeftEdge() {
+      let left = Infinity;
+      for (const item of items) {
+        for (const el of item.target.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, img, video")) {
+          const r = el.getBoundingClientRect();
+          if (r.width && r.height && r.left < left) left = r.left;
+        }
+      }
+      return Number.isFinite(left) ? left : Math.min(...items.map((item) => item.target.getBoundingClientRect().left));
+    }
     function updateLayout() {
-      const contentLeft = Math.min(...items.map((item) => item.target.getBoundingClientRect().left));
+      const contentLeft = contentLeftEdge();
       nav.dataset.mode = "full";
       const linksRight = Math.max(...links.map((link) => link.getBoundingClientRect().right));
       if (linksRight + 24 > contentLeft) nav.dataset.mode = "drawer";
