@@ -1,5 +1,5 @@
 /*
- * Microinteractions in the "maker's scrapbook" spirit: a pencil cursor on paper and click stamps.
+ * Microinteractions in the "maker's scrapbook" spirit: a pencil cursor on paper and the About-page Smiskis.
  * Behavior lives in assets/js/delight.js. Nothing here changes layout or blocks interaction.
  */
 
@@ -34,7 +34,7 @@ html .framer-marxX.framer-1ncmozy { cursor: auto; }
 .framer-WlvoJ { display: none !important; }
 
 /* ---------- Smiskis on the About cards ----------
- * delight.js moves the drawing with the mouse; it sits above the page and click stamps, below the
+ * delight.js moves the drawing with the mouse; it sits above the page, below the
  * nav and the cat chat, and never takes the pointer.
  */
 .smiski-cursor {
@@ -52,37 +52,3 @@ html .framer-marxX.framer-1ncmozy { cursor: auto; }
 .smiski-cursor.is-visible { opacity: 1; }
 .smiski-hover,
 .smiski-hover * { cursor: none !important; }
-
-/* ---------- Click stamps ---------- */
-
-.stamp-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 2147482900; /* above page content, below the nav, menus and the cat chat */
-  overflow: hidden;
-  pointer-events: none;
-}
-.stamp {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  /* Die-cut sticker edge, matching the sticker sheet on the home page. */
-  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(0 2px 3px rgba(0, 0, 0, .25));
-  animation: stamp-pop 1.5s cubic-bezier(.2, .8, .2, 1) forwards;
-}
-.stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
-@keyframes stamp-pop {
-  0% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(.35); }
-  16% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(1.15); }
-  28% { transform: rotate(var(--stamp-rot)) scale(1); }
-  70% { opacity: 1; transform: rotate(var(--stamp-rot)) scale(1) translateY(0); }
-  100% { opacity: 0; transform: rotate(var(--stamp-rot)) scale(.92) translateY(-10px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .stamp { animation-name: stamp-fade; }
-  @keyframes stamp-fade {
-    0%, 60% { opacity: 1; transform: rotate(var(--stamp-rot)); }
-    100% { opacity: 0; transform: rotate(var(--stamp-rot)); }
-  }
-}
