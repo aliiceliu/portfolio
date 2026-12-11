@@ -1,5 +1,5 @@
-// Case-study "modern" type preview (Rhythm-style scale in Switzer). Off unless asked for:
-//   ?preview=1  turns it on (remembered for this browser tab), ?preview=0 turns it off.
+// Case-study "modern" type (Rhythm-style scale in Switzer). On by default:
+//   ?preview=0 shows the old look (remembered for this browser tab), ?preview=1 turns it back on.
 // While on, <html> gets the class cs-modern and every Framer text block gets data-cs-role
 // (title, eyebrow, sub, body, num, stat, caption, small), read from the font and size Framer
 // gave it. assets/css/case-study-modern.css styles those roles. Framer re-renders text when the
@@ -8,13 +8,13 @@
   const KEY = "cs-modern-preview";
   const params = new URLSearchParams(location.search);
   try {
-    if (params.get("preview") === "1") sessionStorage.setItem(KEY, "1");
-    if (params.get("preview") === "0") sessionStorage.removeItem(KEY);
+    if (params.get("preview") === "0") sessionStorage.setItem(KEY, "0");
+    if (params.get("preview") === "1") sessionStorage.removeItem(KEY);
   } catch {
     // Storage blocked: the URL parameter still works for this page view.
   }
-  let on = params.get("preview") === "1";
-  try { on = on || sessionStorage.getItem(KEY) === "1"; } catch {}
+  let on = params.get("preview") !== "0";
+  try { on = on && sessionStorage.getItem(KEY) !== "0"; } catch {}
   if (!on) return;
   document.documentElement.classList.add("cs-modern");
 

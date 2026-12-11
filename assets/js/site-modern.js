@@ -1,6 +1,6 @@
-// Site-wide "modern" preview: fonts on every page; bottom blur and grain on the case studies. Off unless asked for:
-//   ?preview=1 turns it on (remembered for this browser tab), ?preview=0 turns it off.
-// Shares the switch with case-study-modern.js, so one ?preview=1 covers every page.
+// Site-wide "modern" look: fonts on every page; bottom blur and grain on the case studies. On by default:
+//   ?preview=0 shows the old look (remembered for this browser tab), ?preview=1 turns the new look back on.
+// Shares the switch with case-study-modern.js, so one ?preview=0 covers every page.
 // While on: <html> gets the class cs-modern (styled by assets/css/site-modern.css), the blur band
 // and grain layer are added, and any text still rendering in Poppins or Playfair gets
 // data-site-font so the stylesheet can switch it to Switzer.
@@ -8,13 +8,13 @@
   const KEY = "cs-modern-preview";
   const params = new URLSearchParams(location.search);
   try {
-    if (params.get("preview") === "1") sessionStorage.setItem(KEY, "1");
-    if (params.get("preview") === "0") sessionStorage.removeItem(KEY);
+    if (params.get("preview") === "0") sessionStorage.setItem(KEY, "0");
+    if (params.get("preview") === "1") sessionStorage.removeItem(KEY);
   } catch {
     // Storage blocked: the URL parameter still works for this page view.
   }
-  let on = params.get("preview") === "1";
-  try { on = on || sessionStorage.getItem(KEY) === "1"; } catch {}
+  let on = params.get("preview") !== "0";
+  try { on = on && sessionStorage.getItem(KEY) !== "0"; } catch {}
   if (!on) return;
   document.documentElement.classList.add("cs-modern");
 
