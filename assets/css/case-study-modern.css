@@ -192,3 +192,12 @@ html.cs-modern .framer-mu8mU :is(.framer-1i4ao67, .framer-1iywg81) [data-cs-role
   --framer-font-weight: 600 !important;
   font-weight: 600 !important;
 }
+
+/* Body paragraphs that use Framer's text preset (no font selector, so they get no data-cs-role):
+   give their bold the same Medium, near-black emphasis as the rest. */
+html.cs-modern :is(.framer-Jaj3L, .framer-mu8mU, .framer-7AIo1) p.framer-styles-preset-ox056n strong {
+  --framer-font-weight-bold: 500 !important;
+  font-weight: 500 !important;
+  --framer-text-color: var(--cs-ink) !important;
+  color: var(--cs-ink) !important;
+}

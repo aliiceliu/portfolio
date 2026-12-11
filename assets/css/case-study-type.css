@@ -465,35 +465,35 @@ p.framer-text.framer-styles-preset-ox056n {
 html.cs-modern .framer-Jaj3L .cs-block .cs-next__body strong { font-weight: 500; color: var(--cs-ink); }
 
 /* Label | statement rows (pain points, principles). The label column matches the accordions'. */
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-rows { list-style: none; margin: var(--cs-gap-visual, 32px) 0 0; padding: 0; }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row {
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-rows { list-style: none; margin: var(--cs-gap-visual, 32px) 0 0; padding: 0; }
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row {
   display: grid;
   grid-template-columns: var(--cs-acc-label-col, 136px) 1fr;
   align-items: baseline;
   padding: 24px 0;
   border-top: 1px solid var(--cs-line);
 }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row:last-child { border-bottom: 1px solid var(--cs-line); }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__label {
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row:last-child { border-bottom: 1px solid var(--cs-line); }
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__label {
   font: 500 11px/1.5 var(--cs-sans);
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--cs-link);
 }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__text {
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__text {
   margin: 0;
   font: 500 16px/1.6 var(--cs-sans);
   color: var(--cs-ink);
 }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__desc { font-weight: 400; color: var(--cs-ink-2); }
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__desc::before { content: " · "; }
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__desc { font-weight: 400; color: var(--cs-ink-2); }
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__desc::before { content: " · "; }
 @media (max-width: 809.98px) {
-  :is(.framer-Jaj3L, .framer-7AIo1) .cs-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
-  :is(.framer-Jaj3L, .framer-7AIo1) .cs-row__text { font-size: 15px; }
+  :is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+  :is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__text { font-size: 15px; }
 }
 
 /* Rows with a title and a description under it (pain points), like Rhythm's option rows */
-:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__sub {
+:is(.framer-Jaj3L, .framer-7AIo1, .framer-mu8mU) .cs-row__sub {
   margin: 8px 0 0;
   font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
   color: var(--cs-ink-2);
@@ -519,8 +519,8 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 .framer-Jaj3L .cs-block--attached .cs-callout { margin-top: 0; }
 
 /* Pain points: click a row to show its description (native <details>) */
-.framer-Jaj3L .cs-row--acc { display: block; padding: 0; }
-.framer-Jaj3L .cs-pp__summary {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-row--acc { display: block; padding: 0; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary {
   display: grid;
   grid-template-columns: var(--cs-acc-label-col, 136px) minmax(0, 1fr) auto;
   align-items: baseline;
@@ -528,16 +528,16 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
   cursor: pointer;
   list-style: none;
 }
-.framer-Jaj3L .cs-pp__summary::-webkit-details-marker { display: none; }
-.framer-Jaj3L .cs-pp__summary .cs-row__text { display: block; }
-.framer-Jaj3L .cs-pp__summary:hover .cs-row__text { color: var(--cs-link); }
-.framer-Jaj3L .cs-pp__summary:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 4px; border-radius: 6px; }
-.framer-Jaj3L .cs-pp__chev {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary::-webkit-details-marker { display: none; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary .cs-row__text { display: block; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary:hover .cs-row__text { color: var(--cs-link); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 4px; border-radius: 6px; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__chev {
   display: inline-flex;
   margin-left: 24px;
   color: var(--cs-link);
 }
-.framer-Jaj3L .cs-pp__chev::after {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__chev::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -546,15 +546,15 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
   transform: translateY(-2px) rotate(45deg);
   transition: transform 0.2s ease;
 }
-.framer-Jaj3L .cs-pp[open] > .cs-pp__summary { padding-bottom: 0; }
-.framer-Jaj3L .cs-pp[open] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(1px) rotate(-135deg); }
-.framer-Jaj3L .cs-pp__body { margin: 8px 0 0 var(--cs-acc-label-col, 136px); padding: 0 40px 24px 0; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp[open] > .cs-pp__summary { padding-bottom: 0; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp[open] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(1px) rotate(-135deg); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__body { margin: 8px 0 0 var(--cs-acc-label-col, 136px); padding: 0 40px 24px 0; }
 @media (max-width: 809.98px) {
-  .framer-Jaj3L .cs-pp__summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 20px 0; }
-  .framer-Jaj3L .cs-pp__summary .cs-row__label { grid-column: 1; }
-  .framer-Jaj3L .cs-pp__summary .cs-row__text { grid-column: 1; }
-  .framer-Jaj3L .cs-pp__chev { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-left: 16px; }
-  .framer-Jaj3L .cs-pp__body { margin-left: 0; padding: 0 0 20px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 20px 0; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary .cs-row__label { grid-column: 1; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__summary .cs-row__text { grid-column: 1; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__chev { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-left: 16px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-pp__body { margin-left: 0; padding: 0 0 20px; }
 }
 /* The Challenge ends with 96px of space (64px on phones); pull the question up to the usual image gap */
 .framer-Jaj3L .cs-block--attached { margin-top: calc(var(--cs-gap-visual) - 96px); }
@@ -642,15 +642,181 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 /* Reflection intro paragraph now lives on as learning 01 */
 .framer-mu8mU .framer-1lewn6p { display: none !important; }
 
-/* The divider above "Next project" stops short of the screen edges (85% wide, centered) */
+/* The divider above "Next project" lines up with the text column (90% wide, at most 864px, centered) */
 :is(.framer-Jaj3L #uds-where-are-we-now-1, .framer-mu8mU #questionnaire-reflections-2, .framer-mu8mU #questionnaire-reflections-1, .framer-7AIo1 #questionnaire-reflections-1)::after {
-  left: 7.5% !important;
-  right: 7.5% !important;
+  left: max(5%, calc((100% - 864px) / 2)) !important;
+  right: max(5%, calc((100% - 864px) / 2)) !important;
   width: auto !important;
 }
 
 /* Accordions: the chevron turns on the same soft ease as the open/close (assets/js/smooth-details.js) */
 :is(.cs-acc__toggle, .cs-pp__chev)::after { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .cs-acc[open][data-cs-closing] > .cs-acc__summary .cs-acc__toggle::after,
-.framer-Jaj3L .cs-pp[open][data-cs-closing] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(-2px) rotate(45deg); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-pp[open][data-cs-closing] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(-2px) rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { :is(.cs-acc__toggle, .cs-pp__chev)::after { transition: none; } }
+
+/* Questionnaire: "Key pain points" under "In practice, it was anything but…" (same rows as UDS) */
+.framer-mu8mU .cs-qpp { align-self: stretch; width: 100%; margin: 8px 0 var(--cs-gap-visual, 32px); }
+.framer-mu8mU .cs-qpp__label {
+  margin: 0;
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+.framer-mu8mU .cs-qpp .cs-rows { margin-top: 16px; }
+@media (max-width: 809.98px) { .framer-mu8mU .cs-qpp .cs-row__sub { font-size: 14px; } }
+
+/* Questionnaire: one-line summary at the top of each Explorations view */
+.framer-mu8mU .cs-exp-desc {
+  align-self: stretch;
+  width: 100%;
+  margin: 0 0 16px;
+  font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
+  color: var(--cs-ink-2);
+}
+.framer-mu8mU .cs-exp-desc strong { font-weight: 500; color: var(--cs-ink); }
+@media (max-width: 809.98px) { .framer-mu8mU .cs-exp-desc { font-size: 14px; } }
+
+/* UDS component feedback quotes (pulled out of the paragraph) */
+.framer-Jaj3L .cs-quote {
+  margin: 4px 0; padding: 20px 0 0;
+  border-top: 1px solid var(--cs-line);
+  width: 100%; align-self: stretch;
+}
+.framer-Jaj3L .cs-quote blockquote {
+  margin: 0;
+  font: italic 400 17px/1.6 var(--cs-sans);
+  color: var(--cs-ink-2);
+}
+.framer-Jaj3L .cs-quote figcaption {
+  margin-top: 8px;
+  font: 500 11px/1.4 var(--cs-sans);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-quote blockquote { font-size: 15px; } }
+
+/* UDS before/after slider (legacy page vs. new wireframe). Starts on "after"; drag right to reveal "before". */
+.framer-Jaj3L .cs-ba {
+  --pos: 0%;
+  position: relative; width: 100%;
+  margin-top: var(--cs-gap-visual);
+  aspect-ratio: 3520 / 1748;
+  border: 1px solid var(--cs-line); border-radius: 8px; overflow: hidden;
+  box-sizing: border-box; background: #fff;
+  user-select: none; -webkit-user-select: none; touch-action: pan-y;
+}
+.framer-Jaj3L .cs-ba__after { display: block; width: 100%; height: 100%; object-fit: cover; }
+.framer-Jaj3L .cs-ba__before {
+  position: absolute; inset: 0; background: #fff;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+.framer-Jaj3L .cs-ba__before img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.framer-Jaj3L .cs-ba__tag {
+  position: absolute; top: 12px; padding: 4px 8px; border-radius: 4px;
+  font: 500 11px/1.2 var(--cs-sans); letter-spacing: 0.08em; text-transform: uppercase;
+  color: #fff; background: rgba(20, 20, 20, 0.72); pointer-events: none;
+}
+.framer-Jaj3L .cs-ba__tag--before { left: 12px; }
+.framer-Jaj3L .cs-ba__tag--after { right: 12px; }
+.framer-Jaj3L .cs-ba__handle {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+  background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); pointer-events: none;
+}
+.framer-Jaj3L .cs-ba__knob {
+  position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 50%;
+  transform: translate(-50%, -50%); background: #fff; border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+/* At the edge, keep the whole knob on screen */
+.framer-Jaj3L .cs-ba:not([data-moved]) .cs-ba__knob,
+.framer-Jaj3L .cs-ba[style*="--pos: 0%"] .cs-ba__knob { left: 21px; }
+.framer-Jaj3L .cs-ba__knob::before, .framer-Jaj3L .cs-ba__knob::after {
+  content: ""; position: absolute; top: 50%; width: 6px; height: 6px;
+  border: solid #333; border-width: 0 0 1.5px 1.5px;
+}
+.framer-Jaj3L .cs-ba__knob::before { left: 9px; transform: translateY(-50%) rotate(45deg); }
+.framer-Jaj3L .cs-ba__knob::after { right: 9px; transform: translateY(-50%) rotate(-135deg); }
+.framer-Jaj3L .cs-ba__range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none;
+}
+.framer-Jaj3L .cs-ba__range:focus-visible ~ .cs-ba__handle .cs-ba__knob,
+.framer-Jaj3L .cs-ba:has(.cs-ba__range:focus-visible) .cs-ba__knob { outline: 2px solid var(--cs-link); outline-offset: 2px; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ba__knob { width: 32px; height: 32px; }
+  .framer-Jaj3L .cs-ba:not([data-moved]) .cs-ba__knob { left: 17px; }
+  .framer-Jaj3L .cs-ba__tag { top: 8px; font-size: 10px; padding: 3px 6px; }
+  .framer-Jaj3L .cs-ba__tag--before { left: 8px; } .framer-Jaj3L .cs-ba__tag--after { right: 8px; }
+}
+.framer-Jaj3L .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -19px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -15px; } }
+
+/* Quote pair (Rhythm-style): rule above and below, two columns split by a vertical line; stacks on phones */
+.framer-Jaj3L .cs-quotes {
+  display: grid; grid-template-columns: 1fr 1fr;
+  width: 100%; align-self: stretch; margin: 4px 0; padding: 24px 0;
+  border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line);
+  box-sizing: border-box;
+}
+.framer-Jaj3L .cs-quotes .cs-quote { border-top: 0; margin: 0; padding: 0 32px 0 0; }
+.framer-Jaj3L .cs-quotes .cs-quote + .cs-quote { padding: 0 0 0 32px; border-left: 1px solid var(--cs-line); }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-quotes { grid-template-columns: 1fr; padding: 20px 0; }
+  .framer-Jaj3L .cs-quotes .cs-quote { padding: 0; }
+  .framer-Jaj3L .cs-quotes .cs-quote + .cs-quote { padding: 20px 0 0; margin-top: 20px; border-left: 0; border-top: 1px solid var(--cs-line); }
+}
+
+/* UDS AI section: "02 · Usage guidelines in YAML" (hand-built block between 01 and 03) */
+.framer-Jaj3L .cs-aiy { width: 100%; align-self: stretch; display: flex; flex-direction: column; }
+.framer-Jaj3L .cs-aiy__head { margin: 0 0 var(--cs-gap-head, 16px); }
+.framer-Jaj3L .cs-aiy__body {
+  margin: 0 0 1em;
+  font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
+  color: var(--cs-ink-2);
+}
+.framer-Jaj3L .cs-aiy__body strong { font-weight: 500; color: var(--cs-ink); }
+.framer-Jaj3L .cs-aiy .cs-ba { margin-top: calc(var(--cs-gap-visual) - 1em); }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-aiy__body { font-size: 14px; } }
+
+/* Slider variant with HTML panels: both panels share one grid cell, so the frame fits the taller one */
+.framer-Jaj3L .cs-ba--panels { aspect-ratio: auto; display: grid; background: #f3f3f1; }
+.framer-Jaj3L .cs-ba--panels > * { grid-area: 1 / 1; }
+.framer-Jaj3L .cs-ba--panels .cs-ba__before { position: relative; inset: auto; background: #f3f3f1; }
+.framer-Jaj3L .cs-ba__panel {
+  display: flex; align-items: center; justify-content: center;
+  padding: 56px 48px 40px; box-sizing: border-box; min-height: 340px;
+}
+.framer-Jaj3L .cs-ba--panels > .cs-ba__tag, .framer-Jaj3L .cs-ba--panels > .cs-ba__handle { align-self: stretch; }
+.framer-Jaj3L .cs-ba--panels > .cs-ba__range { position: relative; }
+.framer-Jaj3L .cs-y {
+  margin: 0; width: 100%; max-width: 560px; box-sizing: border-box;
+  padding: 24px 28px; border-radius: 8px; background: #1b1d1c; overflow-x: auto;
+  font: 400 15px/1.9 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #e8e8e6;
+}
+.framer-Jaj3L .cs-y code { font: inherit; white-space: pre; }
+.framer-Jaj3L .cs-y__line { display: block; }
+.framer-Jaj3L .cs-y__k { color: #ff8a80; }
+.framer-Jaj3L .cs-y__v { color: #8fe3a5; }
+.framer-Jaj3L .cs-doc {
+  margin: 0; width: 100%; max-width: 560px; box-sizing: border-box;
+  padding: 24px 28px; border-radius: 8px; background: #fff; border: 1px solid var(--cs-line);
+  font-family: var(--cs-sans); text-align: left;
+}
+.framer-Jaj3L .cs-doc dt { font: 600 14px/1.4 var(--cs-sans); color: #1a1a1a; }
+.framer-Jaj3L .cs-doc dd { margin: 4px 0 18px; font: 400 14px/1.6 var(--cs-sans); color: #6b6b69; }
+.framer-Jaj3L .cs-doc dd:last-child { margin-bottom: 0; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ba__panel { padding: 44px 16px 20px; min-height: 0; }
+  .framer-Jaj3L .cs-y { padding: 16px; font-size: 12px; }
+  .framer-Jaj3L .cs-doc { padding: 16px; }
+  .framer-Jaj3L .cs-doc dt { font-size: 13px; }
+  .framer-Jaj3L .cs-doc dd { font-size: 12px; margin-bottom: 12px; }
+}
+/* "01 · Teaching AI our system" heading: same title → paragraph gap as 02 and 03 */
+.framer-Jaj3L .framer-erwzxa { margin-bottom: var(--cs-gap-head, 16px) !important; }
+/* Let the YAML/doc cards shrink inside the slider on very narrow phones (the code scrolls instead) */
+.framer-Jaj3L :is(.cs-y, .cs-doc) { min-width: 0; }
+.framer-Jaj3L .cs-ba--panels { grid-template-columns: minmax(0, 1fr); }
+.framer-Jaj3L .cs-ba--panels > * { min-width: 0; }
