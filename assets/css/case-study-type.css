@@ -1,0 +1,656 @@
+/* Case-study reading type.
+   Framer sets each paragraph's type inline (--framer-font-size, --framer-line-height), so these
+   rules override the style used for long-form body copy: Poppins Regular (the font-selector value
+   below), plus the shared body-text preset. Framer tags much of the body copy as <h2>, so both
+   tags are matched. Headings, labels and captions use other fonts or weights and are left alone.
+   To try other values, change the variables. */
+
+:root {
+  --cs-body-line-height: 1.75em; /* all screen sizes; blank lines between paragraphs grow with it */
+  --cs-body-size: 16px;          /* desktop only, see below */
+  --cs-page-width: 960px;        /* section cap; text, images and videos share it (content ≈ 90%) */
+}
+
+/* Page width. Each case-study section is a direct child of the page (Urban Design System:
+   .framer-Jaj3L, Questionnaire: .framer-mu8mU) and was capped at 1200px. Lowering the cap narrows
+   text and visuals together, centred, because everything inside sizes off the section. Screens
+   narrower than the cap (phones, small tablets) are unaffected. The nav bar has no id, and the
+   full-bleed Next/Previous project footer is excluded by id. */
+:is(.framer-Jaj3L, .framer-mu8mU) > div[id]:not(#uds-where-are-we-now-1, #questionnaire-reflections-2) {
+  max-width: var(--cs-page-width) !important;
+}
+
+/* Three Questionnaire videos were exported at a fixed 1080px; let them shrink with the column. */
+/* They were absolutely positioned at 1080px inside boxes with fixed heights; put them in normal
+   flow at the column width so each box takes its video's height. */
+.framer-mu8mU :is(.framer-1an7nbx-container, .framer-lr2564-container, .framer-12t4gc9-container) {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  transform: none !important;
+  width: 100% !important;
+}
+.framer-mu8mU :is(.framer-zvxh9b, .framer-1lnhyso, .framer-1osn7b9) {
+  height: auto !important;
+}
+/* Two more 16:9 video frames had fixed heights (610px, 608px) and centre their video absolutely,
+   so give them the video's shape instead. */
+.framer-mu8mU :is(.framer-pbiixc, .framer-rg7bm0) {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}
+
+/* Impact tiles: in the narrower column a label can wrap to two lines, so stretch the row to keep
+   every tile the same height (the row was centring them). Phones stack the tiles, so skip them. */
+@media (min-width: 810px) {
+  .framer-Jaj3L .framer-16g5exg,
+  .framer-mu8mU .framer-cax1fy {
+    align-items: stretch !important;
+  }
+  .framer-Jaj3L :is(.framer-1530cbj, .framer-pksqu0, .framer-1jrge27),
+  .framer-mu8mU :is(.framer-jhuond, .framer-1c6a8i2) {
+    height: auto !important; /* was min-content, which blocks the stretch */
+  }
+}
+
+:is(p, h2).framer-text[style*="RlM7UG9wcGlucy1yZWd1bGFy"],
+p.framer-text.framer-styles-preset-ox056n {
+  --framer-line-height: var(--cs-body-line-height) !important;
+}
+
+/* The hand-built "What's next?" section */
+.cs-next .cs-next__body {
+  line-height: var(--cs-body-line-height);
+}
+
+/* Desktop: body copy up from 14px. The ROLE / TEAM values share this style and grow with it. */
+@media (min-width: 1200px) {
+  :is(p, h2).framer-text[style*="RlM7UG9wcGlucy1yZWd1bGFy"][style*="--framer-font-size: 14px"],
+  :is(p, h2).framer-text[style*="RlM7UG9wcGlucy1yZWd1bGFy"][style*="--framer-font-size:14px"] {
+    --framer-font-size: var(--cs-body-size) !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Urban Design System: spacing and frames (step 1 and 2 of the "less cramped" pass).
+   Framer spaces each group with a flex gap, so these rules reset the gap of named groups.
+   Class names are the same at every breakpoint, so the rules apply at every screen size;
+   phones get smaller values through the variables.
+   --------------------------------------------------------------------------------------------- */
+.framer-Jaj3L {
+  --cs-gap-head: 16px;     /* section title → its paragraph */
+  --cs-gap-label: 16px;    /* small label → the image it names */
+  --cs-gap-visual: 32px;   /* paragraph → image */
+  --cs-gap-after: 72px;    /* image → the next paragraph or step */
+  --cs-gap-step: 96px;     /* between numbered steps */
+  --cs-surface: rgb(247, 247, 249);
+  --cs-accent: rgb(53, 88, 84);
+  --cs-frame: rgba(194, 194, 194, 0.7);
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L {
+    --cs-gap-visual: 24px;
+    --cs-gap-after: 56px;
+    --cs-gap-step: 72px;
+  }
+}
+
+/* Title → paragraph: the paragraph sits 4px or 8px under its title; add the difference. */
+.framer-Jaj3L :is(.framer-19ytaf1, .framer-ny1dxm, .framer-m6jfmv, .framer-1ggyf9, .framer-3emegz) {
+  margin-top: calc(var(--cs-gap-head) - 4px) !important;
+}
+.framer-Jaj3L :is(.framer-1lqxc4x, .framer-wuk764, .framer-908999, .framer-1mtpybf) {
+  margin-top: calc(var(--cs-gap-head) - 8px) !important;
+}
+
+/* Small label → image */
+.framer-Jaj3L :is(.framer-1r5s4md, .framer-oyq5rc, .framer-ewivbd, .framer-1snavk1, .framer-rm6ofe,
+  .framer-1r5nxp, .framer-nz2scx, .framer-1t99fwm, .framer-lomxu9) {
+  gap: var(--cs-gap-label) !important;
+}
+
+/* Paragraph → image */
+.framer-Jaj3L :is(.framer-y1gb98, .framer-17ispsa, .framer-epeio5, .framer-m4s1nj, .framer-1nbwutr,
+  .framer-13q51du, .framer-n5mkvd, .framer-cgrebc, .framer-1eu97ch, .framer-1q5qw4n, .framer-g6iouw,
+  .framer-6z0df9, .framer-cfq0y4, .framer-tnpcu6, .framer-n7tm01, .framer-14hr7la, .framer-lqwfd4,
+  .framer-1r65v19, .framer-yxtbwi) {
+  gap: var(--cs-gap-visual) !important;
+}
+/* Image → the closed "Spec sheet" / "Accessibility" row under it */
+.framer-Jaj3L :is(.framer-12lo4p8, .framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2) {
+  gap: var(--cs-gap-visual) !important;
+}
+
+/* Image → whatever follows */
+.framer-Jaj3L :is(.framer-1qcl34u, .framer-8k3yli) {
+  gap: var(--cs-gap-after) !important;
+}
+.framer-Jaj3L :is(.framer-18nk80k, .framer-ukd0jv) {
+  gap: var(--cs-gap-step) !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Urban Design System accordions. The page code wraps the Accessibility, Grids, Spacing, Icons and
+   four Spec Sheet blocks in <details class="cs-acc">. The <summary> row has a small label (left
+   column), a title, a one-line description, and a green "Show ⌄" / "Hide ⌃" link on the right.
+   The whole row is the control: click, Enter or Space; screen readers announce it as expandable
+   (the Show/Hide words are aria-hidden, since the state is announced already). All start closed.
+   Open, the text and image line up under the title.
+   --------------------------------------------------------------------------------------------- */
+:root {
+  --cs-ink: #1a1a1a;                 /* titles */
+  --cs-ink-2: #6b6b69;               /* body, labels: 5.3:1 on white */
+  --cs-line: rgba(0, 0, 0, 0.1);
+  --cs-link: #355854;                /* project green: 7.6:1 on white */
+  --cs-surface-soft: #f7f7f7;
+  --cs-sans: Poppins, sans-serif;    /* the preview switches this to Switzer */
+}
+:root[data-theme="dark"] {
+  --cs-ink: var(--c-text);
+  --cs-ink-2: var(--c-text-2);
+  --cs-line: var(--c-border);
+  --cs-link: #9fd3c7;
+  --cs-surface-soft: var(--c-surface);
+}
+.framer-Jaj3L { --cs-acc-label-col: 136px; }
+.cs-acc {
+  align-self: stretch;
+  width: 100%;
+  flex: none;
+  border-top: 1px solid var(--cs-line);
+  border-bottom: 1px solid var(--cs-line);
+}
+.cs-acc__summary {
+  display: block;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.cs-acc__summary::-webkit-details-marker { display: none; }
+.cs-acc__head {
+  display: grid;
+  grid-template-columns: var(--cs-acc-label-col) minmax(0, 1fr) auto;
+  align-items: baseline;
+}
+.cs-acc__label {
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+.cs-acc__text { display: block; }
+.cs-acc__title {
+  display: block;
+  font: 500 16px/1.5 var(--cs-sans);
+  color: var(--cs-ink);
+}
+.cs-acc__desc {
+  display: block;
+  margin-top: 2px;
+  font: 400 14px/1.6 var(--cs-sans);
+  color: var(--cs-ink-2);
+}
+.cs-acc__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 24px;
+  font: 500 14px/1.5 var(--cs-sans);
+  color: var(--cs-link);
+  white-space: nowrap;
+}
+.cs-acc__toggle::after {             /* thin chevron, turns when open */
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.cs-acc[open] > .cs-acc__summary .cs-acc__toggle::after { transform: translateY(1px) rotate(-135deg); }
+/* Chevron only: the Show/Hide words stay in the page code but are not shown. */
+.cs-acc__show,
+.cs-acc__hidetxt { display: none; }
+.cs-acc__summary:hover .cs-acc__title { color: var(--cs-link); }
+.cs-acc__summary:focus-visible {
+  outline: 2px solid var(--cs-link);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.cs-acc[open] > .cs-acc__summary { padding-bottom: 16px; }
+/* Open content uses the full column, so text and images keep the page's edges. */
+.framer-Jaj3L .cs-acc > div {
+  width: 100% !important;
+  padding-bottom: 32px;
+}
+/* ...but its text lines up under the row title; images stay full width. Text inside a framed
+   image box (captions) is left alone. */
+.framer-Jaj3L .cs-acc > div [data-framer-component-type="RichTextContainer"]:not([data-border="true"] *) {
+  margin-left: var(--cs-acc-label-col) !important;
+  width: calc(100% - var(--cs-acc-label-col)) !important;
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-acc > div [data-framer-component-type="RichTextContainer"]:not([data-border="true"] *) {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+/* The summary repeats the block's own label, so hide the label inside. */
+.framer-Jaj3L .cs-acc :is(.framer-m15kci, .framer-1tidrzy, .framer-1169b4b,
+  .framer-1oua6bt, .framer-1ajuhdz, .framer-11ori0l, .framer-1uivsj5) {
+  display: none !important;
+}
+/* Grids, Spacing and Icons sit in a row: one shared line between them, not a gap and two lines. */
+.framer-Jaj3L .framer-yxtbwi + .cs-acc,
+.framer-Jaj3L .cs-acc + .cs-acc {
+  margin-top: calc(-1 * var(--cs-gap-after) - 1px);
+}
+/* Foundation rows 01 Colors and 02 Typography wrap blocks whose old headings ("01 Colors: Familiar
+   but Accessible", ...) now live in the row, so hide them. Grids, Spacing and Icons (03-05) are rows
+   of their own; the old "03 Grid, Spacing, and Icons" heading and intro line above them are hidden. */
+.framer-Jaj3L .cs-acc--section :is(.framer-vst0nf, .framer-kf45ep, .framer-1jno1y5) {
+  display: none !important;
+}
+.framer-Jaj3L .framer-opig60 { display: none !important; }
+/* Typography → Grids: Grids sits in its own wrapper, so pull it up to share one line. */
+.framer-Jaj3L .cs-acc + .framer-yxtbwi {
+  margin-top: calc(-1 * var(--cs-gap-after) - 1px) !important;
+}
+
+/* Phones: label above the title, content full width. */
+@media (max-width: 809.98px) {
+  .cs-acc__summary { padding: 20px 0; }
+  .cs-acc__head { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+  .cs-acc__label { grid-column: 1; grid-row: 1; }
+  .cs-acc__text { grid-column: 1; grid-row: 2; }
+  .cs-acc__toggle { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-left: 16px; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Urban Design System Reflection: three mint cards become numbered rows with a line between
+   them. The number sits in its own column on the left, title and paragraph to its right.
+   --------------------------------------------------------------------------------------------- */
+.framer-Jaj3L .framer-1a7znar {
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--cs-line);
+}
+.framer-Jaj3L :is(.framer-1k9lk2d, .framer-184j8dt, .framer-197ecea) {
+  display: grid !important;
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0;
+  row-gap: 8px;
+  flex: none !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 32px 0 !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--cs-line);
+}
+.framer-Jaj3L :is(.framer-1k9lk2d, .framer-184j8dt, .framer-197ecea)::after {
+  content: none !important; /* the card outline */
+}
+/* Let number, title and paragraph be placed on the grid directly. */
+.framer-Jaj3L :is(.framer-1i9fpme, .framer-1q4yisx, .framer-853adq) {
+  display: contents !important;
+}
+.framer-Jaj3L :is(.framer-dgyddc, .framer-1nnll04, .framer-1o1rkju) {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto !important;
+  --framer-text-color: var(--cs-link) !important;
+}
+.framer-Jaj3L :is(.framer-v31amy, .framer-17bfldk, .framer-rdbusz) {
+  grid-column: 2;
+  grid-row: 1;
+  width: auto !important;
+  height: auto !important;
+}
+.framer-Jaj3L :is(.framer-152cpto, .framer-6r6nqf, .framer-1xeu5p5) {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto !important;
+  height: auto !important;
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L :is(.framer-1k9lk2d, .framer-184j8dt, .framer-197ecea) {
+    grid-template-columns: 40px minmax(0, 1fr);
+    padding: 24px 0 !important;
+  }
+}
+
+/* Reflection: only the three learnings stay; the two intro paragraphs under the heading go. */
+.framer-Jaj3L .framer-1mtpybf {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Urban Design System, Component design: each component opens with a divider, a small label
+   ("01 · Trigger Rows") and a title naming the design decision, like Rhythm's decision sections.
+   The "What are …?" boxes become one plain grey line, and the "Explorations" labels go (the
+   images label their own Before / After halves).
+   --------------------------------------------------------------------------------------------- */
+.framer-Jaj3L :is(.framer-1rhqyc1, .framer-n7tm01, .framer-12au9f3, .framer-14hr7la) {
+  border-top: 1px solid var(--cs-line);
+  padding-top: 48px !important;
+}
+.framer-Jaj3L .cs-comp__label {
+  display: block;
+  margin-bottom: 6px;
+  font: 500 11px/1.5 var(--cs-sans) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--cs-ink-2) !important;
+}
+.framer-Jaj3L .cs-comp__title {
+  display: block;
+  font: 500 20px/1.35 var(--cs-sans) !important;
+  letter-spacing: -0.01em !important;
+  color: var(--cs-ink) !important;
+}
+.framer-Jaj3L .cs-comp__def {
+  display: block;
+  margin-top: 12px;
+  font: 400 16px/1.8 var(--cs-sans) !important;
+  color: var(--cs-ink-2) !important;
+}
+/* Definition boxes → plain text (keep the sentence, drop the box, bar and question) */
+.framer-Jaj3L :is(.framer-o7h7ui, .framer-159v414, .framer-1x3pe9e) {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+.framer-Jaj3L :is(.framer-o7h7ui, .framer-159v414, .framer-1x3pe9e)::after { content: none !important; }
+.framer-Jaj3L :is(.framer-10523bt, .framer-11x4ysy, .framer-12j11o0) { display: none !important; }
+/* Stat Tile's definition sits in its title block: space it from the paragraph like the others */
+.framer-Jaj3L .framer-1t71oi8 { gap: 24px !important; }
+.framer-Jaj3L .framer-18nk80k { gap: 64px !important; }
+/* "Explorations" labels */
+.framer-Jaj3L :is(.framer-1m94rn3, .framer-yn5swn, .framer-4d3g60, .framer-17gvum1) { display: none !important; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L :is(.framer-1rhqyc1, .framer-n7tm01, .framer-12au9f3, .framer-14hr7la) { padding-top: 32px !important; }
+  .framer-Jaj3L .cs-comp__title { font-size: 18px !important; }
+  .framer-Jaj3L .framer-18nk80k { gap: 48px !important; }
+  .framer-Jaj3L .cs-comp__def { font-size: 15px !important; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Before & after | Spec sheet switch above each component's image. The page code adds two native
+   radio buttons (a radiogroup named for the component): Tab reaches the group, arrow keys switch,
+   and screen readers announce the choice. The image block that is not chosen is hidden.
+   --------------------------------------------------------------------------------------------- */
+:root { --cs-switch-on: #fff; --cs-switch-track: #f1f1ef; }
+:root[data-theme="dark"] { --cs-switch-on: var(--c-surface-2, #2a2926); --cs-switch-track: var(--c-surface, #1f1f1d); }
+.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2) {
+  gap: 16px !important;
+}
+.cs-switch {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--cs-switch-track);
+  border: 1px solid var(--cs-line);
+}
+.cs-switch__opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 500 13px/1.4 var(--cs-sans);
+  color: var(--cs-ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.cs-switch__opt:hover { color: var(--cs-ink); }
+.cs-switch__input {            /* visually hidden, still focusable and announced */
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cs-switch__opt:has(.cs-switch__input:checked) {
+  background: var(--cs-switch-on);
+  color: var(--cs-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--cs-line);
+}
+.cs-switch__opt:has(.cs-switch__input:focus-visible) {
+  outline: 2px solid var(--cs-link);
+  outline-offset: 2px;
+}
+/* Show the chosen image block */
+.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):has(.cs-switch__input[value="spec"]:checked)
+  > :is(.framer-oyq5rc, .framer-1snavk1, .framer-1r5nxp, .framer-1t99fwm),
+.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):not(:has(.cs-switch__input[value="spec"]:checked))
+  > :is(.framer-ewivbd, .framer-rm6ofe, .framer-nz2scx, .framer-lomxu9) {
+  display: none !important;
+}
+/* The spec block's own "Spec Sheet" label: the switch names it now */
+.framer-Jaj3L :is(.framer-1oua6bt, .framer-1ajuhdz, .framer-11ori0l, .framer-1uivsj5) { display: none !important; }
+
+/* ---------------------------------------------------------------------------------------------
+   Urban Design System: hand-built sections ("Key pain points", "The new design").
+   Same outer width as the Framer sections and the same 90% inner column, so their text and
+   images share edges with everything around them.
+   --------------------------------------------------------------------------------------------- */
+.framer-Jaj3L .cs-block {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--cs-page-width);
+  margin: 0 auto;
+  padding: 64px 0 32px;   /* matches the Framer sections around it */
+}
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-block { padding-top: 32px; } }
+.framer-Jaj3L .cs-block__inner { width: 90%; margin: 0 auto; }
+.framer-Jaj3L .cs-block__col { display: flex; flex-direction: column; }
+.framer-Jaj3L .cs-block .cs-next__title { margin-bottom: var(--cs-gap-head); }
+.framer-Jaj3L .cs-block .cs-next__body { line-height: var(--cs-body-line-height); margin-bottom: 0; }
+.framer-Jaj3L .cs-block__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: var(--cs-gap-visual);
+  border: 1px solid var(--cs-line);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.framer-Jaj3L .cs-block__after { margin-top: var(--cs-gap-visual) !important; }
+html.cs-modern .framer-Jaj3L .cs-block .cs-next__body strong { font-weight: 500; color: var(--cs-ink); }
+
+/* Label | statement rows (pain points, principles). The label column matches the accordions'. */
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-rows { list-style: none; margin: var(--cs-gap-visual, 32px) 0 0; padding: 0; }
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row {
+  display: grid;
+  grid-template-columns: var(--cs-acc-label-col, 136px) 1fr;
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--cs-line);
+}
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row:last-child { border-bottom: 1px solid var(--cs-line); }
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__label {
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cs-link);
+}
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__text {
+  margin: 0;
+  font: 500 16px/1.6 var(--cs-sans);
+  color: var(--cs-ink);
+}
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__desc { font-weight: 400; color: var(--cs-ink-2); }
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__desc::before { content: " · "; }
+@media (max-width: 809.98px) {
+  :is(.framer-Jaj3L, .framer-7AIo1) .cs-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+  :is(.framer-Jaj3L, .framer-7AIo1) .cs-row__text { font-size: 15px; }
+}
+
+/* Rows with a title and a description under it (pain points), like Rhythm's option rows */
+:is(.framer-Jaj3L, .framer-7AIo1) .cs-row__sub {
+  margin: 8px 0 0;
+  font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
+  color: var(--cs-ink-2);
+}
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-row__sub { font-size: 14px; } }
+
+/* Callout in the same format as the old "What is Playbooks Management?" box */
+.framer-Jaj3L .cs-callout {
+  margin-top: var(--cs-gap-visual);
+  padding: 16px 24px;
+  background: var(--cs-surface-soft);
+  border-left: 3px solid var(--cs-link);
+  border-radius: 0 12px 12px 0;
+}
+.framer-Jaj3L .cs-callout__title { margin: 0 0 8px; font: 500 16px/1.5 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-callout__body { margin: 0; font: 400 16px/var(--cs-body-line-height) var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-callout__body strong { font-weight: 600; color: var(--cs-ink); }
+html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-callout__body { font-size: 14px; } }
+
+/* The question callout sits directly under the Challenge, as part of it */
+.framer-Jaj3L .cs-block--attached { padding-top: 0; }
+.framer-Jaj3L .cs-block--attached .cs-callout { margin-top: 0; }
+
+/* Pain points: click a row to show its description (native <details>) */
+.framer-Jaj3L .cs-row--acc { display: block; padding: 0; }
+.framer-Jaj3L .cs-pp__summary {
+  display: grid;
+  grid-template-columns: var(--cs-acc-label-col, 136px) minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.framer-Jaj3L .cs-pp__summary::-webkit-details-marker { display: none; }
+.framer-Jaj3L .cs-pp__summary .cs-row__text { display: block; }
+.framer-Jaj3L .cs-pp__summary:hover .cs-row__text { color: var(--cs-link); }
+.framer-Jaj3L .cs-pp__summary:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 4px; border-radius: 6px; }
+.framer-Jaj3L .cs-pp__chev {
+  display: inline-flex;
+  margin-left: 24px;
+  color: var(--cs-link);
+}
+.framer-Jaj3L .cs-pp__chev::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.framer-Jaj3L .cs-pp[open] > .cs-pp__summary { padding-bottom: 0; }
+.framer-Jaj3L .cs-pp[open] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(1px) rotate(-135deg); }
+.framer-Jaj3L .cs-pp__body { margin: 8px 0 0 var(--cs-acc-label-col, 136px); padding: 0 40px 24px 0; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-pp__summary { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 20px 0; }
+  .framer-Jaj3L .cs-pp__summary .cs-row__label { grid-column: 1; }
+  .framer-Jaj3L .cs-pp__summary .cs-row__text { grid-column: 1; }
+  .framer-Jaj3L .cs-pp__chev { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-left: 16px; }
+  .framer-Jaj3L .cs-pp__body { margin-left: 0; padding: 0 0 20px; }
+}
+/* The Challenge ends with 96px of space (64px on phones); pull the question up to the usual image gap */
+.framer-Jaj3L .cs-block--attached { margin-top: calc(var(--cs-gap-visual) - 96px); }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-block--attached { margin-top: -32px; } }  /* 32px above, matching the 32px below */
+
+/* ResPulse: "Key contributions" as label | statement rows, like the UDS pain points */
+.framer-7AIo1 .cs-contrib { display: block !important; width: 100%; }
+.framer-7AIo1 .cs-contrib__label {
+  margin: 0;
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+.framer-7AIo1 .cs-contrib .cs-rows { margin-top: 16px; }
+.framer-7AIo1 { --cs-link: #8b3f87; }                              /* ResPulse accent: muted plum */
+:root[data-theme="dark"] .framer-7AIo1 { --cs-link: #e4a9e0; }
+/* The Challenge section paints its white background over the space the question is pulled into:
+   lift the question above it. */
+.framer-Jaj3L .cs-block--attached { position: relative; z-index: 1; }
+
+/* ---------------------------------------------------------------------------------------------
+   Questionnaire: New design / Explorations switch on each feature (same control as UDS).
+   --------------------------------------------------------------------------------------------- */
+.framer-mu8mU :is(.framer-vbdm80, .framer-1odyefx, .framer-83mijh):has(.cs-switch__input[value="explore"]:checked)
+  > :is(.framer-1t4rokm, .framer-1ywvlse, .framer-18c0w1x),
+.framer-mu8mU :is(.framer-vbdm80, .framer-1odyefx, .framer-83mijh):not(:has(.cs-switch__input[value="explore"]:checked))
+  > :is(.framer-1l5hc0w, .framer-1mqplzf, .framer-1m2a2u7) {
+  display: none !important;
+}
+/* The blocks' own "New Design" / "Explorations" labels: the switch names them now */
+.framer-mu8mU :is(.framer-11giems, .framer-v8njv9, .framer-1nu0xxn, .framer-1kz81pz, .framer-14y3q0f, .framer-137be9z) {
+  display: none !important;
+}
+.framer-mu8mU .cs-switch { align-self: flex-start; }
+/* The feature containers space their children 48px apart; the switch sits 16px above its image, as on UDS */
+.framer-mu8mU .cs-switch { margin-bottom: -32px; }
+/* Questionnaire callout titles ("But wait…", "I learned something new here…"): semibold */
+.framer-mu8mU :is(.framer-1i4ao67, .framer-1iywg81) .framer-text { --framer-font-weight: 600 !important; font-weight: 600 !important; }
+
+/* ---------------------------------------------------------------------------------------------
+   Questionnaire Reflection: the two blue cards become numbered rows, same as UDS.
+   --------------------------------------------------------------------------------------------- */
+.framer-mu8mU { --cs-link: #2b5797; }                                /* Questionnaire accent: muted blue */
+:root[data-theme="dark"] .framer-mu8mU { --cs-link: #a9c4f5; }
+.framer-mu8mU .framer-qea8or {
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--cs-line);
+}
+.framer-mu8mU :is(.framer-kvg836, .framer-1otqvnq) {
+  display: grid !important;
+  grid-template-columns: 80px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0;
+  row-gap: 8px;
+  flex: none !important;
+  width: 100% !important;
+  height: auto !important;
+  padding: 32px 0 !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--cs-line);
+}
+.framer-mu8mU :is(.framer-kvg836, .framer-1otqvnq)::after { content: none !important; } /* card outline */
+.framer-mu8mU :is(.framer-ai4xrg, .framer-527z39, .framer-19qqr6u, .framer-kv6e2x) { display: contents !important; }
+.framer-mu8mU :is(.framer-4mcg9, .framer-10deemu) {
+  grid-column: 1; grid-row: 1; width: auto !important;
+  --framer-text-color: var(--cs-link) !important;
+}
+.framer-mu8mU :is(.framer-1x4hstb, .framer-o5a3l3) { grid-column: 2; grid-row: 1; width: auto !important; height: auto !important; }
+.framer-mu8mU :is(.framer-oiu66u, .framer-1g7o6kh) { grid-column: 2; grid-row: 2; width: auto !important; height: auto !important; }
+@media (max-width: 809.98px) {
+  .framer-mu8mU :is(.framer-kvg836, .framer-1otqvnq) { grid-template-columns: 40px minmax(0, 1fr); padding: 24px 0 !important; }
+}
+
+/* Questionnaire: entry-point description under "Designing the Entry Point" */
+.framer-mu8mU .cs-q-desc {
+  margin: 0; width: 100%;
+  font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
+  color: var(--cs-ink-2, rgb(81, 81, 81));
+}
+.framer-mu8mU .cs-q-desc strong { font-weight: 600; color: var(--cs-ink, #111); }
+@media (max-width: 809.98px) { .framer-mu8mU .cs-q-desc { font-size: 14px; } }
+/* Reflection intro paragraph now lives on as learning 01 */
+.framer-mu8mU .framer-1lewn6p { display: none !important; }
+
+/* The divider above "Next project" stops short of the screen edges (85% wide, centered) */
+:is(.framer-Jaj3L #uds-where-are-we-now-1, .framer-mu8mU #questionnaire-reflections-2, .framer-mu8mU #questionnaire-reflections-1, .framer-7AIo1 #questionnaire-reflections-1)::after {
+  left: 7.5% !important;
+  right: 7.5% !important;
+  width: auto !important;
+}
+
+/* Accordions: the chevron turns on the same soft ease as the open/close (assets/js/smooth-details.js) */
+:is(.cs-acc__toggle, .cs-pp__chev)::after { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.cs-acc[open][data-cs-closing] > .cs-acc__summary .cs-acc__toggle::after,
+.framer-Jaj3L .cs-pp[open][data-cs-closing] > .cs-pp__summary .cs-pp__chev::after { transform: translateY(-2px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { :is(.cs-acc__toggle, .cs-pp__chev)::after { transition: none; } }

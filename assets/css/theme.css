@@ -350,3 +350,4 @@
 /* Photos and screenshots are left untouched; a hairline frame keeps bright ones from bleeding into the page. */
 [data-theme="dark"] #main video,
 [data-theme="dark"] .pa-slot img { box-shadow: 0 0 0 1px var(--c-image-frame); }
+

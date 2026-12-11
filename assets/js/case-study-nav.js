@@ -74,7 +74,7 @@
         flex: none;
         align-items: center;
         gap: 10px;
-        width: 124px;
+        width: max-content;
         min-height: 32px;
         padding: 8px 10px;
         box-sizing: border-box;
@@ -82,7 +82,7 @@
         border-radius: 10px;
         background: transparent;
         color: var(--case-nav-text, #8c8c8c);
-        font: 500 13px/1.35 Poppins, sans-serif;
+        font: 400 13px/1.35 Poppins, sans-serif;
         text-decoration: none;
         cursor: pointer;
       }
@@ -103,9 +103,9 @@
        * (narrow windows, tablets, phones) it collapses to a small strip of dots on the left
        * edge that shows reading progress; tapping it opens a drawer with the section list.
        */
-      /* The current link turns bold; each label reserves its bold width up front so it never re-wraps. */
+      /* The current link turns slightly heavier; each label reserves that width up front so it never re-wraps. */
       .case-study-local-nav__label { display: inline-grid; min-width: 0; }
-      .case-study-local-nav__label::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+      .case-study-local-nav__label::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 500; }
       .case-study-local-nav__rail { display: none; }
       .case-study-local-nav[data-mode="drawer"] {
         top: 50% !important;
@@ -364,7 +364,7 @@
       const isHovered = link.dataset.hover === "true";
       const color = isCurrent ? "var(--case-nav-current, #000)" : isHovered ? "var(--case-nav-hover, #666)" : "var(--case-nav-text, #8c8c8c)";
       link.style.setProperty("color", color, "important");
-      link.style.setProperty("font-weight", isCurrent ? "700" : "500", "important");
+      link.style.setProperty("font-weight", isCurrent ? "500" : "400", "important");
     }
 
     // The full labeled list when it clears the content by 24px; the dots + drawer otherwise. "Content" is
@@ -372,19 +372,33 @@
     function contentLeftEdge() {
       let left = Infinity;
       for (const item of items) {
-        for (const el of item.target.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, img, video")) {
+        // Bordered panels count too, so labels never touch a panel edge; off-screen items (carousels) don't.
+        for (const el of [item.target, ...item.target.querySelectorAll("p, h1, h2, h3, h4, h5, h6, li, img, video, [data-border]")]) {
+          if (el === item.target && !el.hasAttribute("data-border")) continue;
           const r = el.getBoundingClientRect();
-          if (r.width && r.height && r.left < left) left = r.left;
+          if (r.width && r.height && r.left >= 0 && r.left < left) left = r.left;
         }
       }
       return Number.isFinite(left) ? left : Math.min(...items.map((item) => item.target.getBoundingClientRect().left));
     }
+    // In the full form the list slides right so its labels end NAV_GAP px before the content or panel edge.
+    // When there isn't room for that, it sits halfway between the screen edge and the content instead.
+    const NAV_GAP = 64;
     function updateLayout() {
       const contentLeft = contentLeftEdge();
+      nav.style.left = `${config.navLeft}px`;
       nav.dataset.mode = "full";
-      const linksRight = Math.max(...links.map((link) => link.getBoundingClientRect().right));
-      if (linksRight + 24 > contentLeft) nav.dataset.mode = "drawer";
-      else closeDrawer();
+      const labelsRight = Math.max(...links.map((link) => link.querySelector(".case-study-local-nav__label").getBoundingClientRect().right));
+      if (labelsRight + 24 > contentLeft) {
+        nav.dataset.mode = "drawer";
+        return;
+      }
+      closeDrawer();
+      const listLeft = Math.min(...links.map((link) => link.querySelector(".case-study-local-nav__dot").getBoundingClientRect().left));
+      const width = labelsRight - listLeft;
+      const targetLeft = Math.max(contentLeft - NAV_GAP - width, (contentLeft - width) / 2);
+      const shift = targetLeft - listLeft;
+      if (shift > 0) nav.style.left = `${config.navLeft + shift}px`;
     }
 
     function updateActive() {
@@ -445,6 +459,9 @@
     activeMount = { config, items, nav, drawer, closeDrawer, legacyElements, scheduleUpdate, handleResize };
     updateLayout();
     updateActive();
+    // Labels change width when the web font arrives, so measure again then.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (activeMount?.nav === nav) updateLayout(); });
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => { if (activeMount?.nav === nav) updateLayout(); });
   }
 
   function scan() {
