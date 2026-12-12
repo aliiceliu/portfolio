@@ -139,7 +139,7 @@ body:has(> .site-footer) #main { padding-bottom: 0 !important; }
 .site-footer__links a:hover,
 .site-footer__links a:focus-visible { color: var(--site-nav-text-strong, #000); border-color: currentColor; }
 .site-footer__links a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; border-radius: 2px; }
-.site-footer__arrow { display: inline-block; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.site-footer__arrow { display: inline-block; width: .72em; height: .72em; margin-left: 1px; vertical-align: -.02em; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
 .site-footer__links a:hover .site-footer__arrow,
 .site-footer__links a:focus-visible .site-footer__arrow { transform: translate(2px, -2px); }
 

@@ -102,7 +102,7 @@
         const item = document.createElement("li");
         const link = document.createElement("a");
         link.href = href;
-        link.innerHTML = `${label} <span class="site-footer__arrow" aria-hidden="true">↗</span>`;
+        link.innerHTML = `${label} <svg class="site-footer__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         if (href.startsWith("http")) {
           link.target = "_blank";
           link.rel = "noopener";
