@@ -12,16 +12,16 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const IDLE_MS = 20000;
 
-  // In the same order as the folders on the home page. Miam Miam Bakery isn't live yet, so the last
+  // In the same order as the folders on the home page. Shelf Life isn't live yet, so the last
   // case study points people to Alice instead of a page.
   const caseStudies = [
-    { path: "respulse", title: "ResPulse", about: "Turning a passive credit service into an engaging experience for residents." },
-    { path: "urban-design-system", title: "Urban Design System", about: "Building a 0 → 1 design system for AnyoneHome's CRM." },
-    { path: "questionnaire", title: "Property Onboarding", about: "Redesigning an onboarding questionnaire to cut repetitive rework." },
+    { path: "urban-design-system", title: "Urban Design System", about: "One foundation for 15 residential brands, made agent-friendly." },
+    { path: "questionnaire", title: "Property Onboarding", about: "Turning weeks of property setup into something simple." },
+    { path: "respulse", title: "ResPulse", about: "Making credit health visible and actionable for residents." },
   ];
   const upcoming = {
-    title: "Miam Miam Bakery",
-    contact: "mailto:2003.liu.alice@gmail.com?subject=Miam%20Miam%20Bakery",
+    title: "Shelf Life",
+    contact: "mailto:2003.liu.alice@gmail.com?subject=Shelf%20Life",
   };
   const currentCaseStudy = caseStudies.findIndex(({ path }) => location.pathname.includes(path));
 
@@ -255,9 +255,10 @@
 
   let reachedEnd = false;
 
+  // Early enough that the cat says it before it ducks out of the footer's way at the very bottom.
   function nearBottom() {
     const doc = document.documentElement;
-    return doc.scrollHeight > window.innerHeight + 200 && window.scrollY + window.innerHeight >= doc.scrollHeight - 160;
+    return doc.scrollHeight > window.innerHeight + 200 && window.scrollY + window.innerHeight >= doc.scrollHeight - 360;
   }
 
   function onEndOfPage() {
@@ -266,7 +267,7 @@
     hop();
     burst("heart");
     if (currentCaseStudy === caseStudies.length - 1) {
-      sayOnce(`end:${caseStudies[currentCaseStudy].path}`, `Next up: ${upcoming.title}, a project still in the works. <a href="${upcoming.contact}">Contact Alice to learn more →</a>`);
+      sayOnce(`end:${caseStudies[currentCaseStudy].path}`, `Next up: ${upcoming.title}, a smarter fridge Alice is still building. <a href="${upcoming.contact}">Contact Alice to learn more →</a>`);
     } else if (currentCaseStudy >= 0) {
       const next = caseStudies[currentCaseStudy + 1];
       sayOnce(`end:${caseStudies[currentCaseStudy].path}`, `<a href="./${next.path}.html">Next up: ${next.title} →</a> ${next.about}`);

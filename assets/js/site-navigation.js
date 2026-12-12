@@ -27,6 +27,161 @@
   let closeMobileMenu = null;
   let savedOverflow = null;
   let floatingToggle = null;
+  let siteFooter = null;
+  let siteNext = null;
+
+  // Case studies in the order of the folders on the home page (Shelf Life, the fourth, isn't live yet).
+  const projects = [
+    { path: "urban-design-system", href: "./urban-design-system.html" },
+    { path: "questionnaire", href: "./questionnaire.html" },
+    { path: "respulse", href: "./respulse.html" },
+  ];
+
+  // The site's pages, shared by the desktop nav and the phone menu.
+  const navItems = [
+    ["Work", "./index.html"],
+    ["About", "./about.html"],
+    ["Play", "./play.html"],
+    ["Resume", "./assets/Resume_Alice_Liu.pdf"],
+  ];
+  const caseStudies = /\/(respulse|questionnaire|urban-design-system)(\.html)?$/;
+  const footerLinks = [
+    ["LinkedIn", "https://www.linkedin.com/in/alice-liu-a5249322b/"],
+    ["Email", "mailto:2003.liu.alice@gmail.com"],
+  ];
+
+  function navLink([label, href]) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    if (href.endsWith(".pdf")) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    } else {
+      // Work stays current on the case studies too.
+      const here = new URL(href, location.href).pathname === location.pathname
+        || (label === "Work" && caseStudies.test(location.pathname));
+      if (here) link.setAttribute("aria-current", "page");
+    }
+    return link;
+  }
+
+  // Alice's initials, in the nav's font and a little bolder than the links.
+  function logoLink(className) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = "./index.html";
+    link.setAttribute("aria-label", "Alice Liu, home");
+    link.textContent = "A-L";
+    return link;
+  }
+
+  // The footer goes after Framer's page (#main), on every page that has the site nav.
+  function syncFooter() {
+    const main = document.getElementById("main");
+    const wanted = Boolean(main && (localHeader?.isConnected || mobileHeader?.isConnected));
+    if (!wanted) {
+      siteFooter?.remove();
+      siteFooter = null;
+      return;
+    }
+    const anchor = siteNext?.isConnected ? siteNext : main;
+    if (siteFooter?.isConnected && siteFooter.previousElementSibling === anchor) return;
+    if (!siteFooter) {
+      siteFooter = document.createElement("footer");
+      siteFooter.className = "site-footer";
+      const inner = document.createElement("div");
+      inner.className = "site-footer__inner";
+      const hand = document.createElement("p");
+      hand.className = "site-footer__hand";
+      hand.textContent = "have a wonderful day ᵔ•ᴗ•ᵔ";
+      const list = document.createElement("ul");
+      list.className = "site-footer__links";
+      list.setAttribute("aria-label", "Find me elsewhere");
+      for (const [label, href] of footerLinks) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = href;
+        link.innerHTML = `${label} <span class="site-footer__arrow" aria-hidden="true">↗</span>`;
+        if (href.startsWith("http")) {
+          link.target = "_blank";
+          link.rel = "noopener";
+        }
+        item.append(link);
+        list.append(item);
+      }
+      inner.append(hand, list);
+      siteFooter.append(inner);
+    }
+    anchor.after(siteFooter);
+  }
+
+  // Case studies end with a simple row: "Previous project" on the left ("Back to home" on the first
+  // one) and "Next project" on the right ("Back to home" on the last live one), in the order of the
+  // home page's folders. Framer's own Next/Previous Project block (old order) is hidden.
+  function hideFramerProjectCards() {
+    for (const label of document.querySelectorAll("p, h2, h3")) {
+      if (!/^(next|previous) project$/i.test(label.textContent.trim())) continue;
+      let block = label.closest("a[href], [data-nested-link]");
+      if (!block) {
+        block = label.parentElement;
+        for (let i = 0; i < 4 && block && !block.querySelector("video"); i += 1) block = block.parentElement;
+      }
+      // Climb through wrappers that hold nothing else, so their spacing goes too.
+      let section = block?.parentElement;
+      while (section?.parentElement && section.parentElement.id !== "main"
+        && section.parentElement.childElementCount === 1 && section.parentElement.parentElement?.id !== "main") {
+        section = section.parentElement;
+      }
+      if (section && section.id !== "main" && !section.hasAttribute("data-project-nav-replaced")) {
+        section.setAttribute("data-project-nav-replaced", "true");
+        // The section above drew a line to set the old block apart; the row below has its own.
+        // It may sit a few wrappers down, on the last block of the section above.
+        for (let above = section.previousElementSibling, depth = 0; above && depth < 4; above = above.lastElementChild, depth += 1) {
+          if (getComputedStyle(above).getPropertyValue("--border-bottom-width").trim() === "1px") {
+            above.style.setProperty("--border-bottom-width", "0px", "important");
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  function pagerLink(label, href, side) {
+    const link = document.createElement("a");
+    link.className = `site-pager__link site-pager__link--${side}`;
+    link.href = href;
+    link.textContent = label;
+    return link;
+  }
+
+  function syncNextProject() {
+    const main = document.getElementById("main");
+    const index = projects.findIndex(({ path }) => location.pathname.includes(path));
+    const wanted = Boolean(main && index >= 0 && (localHeader?.isConnected || mobileHeader?.isConnected));
+    if (!wanted) {
+      siteNext?.remove();
+      siteNext = null;
+      return;
+    }
+    hideFramerProjectCards();
+    if (siteNext?.isConnected && siteNext.previousElementSibling === main) return;
+    if (!siteNext) {
+      const previous = projects[index - 1];
+      const following = projects[index + 1];
+      siteNext = document.createElement("nav");
+      siteNext.className = "site-pager";
+      siteNext.setAttribute("aria-label", "More projects");
+      const row = document.createElement("div");
+      row.className = "site-pager__inner";
+      row.append(
+        previous ? pagerLink("Previous project", previous.href, "prev") : pagerLink("Back to home", "./index.html", "prev"),
+        following ? pagerLink("Next project", following.href, "next") : pagerLink("Back to home", "./index.html", "next"),
+      );
+      siteNext.append(row);
+    }
+    main.after(siteNext);
+  }
 
   function createThemeToggle(className) {
     return window.siteTheme?.createToggle(className) ?? null;
@@ -157,12 +312,6 @@
       .site-mobile-menu a[aria-current="page"] { color: var(--site-nav-text-strong, #000); }
       .site-mobile-menu a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 2px; }
       .site-mobile-header .theme-toggle { margin-left: auto; margin-right: 6px; }
-      nav[data-site-local-header] .theme-toggle {
-        position: absolute;
-        top: 50%;
-        right: 24px;
-        transform: translateY(-50%);
-      }
       .theme-toggle.theme-toggle-floating {
         position: fixed;
         z-index: 2147483601;
@@ -176,29 +325,6 @@
         bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
       }
       #main { padding-bottom: var(--cat-clearance, 0px); }
-      /* Next/Previous Project card at the end of the case studies (tagged by markProjectCards). */
-      /* Hover (and keyboard focus): the card lifts with a soft shadow. Its Framer wrapper clips to the
-         card's exact box, so that one wrapper is opened up (tagged by markProjectCards) to give the lift
-         room. The wrappers above clip at the card's sides, so the shadow is tucked underneath (negative
-         spread) instead of spreading sideways. */
-      .project-card-frame { overflow: visible !important; }
-      .project-card {
-        border-radius: 12px;
-        transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease;
-      }
-      @media (hover: hover) {
-        .project-card:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 16px 24px -12px rgba(20, 20, 20, .38), 0 3px 8px -4px rgba(20, 20, 20, .14);
-        }
-        [data-theme="dark"] .project-card:hover { box-shadow: 0 16px 24px -12px rgba(0, 0, 0, .8), 0 0 0 1px var(--c-border-strong); }
-      }
-      :focus-visible > .project-card,
-      :focus-visible .project-card { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; }
-      @media (prefers-reduced-motion: reduce) {
-        .project-card { transition: box-shadow .3s ease; }
-        .project-card:hover { transform: none; }
-      }
     `;
     document.head.append(style);
   }
@@ -224,8 +350,10 @@
     return `${destination}${url.search}${url.hash}`;
   }
 
+  // Framer pages carry their own nav (which ours replaces); hand-built pages (Home) mark the spot with
+  // an empty <div data-site-nav-source>.
   function getSourceHeader() {
-    return document.querySelector("nav.framer-xMBmL:not([data-site-local-header])");
+    return document.querySelector("nav.framer-xMBmL:not([data-site-local-header]), [data-site-nav-source]");
   }
 
   function headerSignature(header) {
@@ -238,21 +366,21 @@
   function mountLocalHeader(source) {
     addStyles();
 
-    const clone = source.cloneNode(true);
-    clone.removeAttribute("data-local-header-replaced");
-    clone.setAttribute("data-site-local-header", "true");
-    clone.setAttribute("aria-label", "Site navigation");
+    const nav = document.createElement("nav");
+    nav.className = "site-nav";
+    nav.setAttribute("data-site-local-header", "true");
+    nav.setAttribute("aria-label", "Site navigation");
+    const links = document.createElement("div");
+    links.className = "site-nav__links";
+    for (const item of navItems) links.append(navLink(item));
+    nav.append(logoLink("site-nav__logo"), links);
     const toggle = createThemeToggle();
-    if (toggle) clone.append(toggle);
-
-    for (const link of clone.querySelectorAll("a")) {
-      const destination = localHref(link.getAttribute("href"));
-      if (destination) link.setAttribute("href", destination);
-    }
+    if (toggle) nav.append(toggle);
 
     source.setAttribute("data-local-header-replaced", "true");
-    source.parentNode.insertBefore(clone, source);
-    localHeader = clone;
+    // Outside Framer's page, so its re-renders never touch it.
+    document.body.prepend(nav);
+    localHeader = nav;
     sourceHeader = source;
     sourceSignature = headerSignature(source);
   }
@@ -278,21 +406,7 @@
     menu.setAttribute("aria-label", "Main navigation");
     menu.hidden = true;
 
-    const menuItems = [
-      ["Work", "./index.html"],
-      ["About", "./about.html"],
-      ["Play", "./play.html"],
-      ["Resume", "./assets/Resume_Alice_Liu.pdf"],
-    ];
-    for (const [label, href] of menuItems) {
-      const link = document.createElement("a");
-      link.href = href;
-      link.textContent = label;
-      if (href.startsWith("./") && new URL(href, location.href).pathname === location.pathname) {
-        link.setAttribute("aria-current", "page");
-      }
-      menu.append(link);
-    }
+    for (const item of navItems) menu.append(navLink(item));
 
     header.append(button);
     const toggle = createThemeToggle();
@@ -393,21 +507,6 @@
     normalizeLocalLinks();
   }
 
-  // The Next/Previous Project card is a video inside a link, exported with different class names per
-  // page and breakpoint; find it from its label so one style can give it a hover state.
-  function markProjectCards() {
-    for (const label of document.querySelectorAll("p, h2, h3")) {
-      if (!/^(next|previous) project$/i.test(label.textContent.trim())) continue;
-      let section = label.parentElement;
-      for (let i = 0; i < 4 && section && !section.querySelector("video"); i += 1) section = section.parentElement;
-      const card = section?.querySelector("video")?.parentElement;
-      if (card && card.closest("a[href], [data-nested-link]")) {
-        card.classList.add("project-card");
-        card.parentElement.classList.add("project-card-frame");
-      }
-    }
-  }
-
   function normalizeLocalLinks() {
     for (const link of document.querySelectorAll("a[href], [data-nested-link][href]")) {
       const destination = localHref(link.getAttribute("href"));
@@ -490,11 +589,50 @@
     window.setTimeout(() => {
       scanScheduled = false;
       syncHeader();
-      markProjectCards();
       syncFloatingToggle();
+      syncNextProject();
+      syncFooter();
       syncCatClearance();
+      schedulePageEnd();
     }, 0);
   }
+
+  // At the very end of a page:
+  //  - the case-study section menu (fixed on the left) fades out once the Previous/Next row is on
+  //    screen, so it doesn't run over the row and footer;
+  //  - the cat ducks out of the way while it (or its bubble) would cover the footer's text (not
+  //    while its chat is open), and comes back as soon as the visitor scrolls up a little.
+  let endFrame = 0;
+  function syncPageEnd() {
+    endFrame = 0;
+    const root = document.documentElement;
+    const pager = document.querySelector(".site-pager");
+    const atEnd = Boolean(pager && pager.getBoundingClientRect().top < window.innerHeight - 24);
+    root.classList.toggle("site-at-end", atEnd);
+
+    // The cat and any bubble it's showing, against the footer's sign-off and links.
+    const catParts = [...document.querySelectorAll(".mc-root:not(.static) :is(.mc-cat, .mc-bubble)")];
+    const footerParts = [...document.querySelectorAll(".site-footer__hand, .site-footer__links")];
+    let tuck = false;
+    if (catParts.length && footerParts.length && !document.querySelector(".mc-root .mc-panel")) {
+      // The cat's spot is fixed, so compare against where it sits when shown (ignore the tuck offset).
+      const shift = root.classList.contains("site-cat-tucked") ? 24 : 0;
+      tuck = catParts.some((part) => {
+        const c = part.getBoundingClientRect();
+        if (!c.width) return false;
+        return footerParts.some((item) => {
+          const l = item.getBoundingClientRect();
+          return l.right + 8 > c.left && l.left - 8 < c.right && l.bottom + 8 > c.top - shift && l.top - 8 < c.bottom - shift;
+        });
+      });
+    }
+    root.classList.toggle("site-cat-tucked", tuck);
+  }
+  function schedulePageEnd() {
+    if (!endFrame) endFrame = requestAnimationFrame(syncPageEnd);
+  }
+  window.addEventListener("scroll", schedulePageEnd, { passive: true });
+  window.addEventListener("resize", schedulePageEnd);
 
   new MutationObserver(scheduleScan).observe(document.documentElement, {
     childList: true,

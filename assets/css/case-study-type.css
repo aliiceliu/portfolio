@@ -698,7 +698,7 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 @media (max-width: 809.98px) { .framer-Jaj3L .cs-quote blockquote { font-size: 15px; } }
 
 /* UDS before/after slider (legacy page vs. new wireframe). Starts on "after"; drag right to reveal "before". */
-.framer-Jaj3L .cs-ba {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba {
   --pos: 0%;
   position: relative; width: 100%;
   margin-top: var(--cs-gap-visual);
@@ -707,51 +707,51 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
   box-sizing: border-box; background: #fff;
   user-select: none; -webkit-user-select: none; touch-action: pan-y;
 }
-.framer-Jaj3L .cs-ba__after { display: block; width: 100%; height: 100%; object-fit: cover; }
-.framer-Jaj3L .cs-ba__before {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__after { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__before {
   position: absolute; inset: 0; background: #fff;
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);
 }
-.framer-Jaj3L .cs-ba__before img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-.framer-Jaj3L .cs-ba__tag {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__before img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag {
   position: absolute; top: 12px; padding: 4px 8px; border-radius: 4px;
   font: 500 11px/1.2 var(--cs-sans); letter-spacing: 0.08em; text-transform: uppercase;
   color: #fff; background: rgba(20, 20, 20, 0.72); pointer-events: none;
 }
-.framer-Jaj3L .cs-ba__tag--before { left: 12px; }
-.framer-Jaj3L .cs-ba__tag--after { right: 12px; }
-.framer-Jaj3L .cs-ba__handle {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag--before { left: 12px; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag--after { right: 12px; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__handle {
   position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
   background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15); pointer-events: none;
 }
-.framer-Jaj3L .cs-ba__knob {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob {
   position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; border-radius: 50%;
   transform: translate(-50%, -50%); background: #fff; border: 1px solid rgba(0, 0, 0, 0.15);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 /* At the edge, keep the whole knob on screen */
-.framer-Jaj3L .cs-ba:not([data-moved]) .cs-ba__knob,
-.framer-Jaj3L .cs-ba[style*="--pos: 0%"] .cs-ba__knob { left: 21px; }
-.framer-Jaj3L .cs-ba__knob::before, .framer-Jaj3L .cs-ba__knob::after {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba:not([data-moved]) .cs-ba__knob,
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba[style*="--pos: 0%"] .cs-ba__knob { left: 21px; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob::before, :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob::after {
   content: ""; position: absolute; top: 50%; width: 6px; height: 6px;
   border: solid #333; border-width: 0 0 1.5px 1.5px;
 }
-.framer-Jaj3L .cs-ba__knob::before { left: 9px; transform: translateY(-50%) rotate(45deg); }
-.framer-Jaj3L .cs-ba__knob::after { right: 9px; transform: translateY(-50%) rotate(-135deg); }
-.framer-Jaj3L .cs-ba__range {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob::before { left: 9px; transform: translateY(-50%) rotate(45deg); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob::after { right: 9px; transform: translateY(-50%) rotate(-135deg); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__range {
   position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
   opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none;
 }
-.framer-Jaj3L .cs-ba__range:focus-visible ~ .cs-ba__handle .cs-ba__knob,
-.framer-Jaj3L .cs-ba:has(.cs-ba__range:focus-visible) .cs-ba__knob { outline: 2px solid var(--cs-link); outline-offset: 2px; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__range:focus-visible ~ .cs-ba__handle .cs-ba__knob,
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba:has(.cs-ba__range:focus-visible) .cs-ba__knob { outline: 2px solid var(--cs-link); outline-offset: 2px; }
 @media (max-width: 809.98px) {
-  .framer-Jaj3L .cs-ba__knob { width: 32px; height: 32px; }
-  .framer-Jaj3L .cs-ba:not([data-moved]) .cs-ba__knob { left: 17px; }
-  .framer-Jaj3L .cs-ba__tag { top: 8px; font-size: 10px; padding: 3px 6px; }
-  .framer-Jaj3L .cs-ba__tag--before { left: 8px; } .framer-Jaj3L .cs-ba__tag--after { right: 8px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__knob { width: 32px; height: 32px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba:not([data-moved]) .cs-ba__knob { left: 17px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag { top: 8px; font-size: 10px; padding: 3px 6px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag--before { left: 8px; } :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__tag--after { right: 8px; }
 }
-.framer-Jaj3L .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -19px; }
-@media (max-width: 809.98px) { .framer-Jaj3L .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -15px; } }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -19px; }
+@media (max-width: 809.98px) { :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba[style*="--pos: 100%"] .cs-ba__knob { left: -15px; } }
 
 /* Quote pair (Rhythm-style): rule above and below, two columns split by a vertical line; stacks on phones */
 .framer-Jaj3L .cs-quotes {
@@ -777,19 +777,19 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
   color: var(--cs-ink-2);
 }
 .framer-Jaj3L .cs-aiy__body strong { font-weight: 500; color: var(--cs-ink); }
-.framer-Jaj3L .cs-aiy .cs-ba { margin-top: calc(var(--cs-gap-visual) - 1em); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-aiy .cs-ba { margin-top: calc(var(--cs-gap-visual) - 1em); }
 @media (max-width: 809.98px) { .framer-Jaj3L .cs-aiy__body { font-size: 14px; } }
 
 /* Slider variant with HTML panels: both panels share one grid cell, so the frame fits the taller one */
-.framer-Jaj3L .cs-ba--panels { aspect-ratio: auto; display: grid; background: #f3f3f1; }
-.framer-Jaj3L .cs-ba--panels > * { grid-area: 1 / 1; }
-.framer-Jaj3L .cs-ba--panels .cs-ba__before { position: relative; inset: auto; background: #f3f3f1; }
-.framer-Jaj3L .cs-ba__panel {
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels { aspect-ratio: auto; display: grid; background: #f3f3f1; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels > * { grid-area: 1 / 1; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels .cs-ba__before { position: relative; inset: auto; background: #f3f3f1; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__panel {
   display: flex; align-items: center; justify-content: center;
   padding: 56px 48px 40px; box-sizing: border-box; min-height: 340px;
 }
-.framer-Jaj3L .cs-ba--panels > .cs-ba__tag, .framer-Jaj3L .cs-ba--panels > .cs-ba__handle { align-self: stretch; }
-.framer-Jaj3L .cs-ba--panels > .cs-ba__range { position: relative; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels > .cs-ba__tag, :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels > .cs-ba__handle { align-self: stretch; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels > .cs-ba__range { position: relative; }
 .framer-Jaj3L .cs-y {
   margin: 0; width: 100%; max-width: 560px; box-sizing: border-box;
   padding: 24px 28px; border-radius: 8px; background: #1b1d1c; overflow-x: auto;
@@ -808,7 +808,7 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 .framer-Jaj3L .cs-doc dd { margin: 4px 0 18px; font: 400 14px/1.6 var(--cs-sans); color: #6b6b69; }
 .framer-Jaj3L .cs-doc dd:last-child { margin-bottom: 0; }
 @media (max-width: 809.98px) {
-  .framer-Jaj3L .cs-ba__panel { padding: 44px 16px 20px; min-height: 0; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__panel { padding: 44px 16px 20px; min-height: 0; }
   .framer-Jaj3L .cs-y { padding: 16px; font-size: 12px; }
   .framer-Jaj3L .cs-doc { padding: 16px; }
   .framer-Jaj3L .cs-doc dt { font-size: 13px; }
@@ -818,5 +818,18 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 .framer-Jaj3L .framer-erwzxa { margin-bottom: var(--cs-gap-head, 16px) !important; }
 /* Let the YAML/doc cards shrink inside the slider on very narrow phones (the code scrolls instead) */
 .framer-Jaj3L :is(.cs-y, .cs-doc) { min-width: 0; }
-.framer-Jaj3L .cs-ba--panels { grid-template-columns: minmax(0, 1fr); }
-.framer-Jaj3L .cs-ba--panels > * { min-width: 0; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels { grid-template-columns: minmax(0, 1fr); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels > * { min-width: 0; }
+/* Sneak peek sliders replace the videos: no extra top gap, full width of the column */
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--sneak { margin-top: 0; width: 100%; }
+
+/* UDS AI section: each part (01 · Teaching, 02 · YAML, 03 · Auditing) opens with a divider, like the components */
+.framer-Jaj3L :is(.framer-cfq0y4, .cs-aiy, .framer-tnpcu6) {
+  border-top: 1px solid var(--cs-line);
+  padding-top: 48px !important;
+}
+.framer-Jaj3L .framer-cfq0y4 { margin-top: 24px; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L :is(.framer-cfq0y4, .cs-aiy, .framer-tnpcu6) { padding-top: 32px !important; }
+  .framer-Jaj3L .framer-cfq0y4 { margin-top: 16px; }
+}

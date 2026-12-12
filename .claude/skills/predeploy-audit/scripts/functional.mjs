@@ -67,66 +67,46 @@ try {
     }
   }
 
-  // ---------- Next / Previous Project cards ----------
+  // ---------- Previous / next project row ----------
+  // Each case study ends with a row (site-navigation.js): "Previous project" on the left ("Back to home"
+  // on the first), "Next project" on the right ("Back to home" on the last), in config.projectOrder.
+  // Framer's old Next/Previous Project block must be hidden.
   for (const page of config.caseStudies) {
     for (const width of [1440, 390]) {
       const where = `${page} @${width}`;
-      await check("Next Project card", where, async () => {
+      await check("Project row", where, async () => {
         const { p, context } = await openPage(browser, origin, page, { width });
         await scrollToEnd(p);
-        const card = await p.evaluate(() => {
-          const c = [...document.querySelectorAll(".project-card")].find((e) => e.getClientRects().length && e.offsetWidth);
-          if (!c) return null;
-          c.scrollIntoView({ block: "center", behavior: "instant" });
-          const r = c.getBoundingClientRect();
-          const link = c.closest("[data-nested-link][href]") || c.closest("a[href]");
-          return { x: r.x + r.width / 2, y: r.y + r.height / 2, href: link?.getAttribute("href") };
-        });
-        if (!card) { report.add("Next Project card", "error", where, "no Next/Previous Project card found (site-navigation.js tags it as .project-card)"); await context.close(); return; }
-        await p.waitForTimeout(300);
-        const expected = card.href.replace("./", "");
-        await Promise.all([p.waitForURL((u) => pageName(u.href) !== page, { timeout: 5000 }).catch(() => {}), p.mouse.click(card.x, card.y)]);
-        const landed = pageName(p.url());
-        if (landed === page) report.add("Next Project card", "error", where, `clicking the card stayed on ${page} (expected ${expected})`);
-        else if (landed !== expected) report.add("Next Project card", "error", where, `clicking the card went to ${landed}, but its link says ${expected}`);
-        else report.pass("Next Project card", where);
+        const row = await p.evaluate(() => ({
+          links: [...document.querySelectorAll(".site-pager a")].map((a) => ({ text: a.textContent.trim(), href: a.getAttribute("href") })),
+          oldShown: [...document.querySelectorAll("p, h2, h3")].some((e) => /^(next|previous) project$/i.test(e.textContent.trim()) && e.getClientRects().length && e.offsetWidth),
+        }));
+        const order = config.projectOrder;
+        const i = order.indexOf(page);
+        const want = [
+          i > 0 ? { text: "Previous project", href: `./${order[i - 1]}` } : { text: "Back to home", href: "./index.html" },
+          i < order.length - 1 ? { text: "Next project", href: `./${order[i + 1]}` } : { text: "Back to home", href: "./index.html" },
+        ];
+        if (row.links.length !== 2) report.add("Project row", "error", where, `expected 2 links at the end of the page, found ${row.links.length}`);
+        else {
+          want.forEach((w, k) => {
+            const got = row.links[k];
+            if (got.text !== w.text || got.href !== w.href) report.add("Project row", "error", where, `${k ? "right" : "left"} link is "${got.text}" -> ${got.href}, expected "${w.text}" -> ${w.href}`);
+          });
+        }
+        if (row.oldShown) report.add("Project row", "error", where, "Framer's old Next/Previous Project block is still showing");
+        if (row.links.length === 2) {
+          const target = row.links[1].href.replace("./", "");
+          await Promise.all([p.waitForURL((u) => pageName(u.href) !== page, { timeout: 5000 }).catch(() => {}), p.click(".site-pager__link--next")]);
+          const landed = pageName(p.url());
+          if (landed !== target) report.add("Project row", "error", where, `clicking "${row.links[1].text}" went to ${landed}, expected ${target}`);
+        }
+        if (!report.findings.some((f) => f.check === "Project row" && f.where === where)) report.pass("Project row", where);
         await context.close();
       });
     }
   }
 
-  // ---------- Back to top ----------
-  for (const page of config.pages) {
-    for (const width of [1440, 390]) {
-      const where = `${page} @${width}`;
-      await check("Back to top", where, async () => {
-        const { p, context } = await openPage(browser, origin, page, { width });
-        await scrollToEnd(p);
-        const button = await p.evaluate(() => {
-          const all = [...document.querySelectorAll('[data-framer-name="back to top asset"]')].filter((e) => e.getClientRects().length && e.offsetWidth);
-          const b = all[all.length - 1];
-          if (!b) return null;
-          b.scrollIntoView({ block: "center", behavior: "instant" });
-          const r = b.getBoundingClientRect();
-          return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-        });
-        if (!button) { report.add("Back to top", "info", where, "no Back to top button on this page"); await context.close(); return; }
-        await p.waitForTimeout(300);
-        const url = p.url();
-        const start = await p.evaluate(() => scrollY);
-        await p.mouse.click(button.x, button.y);
-        const samples = [];
-        for (let i = 0; i < 16; i += 1) { await p.waitForTimeout(125); samples.push(await p.evaluate(() => scrollY)); }
-        const end = samples[samples.length - 1];
-        const animated = samples.some((y) => y > 1 && y < start - 1);
-        if (p.url() !== url) report.add("Back to top", "error", where, `changed the page to ${p.url().replace(origin, "")}`);
-        else if (end > 1) report.add("Back to top", "error", where, `stopped at ${Math.round(end)}px instead of the top (from ${Math.round(start)}px)`);
-        else if (!animated) report.add("Back to top", "warning", where, "reached the top without a visible scroll animation");
-        else report.pass("Back to top", where);
-        await context.close();
-      });
-    }
-  }
 
   // ---------- Navigation and theme ----------
   await check("Phone menu", "index.html @390", async () => {

@@ -11,7 +11,7 @@ Figma remains my scratchpad for mapping out early-stage concepts & less determin
 
 At Miam Miam Bakery, the brioche business I run with my boyfriend, we started with an idea but no roadmap for turning it into a business. I had to figure out how to shape our brand, photograph and market our products, and build a website that would help people discover us. 
 
-I took ownership of these areas, researched what I didn’t know, and experimented with different approaches as we brought the idea to life.`,topic:`work`},{question:`What have you built / are building with AI?`,answer:`Right now, I'm building a website and admin experience for Miam Miam Bakery, the brioche business I run with my boyfriend. Customers can browse, shop and place orders, and those orders flow straight to our side.
+I took ownership of these areas, researched what I didn’t know, and experimented with different approaches as we brought the idea to life.`,topic:`work`},{question:`What have you built / are building with AI?`,answer:`Right now, I'm building Shelf Life: a grocery-tracking app paired with a custom Raspberry Pi display for my fridge. It logs the food I buy, keeps track of when things expire, and shows what to eat soon, so less food goes to waste.
 
 I've also built:
 

@@ -8,7 +8,7 @@ description: Pre-deployment audit for Alice's portfolio site, in two parts, visu
 Two parts, run separately or together:
 
 - **visual**: text sizes, duplicate content, layout overflow, card consistency, contrast in light and dark, hover states, mascot size, and a full-page screenshot gallery.
-- **functional**: console and network errors, links, Next Project cards, Back to top, phone menu, theme toggle, password gate, the Play photo viewer, mascot bubbles, Smiski cursors, cache busting, bundle copies, script syntax and the generated dark-theme CSS.
+- **functional**: console and network errors, links, the Previous/Next project row on the case studies, phone menu, theme toggle, password gate, the Play photo viewer, mascot bubbles, Smiski cursors, cache busting, bundle copies, script syntax and the generated dark-theme CSS.
 
 Arguments: `visual`, `functional`, or nothing (both, visual first). Page names after the part limit the visual run, e.g. `visual about.html`.
 
@@ -54,7 +54,7 @@ Arguments: `visual`, `functional`, or nothing (both, visual first). Page names a
 
 - Pages are a static Framer export. Most content of the locked case studies is rendered from JS bundles in `assets/js/`, not the HTML.
 - Hand-written behavior lives in:
-  - `site-navigation.js`: nav, Back to top, project-card tagging
+  - `site-navigation.js`: nav, footer, the case studies' Previous/Next project row (order in `projectOrder` in `audit.config.json`), Back to top
   - `delight.js` / `delight.css`: pencil cursor, click stamps, Smiskis
   - `mascot.js` / `mascot.css`: the cat
   - `theme.js` / `theme.css`: dark mode

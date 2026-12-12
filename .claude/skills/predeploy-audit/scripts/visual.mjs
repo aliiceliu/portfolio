@@ -199,6 +199,7 @@ try {
         lap(`${where} collect`);
         // Layout checks don't depend on the theme, so they run once per width.
         if (theme === "light") {
+          data.mixed = data.mixed.filter((m) => !allowed("mixed-size", page, m.text));
           if (data.mixed.length) for (const m of data.mixed) report.add("Mixed text sizes in one paragraph", "error", `${page} @${width}`, `"${m.text}" is mostly ${m.dominant} but has ${m.others.join("; ")}`);
           else report.pass("Mixed text sizes in one paragraph", `${page} @${width}`);
 

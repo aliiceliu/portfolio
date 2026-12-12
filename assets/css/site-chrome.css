@@ -1,0 +1,215 @@
+/* Site nav and footer, built by assets/js/site-navigation.js on every page that has the site nav.
+   They replace Framer's own nav (nav.framer-xMBmL) and "Find me elsewhere" footer note (.framer-TJFvs). */
+@import url("./css2-84eb1cc8.css"); /* Caveat, for the footer sign-off */
+
+:root {
+  /* Wider than the page content (1120px), so the nav and footer reach further out to the edges. */
+  --chrome-max: 1440px;
+  --chrome-pad: 48px;
+  --chrome-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --chrome-hand: "Caveat", "Comic Sans MS", cursive;
+}
+@media (max-width: 1100px) { :root { --chrome-pad: 32px; } }
+
+/* Hand-built pages mark where the nav goes with an empty div; on phones it holds the room the
+   fixed header covers. */
+[data-site-nav-source] { display: none; }
+@media (max-width: 900px) { [data-site-nav-source] { display: block; height: 56px; } }
+
+/* ---------- Desktop nav (901px and up) ---------- */
+/* Framer's nav and the box it sits in make way for ours. */
+@media (min-width: 901px) {
+  [class*="-container"]:has(> nav.framer-xMBmL[data-local-header-replaced="true"]) { display: none !important; }
+}
+nav.framer-xMBmL[data-local-header-replaced="true"] { display: none !important; }
+
+.site-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  max-width: var(--chrome-max);
+  height: 84px;
+  margin: 0 auto;
+  padding: 0 var(--chrome-pad);
+  box-sizing: border-box;
+  font-family: var(--chrome-sans);
+}
+.site-nav__logo {
+  display: inline-block;
+  margin-right: auto;
+  color: var(--site-nav-text-strong, #000);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  text-decoration: none;
+  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.site-nav__logo:hover { transform: rotate(-4deg) scale(1.04); }
+.site-nav__links { display: flex; gap: 28px; }
+.site-nav__links a {
+  position: relative;
+  padding: 4px 0;
+  color: var(--site-nav-text, #707070);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+/* Hover: the text darkens and an underline sweeps in from the left (and out to the right). */
+.site-nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.site-nav__links a:hover::after,
+.site-nav__links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.site-nav__links a:hover,
+.site-nav__links a:focus-visible,
+.site-nav__links a[aria-current="page"] { color: var(--site-nav-text-strong, #000); }
+.site-nav a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; border-radius: 2px; }
+.site-nav .theme-toggle { flex: none; margin-right: -8px; }
+
+/* ---------- Phone and tablet header (900px and down) ---------- */
+/* Hamburger on the left, light/dark toggle on the right. */
+.site-mobile-header { justify-content: space-between; }
+.site-mobile-header .site-mobile-menu-trigger { place-items: center start; padding: 0 0 0 20px; width: 64px; }
+.site-mobile-header .theme-toggle { margin: 0 14px 0 0 !important; }
+/* The open menu: the pages stacked in the middle of the screen. */
+.site-mobile-menu {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 28px !important;
+  padding: 56px 20px !important;
+  font-family: var(--chrome-sans) !important;
+  text-align: center;
+}
+.site-mobile-menu a { font-family: var(--chrome-sans); font-size: 22px !important; line-height: 1.3 !important; }
+
+
+/* ---------- Footer ---------- */
+/* Framer's footer note makes way for ours. */
+[class*="-container"]:has(> .framer-TJFvs) { display: none !important; }
+
+.site-footer {
+  max-width: var(--chrome-max);
+  margin: 0 auto;
+  padding: 0 var(--chrome-pad);
+  box-sizing: border-box;
+  font-family: var(--chrome-sans);
+}
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  /* The cat ducks away when it would cover the links (site-navigation.js), so no extra room for it. */
+  padding: 48px 0 56px;
+  border-top: 1px solid var(--site-hairline, rgba(0, 0, 0, .08));
+}
+/* With the footer last on the page, it takes over the room #main kept for the cat. */
+body:has(> .site-footer) #main { padding-bottom: 0 !important; }
+.site-footer__hand {
+  display: inline-block;
+  margin: 0;
+  color: var(--site-nav-text-strong, #000);
+  font: 400 30px/1.1 var(--chrome-hand);
+}
+.site-footer__links { display: flex; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.site-footer__links a {
+  color: var(--site-nav-text, #707070);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid var(--site-hairline, rgba(0, 0, 0, .08));
+  transition: color .2s ease, border-color .2s ease;
+}
+/* Hover: the link and its underline darken, and the arrow nudges out. */
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible { color: var(--site-nav-text-strong, #000); border-color: currentColor; }
+.site-footer__links a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; border-radius: 2px; }
+.site-footer__arrow { display: inline-block; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.site-footer__links a:hover .site-footer__arrow,
+.site-footer__links a:focus-visible .site-footer__arrow { transform: translate(2px, -2px); }
+
+@media (max-width: 640px) {
+  .site-footer { padding: 0 20px; }
+  .site-footer__inner { flex-direction: column; align-items: start; gap: 20px; padding-top: 40px; padding-bottom: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__logo, .site-nav__links a::after, .site-footer__arrow { transition: none; }
+}
+
+/* ---------- Previous / next project (end of each case study) ---------- */
+/* Framer's own Next/Previous Project block makes way for this row. */
+[data-project-nav-replaced="true"] { display: none !important; }
+
+.site-pager {
+  max-width: var(--chrome-max);
+  margin: 0 auto;
+  /* The case study above already ends with 64px of room. */
+  padding: 8px var(--chrome-pad) 0;
+  box-sizing: border-box;
+  font-family: var(--chrome-sans);
+}
+.site-pager__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--site-hairline, rgba(0, 0, 0, .08));
+}
+.site-pager__link {
+  position: relative;
+  padding: 4px 0;
+  color: var(--site-nav-text, #707070);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+/* Same hover as the nav: the text darkens and an underline sweeps in. */
+.site-pager__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.site-pager__link:hover, .site-pager__link:focus-visible { color: var(--site-nav-text-strong, #000); }
+.site-pager__link:hover::after, .site-pager__link:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.site-pager__link:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; border-radius: 2px; }
+/* The row sits between two lines: its own above, the footer's below. */
+.site-pager + .site-footer .site-footer__inner { padding-top: 48px; }
+@media (max-width: 640px) { .site-pager { padding: 0 20px; } .site-pager__inner { padding: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .site-pager__link::after { transition: none; } }
+
+/* ---------- End of the page ---------- */
+/* The case-study section menu fades out once the Previous/Next row is on screen. */
+.case-study-local-nav { transition: opacity .3s ease, visibility .3s; }
+html.site-at-end .case-study-local-nav { opacity: 0; visibility: hidden; pointer-events: none; }
+/* The cat ducks down out of sight while it would cover the footer links. */
+.mc-root:not(.static) { transition: opacity .3s ease, transform .3s ease; }
+html.site-cat-tucked .mc-root:not(.static) { opacity: 0; transform: translateY(24px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .case-study-local-nav, .mc-root:not(.static) { transition: none; }
+}

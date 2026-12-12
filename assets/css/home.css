@@ -1,0 +1,192 @@
+/* Home page (index.html): hero and the "Selected work" folders.
+   The nav and footer come from site-chrome.css / site-navigation.js like every other page.
+   Built from the explore/home-h15 mockup. */
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/playfair/playfair-display-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --home-ink: #1a1a1a;
+  --home-ink-2: #6b6b69;
+  --home-muted: #8f8f8a;           /* the big grey statement: 3.3:1, large text */
+  --home-line: rgba(0, 0, 0, .08);
+  --home-blue: #4a6fd1;
+  --home-folder: #efefec;
+  --home-chip: #fff;
+  --home-chip-line: rgba(0, 0, 0, .12);
+  --home-frame: #e9e5dd;           /* the photo's border */
+  --home-edge: rgba(0, 0, 0, .28); /* hairline around each folder */
+  --home-shadow: rgba(30, 30, 40, .07);
+  --home-sans: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --home-serif: "Playfair Display", Georgia, serif;
+  --home-hand: "Caveat", "Comic Sans MS", cursive;
+}
+:root[data-theme="dark"] {
+  --home-ink: var(--c-text);
+  --home-ink-2: var(--c-text-2);
+  --home-muted: #9a9993;
+  --home-line: var(--c-border);
+  --home-blue: #93b4ff;
+  --home-folder: #22221f;
+  --home-chip: #2a2926;
+  --home-chip-line: rgba(255, 255, 255, .14);
+  --home-frame: #3a3833;
+  --home-edge: rgba(255, 255, 255, .16);
+  --home-shadow: rgba(0, 0, 0, .35);
+}
+
+html, body { margin: 0; background: var(--site-bg, #fff); }
+body { color: var(--home-ink); font: 400 16px/1.6 var(--home-sans); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+
+.home { max-width: 1120px; margin: 0 auto; padding: 0 32px; box-sizing: border-box; }
+.home *, .home *::before, .home *::after { box-sizing: border-box; }
+.home a { color: inherit; text-decoration: none; }
+.home img { display: block; max-width: 100%; }
+
+/* ---------- Hero ---------- */
+.home .hero { display: grid; grid-template-columns: minmax(0, 1fr) 1px 340px; gap: 0 56px; padding: 72px 0 128px; }
+.home .hero__rule { background: var(--home-line); }
+/* Name in Playfair italic with a soft blurred echo; the statement stays in grey Switzer */
+.home .hero__name { position: relative; isolation: isolate; margin: 0; font: italic 500 clamp(48px, 6.4vw, 84px)/1 var(--home-serif); letter-spacing: -0.015em; }
+.home .hero__name::after { content: attr(data-text); position: absolute; inset: 0; z-index: -1; filter: blur(10px); opacity: .25; transform: translate(4px, 6px); }
+.home .hero__line { margin: 18px 0 0; max-width: 17ch; font: 500 clamp(30px, 4.2vw, 54px)/1.1 var(--home-sans); letter-spacing: -0.03em; color: var(--home-muted); }
+.home .hero__line .hand { font: 400 1.05em/1 var(--home-hand); color: var(--home-blue); letter-spacing: 0; }
+.home .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 620px; margin: 56px 0 0; }
+.home .facts dt { font: 500 15px/1.4 var(--home-sans); }
+.home .facts dd { margin: 4px 0 0; color: var(--home-ink-2); }
+
+/* Right column: the photo, taped down with gingham washi tape */
+.home .side__me { position: relative; width: 190px; }
+.home .photo { position: relative; display: block; width: 168px; transform: rotate(-4deg); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.home .photo:hover { transform: rotate(-4deg) scale(1.12); }
+.home .photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 34%; border-radius: 14px; border: 6px solid var(--home-frame);
+                   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .18)); }
+.home .tape { position: absolute; z-index: 1; width: 74px; height: 22px; opacity: .72;
+  background: repeating-linear-gradient(90deg, rgba(74, 111, 209, .26) 0 6px, transparent 6px 12px),
+              repeating-linear-gradient(0deg, rgba(74, 111, 209, .26) 0 6px, transparent 6px 12px), #f3f6fd;
+  background-position: 1px 2px;
+  clip-path: polygon(0 0, 100% 0, 97% 18%, 100% 36%, 96% 54%, 100% 72%, 97% 88%, 100% 100%, 0 100%, 3% 84%, 0 66%, 4% 48%, 0 30%, 3% 14%);
+  filter: drop-shadow(0 1px 1px rgba(30, 40, 80, .12)); }
+.home .tape--tr { left: calc(100% - 50px); top: -2px; transform: rotate(38deg); }
+.home .tape--bl { left: -22px; top: calc(100% - 26px); transform: rotate(32deg); }
+.home .side__hi { margin: 32px 0 6px; font: 500 20px/1.3 var(--home-sans); }
+.home .side__hi .hand { font: 400 24px/1 var(--home-hand); color: var(--home-blue); margin-left: 4px; }
+.home .side__bio { margin: 0; color: var(--home-ink-2); font-size: 16px; line-height: 1.7; }
+/* Key phrases in the bio are questions for the cat */
+.home .side__bio button { all: unset; cursor: pointer; color: var(--home-ink); text-decoration: underline dotted; text-decoration-color: var(--home-blue);
+                          text-underline-offset: 4px; text-decoration-thickness: 1.5px; border-radius: 3px; transition: background-color .2s; }
+.home .side__bio button:hover, .home .side__bio button:focus-visible { background: color-mix(in srgb, var(--home-blue) 12%, transparent); text-decoration-style: solid; }
+.home .side__bio button:focus-visible { outline: 2px solid var(--home-blue); outline-offset: 2px; }
+.home .side__hint { margin: 14px 0 0; font: 400 19px/1.2 var(--home-hand); color: var(--home-blue); }
+
+@media (max-width: 1024px) {
+  .home .hero { grid-template-columns: 1fr; gap: 48px; padding: 48px 0 96px; }
+  .home .hero__rule { height: 1px; }
+  .home .side { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 32px; align-items: start; }
+  .home .side__me { width: 150px; }
+  .home .photo { width: 132px; }
+  .home .side__hi { margin-top: 0; }
+}
+@media (max-width: 809.98px) {
+  .home { padding: 0 20px; }
+  .home .hero { padding-top: 40px; }
+}
+@media (max-width: 560px) {
+  .home .facts { grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+  .home .side { grid-template-columns: 1fr; row-gap: 28px; }
+  .home .side__me { margin-left: 6px; }
+}
+
+/* ---------- Motion: words drift in from a soft blur, once ---------- */
+.home .hero__name, .home .hero__line, .home .facts { animation: home-settle 1.1s cubic-bezier(.22, 1, .36, 1) both; }
+.home .hero__line { animation-delay: .18s; }
+.home .facts { animation-delay: .36s; }
+@keyframes home-settle { from { opacity: 0; filter: blur(10px); transform: translateY(14px); } to { opacity: 1; filter: blur(0); transform: none; } }
+/* The blurred echo behind the name drifts slowly, like breath */
+.home .hero__name::after { animation: home-drift 7s ease-in-out infinite alternate; }
+@keyframes home-drift { from { transform: translate(3px, 5px); opacity: .2; } to { transform: translate(9px, 11px); opacity: .32; } }
+/* The flower turns slowly and spins on hover */
+.home .hero__line .hand { display: inline-block; animation: home-turn 14s linear infinite; }
+.home .hero__line .hand:hover { animation-duration: 1.2s; }
+@keyframes home-turn { to { transform: rotate(360deg); } }
+/* The right column joins in: the photo is laid down, the tape pressed on, then the words settle */
+.home .side__me .photo { animation: home-lay .9s cubic-bezier(.22, 1, .36, 1) .3s backwards; }
+@keyframes home-lay { from { opacity: 0; transform: rotate(5deg) translateY(18px) scale(.96); } }
+.home .tape { animation: home-stick .5s cubic-bezier(.22, 1, .36, 1) 1s backwards; }
+.home .tape--bl { animation-delay: 1.15s; }
+@keyframes home-stick { from { opacity: 0; scale: 1.25; } }
+.home .side__hi, .home .side__bio, .home .side__hint { animation: home-settle 1.1s cubic-bezier(.22, 1, .36, 1) backwards; }
+.home .side__hi { animation-delay: .5s; }
+.home .side__bio { animation-delay: .62s; }
+.home .side__hint { animation-delay: 1.15s; }
+
+/* ---------- Selected work: folders ---------- */
+.home .section-label { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--home-line); font: 400 13px/1.4 var(--home-sans); color: var(--home-ink-2); }
+.home .folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 32px; margin: 0; padding: 56px 0 120px; list-style: none; }
+.home .folders > li { display: flex; }
+.home .folder { position: relative; display: block; width: 100%; padding: 10px 10px 26px; border-radius: 0 18px 18px 18px; background: var(--home-folder);
+                /* A hairline edge plus soft shadows (drop-shadow follows the tab's shape too) */
+                filter: drop-shadow(0 0 .5px var(--home-edge)) drop-shadow(0 2px 3px rgba(0, 0, 0, .05)) drop-shadow(0 14px 28px var(--home-shadow));
+                transition: transform .5s cubic-bezier(.22, 1, .36, 1), filter .4s; }
+/* The tab: same color as the folder, so it reads as one object */
+.home .folder__tab { position: absolute; left: 0; bottom: 100%; padding: 7px 18px 3px; border-radius: 12px 12px 0 0; background: inherit;
+                     font: 400 19px/1 var(--home-hand); color: var(--home-ink-2); white-space: nowrap; }
+.home .folder__tab::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 14px; height: 14px;
+                            background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--home-folder) 14px); }
+.home a.folder:hover { transform: translateY(-4px);
+                       filter: drop-shadow(0 0 .5px var(--home-edge)) drop-shadow(0 3px 5px rgba(0, 0, 0, .06)) drop-shadow(0 22px 40px var(--home-shadow)); }
+.home a.folder:focus-visible { outline: 2px solid var(--home-blue); outline-offset: 6px; }
+.home .folder__media { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #fff; container-type: inline-size; }
+.home .folder__media .thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.home a.folder:hover .thumb { transform: scale(1.025); }
+.home .folder__body { padding: 22px 14px 0; }
+.home .folder__title { margin: 0; font: 500 19px/1.35 var(--home-sans); letter-spacing: -0.01em; color: var(--home-ink); }
+.home .folder__result { margin: 6px 0 0; color: var(--home-ink-2); font-size: 15px; line-height: 1.6; }
+.home .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.home .chips li { padding: 5px 12px; border: 1px solid var(--home-chip-line); border-radius: 999px; background: var(--home-chip); font-size: 13px; line-height: 1.3; color: var(--home-ink-2); }
+
+/* Coming soon: a badge in the thumbnail's top-right corner */
+.home .badge-soon { position: absolute; top: 3cqw; right: 3cqw; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px;
+                    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .4); backdrop-filter: blur(4px);
+                    font: 500 11px/1 var(--home-sans); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .88); }
+.home .badge-soon i { width: 7px; height: 7px; border-radius: 50%; background: #e3a33b; box-shadow: 0 0 0 0 rgba(227, 163, 59, .5); animation: home-soon 2s ease-out infinite; }
+@keyframes home-soon { 70%, 100% { box-shadow: 0 0 0 6px rgba(227, 163, 59, 0); } }
+
+/* UDS typewriter: drawn over the still, sized to the card (cqw); the still shows when motion is reduced */
+.home .type { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2.8cqw; text-align: center;
+              background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 255, 255, .6), transparent 70%), #e2ebe6; }
+.home .type__label { display: inline-flex; align-items: center; gap: .9cqw; padding: .75cqw 1.4cqw .75cqw .9cqw; border-radius: 999px; background: rgba(255, 255, 255, .75);
+                     font: 500 1.9cqw/1 var(--home-sans); color: #4c5f57; box-shadow: 0 .4cqw 1.1cqw -.5cqw rgba(20, 50, 40, .25); }
+.home .type__label i { width: 2.1cqw; height: 2.1cqw; border-radius: 50%; background: #35594f; }
+.home .type__name { position: relative; min-height: 1em; font: 600 8cqw/1 var(--home-sans); letter-spacing: -0.04em; color: #24453c; white-space: nowrap; }
+.home .type__ghost { visibility: hidden; }
+.home .type__live { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.home .type__out .dim { color: #7f978e; }
+.home .type__caret { display: inline-block; width: .45cqw; height: 7.4cqw; margin-left: .6cqw; vertical-align: -.9cqw; background: #24453c; border-radius: 2px; animation: home-blink 1s steps(1) infinite; }
+@keyframes home-blink { 50% { opacity: 0; } }
+
+@media (max-width: 809.98px) {
+  .home .folders { grid-template-columns: 1fr; gap: 64px; padding: 48px 0 80px; }
+  .home .folder__body { padding: 18px 8px 0; }
+  .home .folder__title { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .hero *, .home .hero__name::after { animation: none !important; }
+  .home .type { display: none; }
+  .home .badge-soon i { animation: none; }
+  .home .folder, .home .thumb, .home .photo { transition: none; }
+}
+
+/* ---------- Folders fan out as they come into view (home.js) ----------
+   Desktop: the four start stacked like a pile in the middle, then deal out into the grid.
+   Phones: each one rises in as it reaches the screen. */
+.home .folders > li { transition: transform 1s cubic-bezier(.22, 1, .36, 1), opacity .6s ease; }
+.home .folders.is-waiting > li { transition: none; }
+@media (prefers-reduced-motion: reduce) { .home .folders > li { transition: none; } }

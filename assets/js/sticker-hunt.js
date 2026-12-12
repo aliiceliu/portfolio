@@ -59,13 +59,17 @@
     const element = document.querySelector(selector);
     return element?.getClientRects().length ? element.getBoundingClientRect() : null;
   };
+  const footerSpot = () => {
+    const r = rectOf(".site-footer__hand");
+    return r && { left: Math.min(r.right + 16, clientWidth() - size - 10), top: r.top + r.height / 2 - size / 2 };
+  };
   const spots = {
     // Home: on the sticker sheet's corners (sun top-left, moon bottom-right).
     sun: () => { const r = rectOf(".ah-sheet"); return r && { left: r.left - size * 0.5, top: r.top - size * 0.55 }; },
     moon: () => { const r = rectOf(".ah-sheet"); return r && { left: r.right - size * 0.55, top: r.bottom - size * 0.45 }; },
-    // About: either side of the "Find me elsewhere" footer note.
-    cloud: () => { const r = rectOf(".framer-TJFvs"); return r && { left: Math.max(10, r.left - size - 28), top: r.top + r.height * 0.3 }; },
-    star: () => { const r = rectOf(".framer-TJFvs"); return r && { left: Math.min(r.right + 28, clientWidth() - size - 10), top: r.top + r.height * 0.25 }; },
+    // About: just after the footer's "have a wonderful day" sign-off (day and night share the spot).
+    cloud: () => footerSpot(),
+    star: () => footerSpot(),
     // Play: either side of the album, or on its bottom corners when there's no margin.
     loaf: () => {
       const r = rectOf(".pa-cover");
