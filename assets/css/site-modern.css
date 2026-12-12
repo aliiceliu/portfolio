@@ -97,7 +97,7 @@ html[data-theme="dark"] .site-grain { mix-blend-mode: screen; opacity: 0.07; }
    right from the first paint instead of waiting for site-modern.js. Only the element that names
    Poppins/Playfair is switched, so handwriting set further in (the album's --hand font) stays. */
 html.cs-modern :is(
-  .pa-root, .pa-head h1, .pa-title p, .pa-tip, .pa-lb, .pa-lb-cap span,   /* Play: photo album */
+  .pa-root, .pa-title p, .pa-tip, .pa-lb, .pa-lb-cap span,   /* Play: photo album */
   .gb-dialog,                                                            /* Play: stamp guestbook */
   .site-mobile-menu, .site-mobile-header,                                /* phone navigation */
   .case-study-local-nav, .case-study-drawer__panel                       /* case-study side menu */
@@ -106,6 +106,8 @@ html.cs-modern :is(
 }
 
 
-/* Home hero name stays in Playfair Display in the preview too */
+/* Titles that stay in Playfair Display: the old home hero name and the Play page heading (italic) */
 html.cs-modern .ah-root .ah-name,
-html.cs-modern .ah-root .ah-name[data-site-font] { font-family: "Playfair Display", Georgia, serif !important; }
+html.cs-modern .ah-root .ah-name[data-site-font],
+html.cs-modern .pa-head h1,
+html.cs-modern .pa-head h1[data-site-font] { font-family: "Playfair Display", Georgia, serif !important; }

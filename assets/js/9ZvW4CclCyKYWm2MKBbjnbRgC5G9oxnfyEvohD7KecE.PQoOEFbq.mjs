@@ -4,8 +4,8 @@ import{t as e}from"./rolldown-runtime.Dh6celcD-decaf864.js";import{A as t,C as n
 .pa-root *,.pa-portal *{box-sizing:border-box}
 .pa-root button,.pa-portal button{font:inherit;color:inherit}
 .pa-head{max-width:var(--maxw,1040px);margin:0 auto 18px;padding-inline:4px}
-.pa-head h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:28px;line-height:1.2;text-wrap:balance;color:var(--ink)}
-.pa-head p{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--muted);max-width:60ch}
+.pa-head h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(30px,3.4vw,40px);line-height:1.15;letter-spacing:-0.015em;text-wrap:balance;color:var(--ink)}
+.pa-head p{margin:10px 0 0;font-size:16px;line-height:1.5;color:var(--muted);max-width:none;text-wrap:pretty}
 .pa-cover{position:relative;max-width:var(--maxw,1040px);margin-inline:auto;background:var(--cover);border-radius:18px;padding:clamp(10px,2.4vw,22px) clamp(10px,2.4vw,22px) clamp(10px,2.4vw,22px) clamp(22px,4.4vw,42px);
   box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 40px -18px rgba(40,36,24,.45),0 2px 6px rgba(40,36,24,.15)}
 .pa-cover::before{content:"";position:absolute;left:clamp(10px,2vw,20px);top:14px;bottom:14px;width:2px;border-left:2px dashed rgba(255,255,255,.55)}
