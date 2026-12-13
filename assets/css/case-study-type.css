@@ -367,13 +367,13 @@ p.framer-text.framer-styles-preset-ox056n {
 .framer-Jaj3L :is(.framer-10523bt, .framer-11x4ysy, .framer-12j11o0) { display: none !important; }
 /* Stat Tile's definition sits in its title block: space it from the paragraph like the others */
 .framer-Jaj3L .framer-1t71oi8 { gap: 24px !important; }
-.framer-Jaj3L .framer-18nk80k { gap: 64px !important; }
+.framer-Jaj3L :is(.framer-18nk80k, .framer-ukd0jv) { gap: 64px !important; }
 /* "Explorations" labels */
 .framer-Jaj3L :is(.framer-1m94rn3, .framer-yn5swn, .framer-4d3g60, .framer-17gvum1) { display: none !important; }
 @media (max-width: 809.98px) {
   .framer-Jaj3L :is(.framer-1rhqyc1, .framer-n7tm01, .framer-12au9f3, .framer-14hr7la) { padding-top: 32px !important; }
   .framer-Jaj3L .cs-comp__title { font-size: 18px !important; }
-  .framer-Jaj3L .framer-18nk80k { gap: 48px !important; }
+  .framer-Jaj3L :is(.framer-18nk80k, .framer-ukd0jv) { gap: 48px !important; }
   .framer-Jaj3L .cs-comp__def { font-size: 15px !important; }
 }
 
