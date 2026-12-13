@@ -1,8 +1,8 @@
-// Smooth open/close for the case-study accordions (native <details>: .cs-acc and .cs-pp).
+// Smooth open/close for the case-study accordions (native <details>: .cs-acc, .cs-pp and .cs-note).
 // The height eases between closed and open, and the content fades and slides in, instead of snapping.
 // With "reduce motion" on, the browser's instant toggle is left alone.
 (() => {
-  const SELECTOR = "details.cs-acc > summary, details.cs-pp > summary";
+  const SELECTOR = "details.cs-acc > summary, details.cs-pp > summary, details.cs-note > summary";
   const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 

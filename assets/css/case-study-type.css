@@ -425,15 +425,12 @@ p.framer-text.framer-styles-preset-ox056n {
   outline: 2px solid var(--cs-link);
   outline-offset: 2px;
 }
-/* Show the chosen image block */
-.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):has(.cs-switch__input[value="spec"]:checked)
-  > :is(.framer-oyq5rc, .framer-1snavk1, .framer-1r5nxp, .framer-1t99fwm),
-.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):not(:has(.cs-switch__input[value="spec"]:checked))
-  > :is(.framer-ewivbd, .framer-rm6ofe, .framer-nz2scx, .framer-lomxu9) {
+/* Show the chosen view: "New design" (before/after slider) or "Explorations" */
+.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):has(.cs-switch__input[value="explore"]:checked) > .cs-comp-new,
+.framer-Jaj3L :is(.framer-14n9szm, .framer-k19op8, .framer-w8y7v7, .framer-11ciwk2):not(:has(.cs-switch__input[value="explore"]:checked))
+  > :is(.framer-oyq5rc, .framer-1snavk1, .framer-1r5nxp, .framer-1t99fwm) {
   display: none !important;
 }
-/* The spec block's own "Spec Sheet" label: the switch names it now */
-.framer-Jaj3L :is(.framer-1oua6bt, .framer-1ajuhdz, .framer-11ori0l, .framer-1uivsj5) { display: none !important; }
 
 /* ---------------------------------------------------------------------------------------------
    Urban Design System: hand-built sections ("Key pain points", "The new design").
@@ -667,16 +664,16 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
 .framer-mu8mU .cs-qpp .cs-rows { margin-top: 16px; }
 @media (max-width: 809.98px) { .framer-mu8mU .cs-qpp .cs-row__sub { font-size: 14px; } }
 
-/* Questionnaire: one-line summary at the top of each Explorations view */
-.framer-mu8mU .cs-exp-desc {
+/* One-line summary at the top of each Explorations view (Questionnaire and UDS components) */
+:is(.framer-mu8mU, .framer-Jaj3L) .cs-exp-desc {
   align-self: stretch;
   width: 100%;
   margin: 0 0 16px;
   font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
   color: var(--cs-ink-2);
 }
-.framer-mu8mU .cs-exp-desc strong { font-weight: 500; color: var(--cs-ink); }
-@media (max-width: 809.98px) { .framer-mu8mU .cs-exp-desc { font-size: 14px; } }
+:is(.framer-mu8mU, .framer-Jaj3L) .cs-exp-desc strong { font-weight: 500; color: var(--cs-ink); }
+@media (max-width: 809.98px) { :is(.framer-mu8mU, .framer-Jaj3L) .cs-exp-desc { font-size: 14px; } }
 
 /* UDS component feedback quotes (pulled out of the paragraph) */
 .framer-Jaj3L .cs-quote {
@@ -833,3 +830,77 @@ html.cs-modern .framer-Jaj3L .cs-callout__body strong { font-weight: 500; }
   .framer-Jaj3L :is(.framer-cfq0y4, .cs-aiy, .framer-tnpcu6) { padding-top: 32px !important; }
   .framer-Jaj3L .framer-cfq0y4 { margin-top: 16px; }
 }
+
+/* Component intros: lead with the pain point each component answers */
+.framer-Jaj3L .cs-comp__pp { font-weight: 600; color: var(--cs-ink); }
+html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
+
+/* Notes in the callout format (YAML choice, hidden layers) */
+.framer-Jaj3L :is(.cs-callout--dev, .cs-callout--note) { width: 100%; box-sizing: border-box; }
+.framer-Jaj3L .cs-callout__tag {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+/* The hidden-layers note sits in a flex column that already spaces it */
+.framer-Jaj3L .cs-callout--dev:has(+ .framer-1f07371) { margin-top: 0; }
+
+/* Match the Framer callouts exactly: bar drawn inside the box (text starts 24px in, not 27px), body in the darker grey */
+.framer-Jaj3L .cs-callout { border-left: 0; box-shadow: inset 3px 0 0 var(--cs-link); }
+.framer-Jaj3L .cs-callout__body { color: var(--token-b56a9b1e-1dad-4db3-a9fe-8723f076a8c1, #515151); }
+
+/* "Auditing what AI builds": the dev note and the AI-limitations note as two stacked accordions under the
+   hidden-layers photo, in the callout look (soft grey, green bar). The dev note starts open. */
+.framer-Jaj3L .cs-notes { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.framer-Jaj3L .cs-note {
+  background: var(--cs-surface-soft);
+  box-shadow: inset 3px 0 0 var(--cs-link);
+  border-radius: 0 12px 12px 0;
+}
+.framer-Jaj3L .cs-note__summary {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; cursor: pointer; list-style: none;
+}
+.framer-Jaj3L .cs-note__summary::-webkit-details-marker { display: none; }
+.framer-Jaj3L .cs-note__summary:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 2px; border-radius: 0 12px 12px 0; }
+.framer-Jaj3L .cs-note__head { display: block; }
+.framer-Jaj3L .cs-note__title { display: block; font: 500 16px/1.5 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-note__summary:hover .cs-note__title { color: var(--cs-link); }
+.framer-Jaj3L .cs-note .cs-pp__chev { margin-left: 24px; }
+.framer-Jaj3L .cs-note[open] > .cs-note__summary { padding-bottom: 8px; }
+.framer-Jaj3L .cs-note[open] > .cs-note__summary .cs-pp__chev::after { transform: translateY(1px) rotate(-135deg); }
+.framer-Jaj3L .cs-note[open][data-cs-closing] > .cs-note__summary .cs-pp__chev::after { transform: translateY(-2px) rotate(45deg); }
+.framer-Jaj3L .cs-note__body {
+  margin: 0; padding: 0 64px 16px 24px;
+  font: 400 16px/var(--cs-body-line-height) var(--cs-sans);
+  color: var(--token-b56a9b1e-1dad-4db3-a9fe-8723f076a8c1, #515151);
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-note__body { font-size: 14px; padding-right: 24px; }
+  .framer-Jaj3L .cs-note .cs-pp__chev { margin-left: 16px; }
+}
+
+/* "I started my work by establishing the basics." sits closer to its accordion list (72px → 32px, 56px → 24px on phones) */
+.framer-Jaj3L .framer-8k3yli > .framer-1qcl34u { margin-top: -40px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .framer-8k3yli > .framer-1qcl34u { margin-top: -32px; } }
+
+/* UDS components, "New design" view: legacy screen (before) vs. the new component (after) in one slider.
+   The two images can have different shapes, so both sit centered on a soft panel instead of filling it. */
+.framer-Jaj3L .cs-comp-new { width: 100%; }
+.framer-Jaj3L .cs-ba--comp { margin-top: 0; aspect-ratio: 16 / 9; background: #f3f3f1; }
+.framer-Jaj3L .cs-ba--comp .cs-ba__before { background: #f3f3f1; }
+.framer-Jaj3L .cs-ba--comp .cs-ba__after,
+.framer-Jaj3L .cs-ba--comp .cs-ba__before img {
+  box-sizing: border-box; width: 100%; height: 100%;
+  padding: 56px 48px 40px; object-fit: contain; object-position: center;
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ba--comp { aspect-ratio: 4 / 3; }
+  .framer-Jaj3L .cs-ba--comp .cs-ba__after,
+  .framer-Jaj3L .cs-ba--comp .cs-ba__before img { padding: 40px 12px 16px; }
+}
+/* Explorations view: description, quotes, then the image */
+.framer-Jaj3L :is(.framer-oyq5rc, .framer-1snavk1, .framer-1r5nxp, .framer-1t99fwm) > .cs-quotes { align-self: stretch; margin: 0 0 16px; }
