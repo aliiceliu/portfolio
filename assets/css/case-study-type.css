@@ -904,3 +904,98 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 }
 /* Explorations view: description, quotes, then the image */
 .framer-Jaj3L :is(.framer-oyq5rc, .framer-1snavk1, .framer-1r5nxp, .framer-1t99fwm) > .cs-quotes { align-self: stretch; margin: 0 0 16px; }
+
+/* Approach: traditional bottom-up vs my top-down flow */
+.framer-Jaj3L .cs-flow { margin: 0; width: 100%; display: flex; flex-direction: column; gap: 40px; font-family: var(--cs-sans); }
+.framer-Jaj3L .cs-flow__label { margin: 0 0 14px; font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-flow__row--new .cs-flow__label { color: var(--cs-ink); }
+.framer-Jaj3L .cs-flow__steps { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; gap: 0; }
+.framer-Jaj3L .cs-flow__step { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; }
+.framer-Jaj3L .cs-flow__step + .cs-flow__step::before { content: ""; flex: none; width: 16px; height: 16px; margin: 0 12px; background: var(--cs-ink-2); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.framer-Jaj3L .cs-flow__box {
+  flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center; text-align: center;
+  min-height: 52px; padding: 10px 16px; box-sizing: border-box;
+  border: 1.5px solid var(--cs-ink); border-radius: 10px;
+  font: 500 15px/1.35 var(--cs-sans); color: var(--cs-ink);
+}
+.framer-Jaj3L .cs-flow__row--old .cs-flow__box { border-color: color-mix(in srgb, var(--cs-ink-2) 45%, transparent); border-style: dashed; color: var(--cs-ink-2); font-weight: 400; opacity: .8; }
+.framer-Jaj3L .cs-flow__row--old .cs-flow__step + .cs-flow__step::before { opacity: .5; }
+.framer-Jaj3L .cs-flow__step--key .cs-flow__box { border-color: var(--cs-link); color: var(--cs-link); background: color-mix(in srgb, var(--cs-link) 8%, transparent); }
+@media (max-width: 1199.98px) {
+  .framer-Jaj3L .cs-flow__box { font-size: 14px; padding: 8px 10px; }
+  .framer-Jaj3L .cs-flow__step + .cs-flow__step::before { margin: 0 6px; width: 14px; }
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-flow { gap: 32px; }
+  .framer-Jaj3L .cs-flow__row--old .cs-flow__steps { flex-wrap: wrap; row-gap: 8px; }
+  .framer-Jaj3L .cs-flow__row--old .cs-flow__step { flex: 0 0 auto; }
+  .framer-Jaj3L .cs-flow__row--old .cs-flow__box { min-height: 0; padding: 6px 10px; font-size: 13px; }
+  .framer-Jaj3L .cs-flow__row--new .cs-flow__steps { flex-direction: column; }
+  .framer-Jaj3L .cs-flow__row--new .cs-flow__step { flex-direction: column; align-items: stretch; }
+  .framer-Jaj3L .cs-flow__row--new .cs-flow__step + .cs-flow__step::before { align-self: center; margin: 8px 0; transform: rotate(90deg); }
+  }
+/* Approach flow sits in a panel like the other visuals */
+.framer-Jaj3L .cs-flow { box-sizing: border-box; padding: 36px 40px 40px; background: var(--cs-surface-soft); border: 1px solid var(--cs-line); border-radius: 12px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-flow { padding: 24px 20px; } }
+@media (max-width: 389.98px) { .framer-Jaj3L .cs-flow { padding: 20px 16px; } }
+/* Two body paragraphs in a row inside a hand-built block */
+.framer-Jaj3L .cs-block .cs-next__body + .cs-next__body { margin-top: 16px; }
+
+/* Enlarge button on the before/after sliders, and the full-screen viewer (assets/js/cs-zoom.js) */
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom {
+  position: absolute; right: 12px; bottom: 12px; z-index: 2;
+  width: 36px; height: 36px; padding: 0; border: 1px solid rgba(0, 0, 0, 0.12); border-radius: 8px;
+  background: rgba(255, 255, 255, 0.94); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  cursor: zoom-in; transition: transform .15s ease, background-color .15s ease;
+}
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; background: #1a1a1a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom:hover { background: #fff; transform: scale(1.06); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 2px; }
+@media (max-width: 809.98px) {
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+}
+
+.cs-zoom {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(12, 12, 12, 0.93); animation: cs-zoom-in .18s ease-out;
+}
+@keyframes cs-zoom-in { from { opacity: 0; } to { opacity: 1; } }
+.cs-zoom__stage { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 24px 24px; box-sizing: border-box; width: 100%; height: 100%; justify-content: center; }
+.cs-zoom .cs-ba.cs-ba--zoomed {
+  margin: 0; flex: none;
+  width: min(100%, calc((100vh - 140px) * var(--zoom-ratio)));
+  border-color: rgba(255, 255, 255, 0.18); border-radius: 10px;
+}
+.cs-zoom__hint { margin: 0; font: 400 13px/1.4 var(--cs-sans, sans-serif); color: rgba(255, 255, 255, 0.7); }
+.cs-zoom__close {
+  position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; background: rgba(255, 255, 255, 0.08); cursor: pointer;
+}
+.cs-zoom__close::before, .cs-zoom__close::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 1.5px; background: #fff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cs-zoom__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.cs-zoom__close:hover { background: rgba(255, 255, 255, 0.16); }
+.cs-zoom__close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 809.98px) {
+  .cs-zoom__stage { padding: 64px 12px 16px; }
+  .cs-zoom .cs-ba.cs-ba--zoomed { width: 100%; }
+}
+.cs-zoom__turn { display: none; }
+.cs-zoom .cs-ba.cs-ba--zoomed, .cs-zoom .cs-ba--zoomed .cs-ba__range { touch-action: pinch-zoom; }
+@media (max-width: 809.98px) and (orientation: portrait) {
+  .cs-zoom__turn { display: inline; }
+  .cs-zoom__hint { text-align: center; max-width: 280px; }
+}
+/* Phone held sideways: fit the height instead, leaving room for the close button */
+@media (max-height: 500px) and (orientation: landscape) {
+  .cs-zoom__stage { padding: 12px 64px 8px; gap: 6px; }
+  .cs-zoom .cs-ba.cs-ba--zoomed { width: min(100%, calc((100vh - 48px) * var(--zoom-ratio))); }
+  .cs-zoom__close { top: 10px; right: 10px; }
+}
