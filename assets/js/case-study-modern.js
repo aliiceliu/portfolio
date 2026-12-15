@@ -65,3 +65,17 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* UDS token anatomy animation: play it slower so each part of the token name can be read.
+   Framer's video component has no speed setting, so set playbackRate whenever it (re)starts. */
+(function () {
+  const SLOW = { "OA2tWJJu5u7Cfzg5IgWi9bGTmN4.mp4": 0.6, "MLWPbW1dUQawJLhhun3dBwpgJak.mp4": 0.6, "uds-old-create-trigger.mp4": 0.5 };
+  const rateFor = (v) => SLOW[(v.currentSrc || v.src || "").split("/").pop().split("?")[0]];
+  const apply = (e) => {
+    const v = e.target;
+    if (!(v instanceof HTMLVideoElement)) return;
+    const r = rateFor(v);
+    if (r && v.playbackRate !== r) { v.defaultPlaybackRate = r; v.playbackRate = r; }
+  };
+  ["loadedmetadata", "play", "playing", "ratechange"].forEach((t) => document.addEventListener(t, apply, true));
+})();

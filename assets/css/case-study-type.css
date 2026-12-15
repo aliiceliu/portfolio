@@ -999,3 +999,331 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   .cs-zoom .cs-ba.cs-ba--zoomed { width: min(100%, calc((100vh - 48px) * var(--zoom-ratio))); }
   .cs-zoom__close { top: 10px; right: 10px; }
 }
+
+/* UDS header, under the title: a row of facts (label above value, no card), then an
+   "Overview" label and two paragraphs. Replaces the Role / Team grid and the old intro. */
+.framer-Jaj3L .cs-intro { width: 100%; font-family: var(--cs-sans); }
+/* Eyebrow above the title. The title block spaces its children 24px apart; pull the title up to 10px. */
+.framer-Jaj3L .cs-eyebrow {
+  align-self: flex-start;
+  margin: 0 0 -14px;
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+/* The top section used its own column (20px padding, then 93%); put it on the same 90% column as
+   every section below, so its left edge lines up with "Impact" at every width. */
+.framer-Jaj3L .framer-1g7gg8o { padding-left: 0 !important; padding-right: 0 !important; }
+.framer-Jaj3L .framer-z052pb { width: 90% !important; }
+.framer-Jaj3L .cs-facts { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; }
+.framer-Jaj3L .cs-facts__label,
+.framer-Jaj3L .cs-intro__label {
+  margin: 0 0 10px;
+  font: 500 11px/1.5 var(--cs-sans);
+  letter-spacing: .08em;  /* same as the other section labels */
+  text-transform: uppercase;
+  color: var(--cs-ink-2);
+}
+.framer-Jaj3L .cs-facts__value { margin: 0; font: 500 15px/1.5 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-intro__label { margin: 56px 0 16px; }
+.framer-Jaj3L .cs-intro__body { margin: 0; font: 400 16px/var(--cs-body-line-height) var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-intro__body + .cs-intro__body { margin-top: 16px; }
+/* Bold phrases: Medium and near-black, like the rest of the case study */
+.framer-Jaj3L .cs-intro__body strong { font-weight: 500; color: var(--cs-ink); }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-facts { gap: 16px 32px; }
+  .framer-Jaj3L .cs-intro__label { margin-top: 40px; }
+  .framer-Jaj3L .cs-intro__body { font-size: 15px; }
+}
+
+/* Challenge: one row of short steps (how property managers used the old page) with the biggest
+   friction point marked in red, then a bracket for the team's side of the problem. Replaces the
+   animated legacy page. Modeled on a simple "friction point" flow: few words, one highlight. */
+.framer-Jaj3L .cs-friction {
+  --cs-warn: #c2412b;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 36px 32px;
+  border: 1px solid var(--cs-line);
+  border-radius: 12px;
+  background: var(--cs-surface-soft);
+  font-family: var(--cs-sans);
+  text-align: center;
+}
+:root[data-theme="dark"] .framer-Jaj3L .cs-friction { --cs-warn: #f19a86; }
+.framer-Jaj3L .cs-friction__flow { display: flex; justify-content: center; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
+.framer-Jaj3L .cs-friction__step { position: relative; display: flex; align-items: center; }
+.framer-Jaj3L .cs-friction__step + .cs-friction__step::before {
+  content: ""; flex: none; width: 14px; height: 16px; margin: 0 6px; background: var(--cs-ink-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.framer-Jaj3L .cs-friction__pill {
+  display: inline-block; padding: 7px 10px; white-space: nowrap;
+  border: 1.5px solid var(--cs-ink); border-radius: 10px;
+  font: 500 13px/1.3 var(--cs-sans); color: var(--cs-ink);
+}
+.framer-Jaj3L .cs-friction__step--key .cs-friction__pill { border-color: var(--cs-warn); color: var(--cs-warn); }
+/* The highlighted step is longer: let it wrap to two lines so the row still fits */
+.framer-Jaj3L .cs-friction__pill--wrap { max-width: 210px; white-space: normal; text-align: center; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-friction__pill--wrap { max-width: none; } }
+/* Label above the highlighted step, joined to it by a short line */
+.framer-Jaj3L .cs-friction__tag {
+  position: absolute; left: calc(50% + 18px); bottom: calc(100% + 22px); transform: translateX(-50%);
+  white-space: nowrap; font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-warn);
+}
+.framer-Jaj3L .cs-friction__tag::after { content: ""; position: absolute; left: 50%; top: calc(100% + 4px); width: 1.5px; height: 16px; background: var(--cs-warn); }
+.framer-Jaj3L .cs-friction__caption { margin: 16px 0 0; font: 400 12px/1.5 var(--cs-sans); color: var(--cs-ink-2); }
+/* Screenshot of the old page above the flow; the bottom margin leaves room for the friction label */
+.framer-Jaj3L .cs-friction__before { margin: 0 0 84px; padding: 0; }
+.framer-Jaj3L .cs-friction__before img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--cs-line); box-shadow: 0 12px 32px -12px rgba(20, 40, 35, .28); }
+/* Bracket under the whole flow, then the team's problem in one line */
+.framer-Jaj3L .cs-friction__team { margin: 28px auto 0; max-width: 680px; }
+.framer-Jaj3L .cs-friction__bracket { position: relative; display: block; height: 12px; border: 1.5px solid var(--cs-ink-2); border-top: 0; border-radius: 0 0 8px 8px; }
+.framer-Jaj3L .cs-friction__bracket::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 10px; background: var(--cs-ink-2); }
+.framer-Jaj3L .cs-friction__team-text { margin: 18px 0 0; font: 500 15px/1.5 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-friction__team-label { display: block; margin-bottom: 4px; font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+/* "How might we" label on the question callout */
+.framer-Jaj3L .cs-callout__title--hmw { font-size: 11px !important; font-weight: 500 !important; letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2) !important; }
+@media (max-width: 1199.98px) {
+  .framer-Jaj3L .cs-friction { padding-left: 20px; padding-right: 20px; }
+  .framer-Jaj3L .cs-friction__pill { padding: 7px 10px; font-size: 13px; }
+  .framer-Jaj3L .cs-friction__step + .cs-friction__step::before { margin: 0 6px; width: 14px; }
+}
+/* Phones and small tablets: the steps stack, the label sits above the highlighted step */
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-friction { padding: 28px 20px; }
+  .framer-Jaj3L .cs-friction__before { margin-bottom: 32px; }
+  .framer-Jaj3L .cs-friction__flow { flex-direction: column; }
+  .framer-Jaj3L .cs-friction__step { flex-direction: column; }
+  .framer-Jaj3L .cs-friction__step + .cs-friction__step::before { margin: 8px 0; transform: rotate(90deg); }
+  .framer-Jaj3L .cs-friction__pill { font-size: 14px; }
+  .framer-Jaj3L .cs-friction__tag { position: static; transform: none; margin-bottom: 6px; }
+  .framer-Jaj3L .cs-friction__tag::after { content: none; }
+}
+
+/* Sneak peek: headline + one sentence, then the redesigned page on its own (the Challenge shows the old one). */
+.framer-Jaj3L .cs-peek { width: 100%; }
+.framer-Jaj3L .framer-13q51du { gap: 4px !important; } /* label sits right above the headline, as in the Challenge */
+.framer-Jaj3L .cs-peek__title { margin: 0; font: 500 22px/1.35 var(--cs-sans); letter-spacing: -0.01em; color: var(--cs-ink); }
+.framer-Jaj3L .cs-peek__body { margin: 16px 0 32px; font: 400 16px/1.8 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-peek__body strong { font-weight: 500; color: var(--cs-ink); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--single { aspect-ratio: 1896 / 785; touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-peek__title { font-size: 20px; }
+  .framer-Jaj3L .cs-peek__body { font-size: 15px; margin-bottom: 24px; }
+}
+/* Sneak peek image: the whole image is the enlarge button. Hovering shows a magnifier; touch screens show it in the corner. */
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover {
+  inset: 0; right: 0; bottom: 0; width: 100%; height: 100%;
+  border: 0; border-radius: 0; background: rgba(20, 20, 20, 0); box-shadow: none; transition: background-color .2s ease;
+}
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover::before {
+  -webkit-mask: none; mask: none; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255, 255, 255, .96); box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+  opacity: 0; transform: scale(.85); transition: opacity .2s ease, transform .2s ease;
+}
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; background: #1a1a1a;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M12.5 12.5 17 17M8.5 6v5M6 8.5h5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='8.5' cy='8.5' r='5.5'/%3E%3Cpath d='M12.5 12.5 17 17M8.5 6v5M6 8.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transition: opacity .2s ease;
+}
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover:is(:hover, :focus-visible) { transform: none; background: rgba(20, 20, 20, .06); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover:is(:hover, :focus-visible)::before { opacity: 1; transform: scale(1); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover:is(:hover, :focus-visible)::after { opacity: 1; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover:focus-visible { outline-offset: -2px; }
+@media (hover: none) {
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover::before { inset: auto 8px 8px auto; margin: 0; width: 34px; height: 34px; opacity: 1; transform: none; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover::after { inset: auto 16px 16px auto; margin: 0; width: 18px; height: 18px; opacity: 1; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba__zoom--cover:is(:hover, :focus-visible) { background: transparent; }
+}
+/* Sneak peek panel: light green tint so the payoff stands apart from the grey panels around it */
+:root html.cs-modern .framer-Jaj3L .framer-1lm7xbi, html.cs-modern body .framer-Jaj3L .framer-1lm7xbi {
+  background-color: #eef5f2 !important;
+  --border-color: #d2e3dc !important;
+}
+:root[data-theme="dark"] .framer-Jaj3L .framer-1lm7xbi, html.cs-modern[data-theme="dark"] body .framer-Jaj3L .framer-1lm7xbi {
+  background-color: hsl(171 25% 16%) !important;
+  --border-color: hsl(164 17% 30%) !important;
+}
+/* Same breathing room above the sneak peek as below it, so it reads as its own section */
+.framer-Jaj3L .framer-1lm7xbi { margin-top: 64px !important; }
+@media (max-width: 809.98px) { .framer-Jaj3L .framer-1lm7xbi { margin-top: 32px !important; } }
+/* New design: three principles, always visible, as short columns (stack on phones) */
+.framer-Jaj3L .cs-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 8px 0 0; padding: 24px 0; list-style: none; border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line); font-family: var(--cs-sans); margin-top: 20px; }
+.framer-Jaj3L .cs-principle { display: flex; flex-direction: column; gap: 6px; padding: 0 24px; }
+.framer-Jaj3L .cs-principle:first-child { padding-left: 0; }
+.framer-Jaj3L .cs-principle:last-child { padding-right: 0; }
+.framer-Jaj3L .cs-principle + .cs-principle { border-left: 1px solid var(--cs-line); }
+.framer-Jaj3L .cs-principle__label { font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-link); }
+.framer-Jaj3L .cs-principle__title { font: 500 17px/1.35 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-principle__desc { font: 400 15px/1.5 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-lofi { margin: var(--cs-gap-visual, 32px) 0 0; padding: 0; }
+.framer-Jaj3L .cs-lofi .cs-ba { margin-top: 0; }
+.framer-Jaj3L .cs-lofi__caption { margin: 12px 0 0; font: 400 13px/1.5 var(--cs-sans); color: var(--cs-ink-2); text-align: center; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-principles { grid-template-columns: 1fr; padding: 0; }
+  .framer-Jaj3L .cs-principle, .framer-Jaj3L .cs-principle:first-child, .framer-Jaj3L .cs-principle:last-child { padding: 16px 0; }
+  .framer-Jaj3L .cs-principle + .cs-principle { border-left: 0; border-top: 1px solid var(--cs-line); }
+}
+/* Foundations: two open items (tokens, color), one line for the standard pieces, then a one-sentence callout */
+/* The column has a large flex gap (72px), so pull these up: ~28px under the last item, ~48px before the callout */
+.framer-Jaj3L .framer-1qcl34u { --found-gap: 72px; }
+.framer-Jaj3L .cs-found__list { margin: 0; padding: 4px 0 8px; list-style: none; display: grid; gap: 10px; font: 400 15px/1.6 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-found__list strong { font-weight: 500; color: var(--cs-ink); }
+.framer-Jaj3L .cs-found__callout { width: 100%; box-sizing: border-box; margin-top: calc(48px - var(--found-gap)); }
+@media (max-width: 809.98px) { .framer-Jaj3L .framer-1qcl34u { --found-gap: 56px; } }
+/* Item 03's list lines up under its title, like the text in Colors */
+.framer-Jaj3L .cs-found__list { padding-left: var(--cs-acc-label-col); }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-found__list { padding-left: 0; } }
+/* Challenge flow: "Feel overwhelmed" is outlined in red; the biggest friction point also gets a red tint fill */
+.framer-Jaj3L .cs-friction__step--minor .cs-friction__pill { border-color: var(--cs-warn); color: var(--cs-warn); }
+.framer-Jaj3L .cs-friction__step--key .cs-friction__pill { background: color-mix(in srgb, var(--cs-warn) 10%, transparent); }
+/* Component design: one repeated pattern per component, nothing behind tabs —
+   label, headline, two sentences, admin quote, then one first-try → final image. */
+.framer-Jaj3L .cs-cd { width: 100%; box-sizing: border-box; border-top: 1px solid var(--cs-line); padding-top: 48px; font-family: var(--cs-sans); }
+.framer-Jaj3L .cs-cd__label { margin: 0 0 6px; font: 500 11px/1.5 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-cd__title { margin: 0; font: 500 20px/1.35 var(--cs-sans); letter-spacing: -0.01em; color: var(--cs-ink); }
+.framer-Jaj3L .cs-cd__body { margin: 12px 0 0; font: 400 16px/1.8 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-cd__body strong { font-weight: 500; color: var(--cs-ink); }
+.framer-Jaj3L .cs-cd__quote { margin: 24px 0 0; }
+.framer-Jaj3L .cs-cd__img { margin-top: 32px; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-cd { padding-top: 32px; }
+  .framer-Jaj3L .cs-cd__title { font-size: 18px; }
+  .framer-Jaj3L .cs-cd__body { font-size: 15px; }
+  .framer-Jaj3L .cs-cd__img { margin-top: 24px; }
+}
+/* Component before/after: first try → final, each side tied back to the story.
+   Left chip = the Challenge step it caused (red, like the flow); right chip = the principle it serves (green). */
+.framer-Jaj3L .cs-ab {
+  --cs-warn: #c2412b;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 16px;
+  margin-top: 32px; padding: 28px; box-sizing: border-box; width: 100%;
+  border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); font-family: var(--cs-sans);
+}
+:root[data-theme="dark"] .framer-Jaj3L .cs-ab { --cs-warn: #f19a86; }
+.framer-Jaj3L .cs-ab__side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.framer-Jaj3L .cs-ab__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.framer-Jaj3L .cs-ab__label { font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-ab__chip { padding: 4px 10px; border: 1.5px solid; border-radius: 999px; font: 500 12px/1.3 var(--cs-sans); white-space: nowrap; }
+.framer-Jaj3L .cs-ab__chip--warn { border-color: var(--cs-warn); color: var(--cs-warn); }
+.framer-Jaj3L .cs-ab__chip--ok { border-color: var(--cs-link); color: var(--cs-link); background: color-mix(in srgb, var(--cs-link) 8%, transparent); }
+.framer-Jaj3L .cs-ab__shot { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 200px; padding: 20px; border-radius: 10px; background: #f3f6f5; box-sizing: border-box; }
+.framer-Jaj3L .cs-ab__shot img { display: block; max-width: 100%; height: auto; }
+.framer-Jaj3L .cs-ab__line { position: relative; margin: 0; padding-left: 24px; font: 400 14px/1.5 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-ab__line::before { position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; font: 700 11px/16px var(--cs-sans); text-align: center; color: #fff; }
+.framer-Jaj3L .cs-ab__line--bad::before { content: "!"; background: var(--cs-warn); }
+.framer-Jaj3L .cs-ab__line--good::before { content: "✓"; background: var(--cs-link); }
+:root[data-theme="dark"] .framer-Jaj3L .cs-ab__line::before { color: #1a1a1a; }
+.framer-Jaj3L .cs-ab__arrow { align-self: center; width: 18px; height: 18px; background: var(--cs-ink-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h12M9.5 3.5 14 8l-4.5 4.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ab { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 12px; margin-top: 24px; }
+  .framer-Jaj3L .cs-ab__arrow { justify-self: center; transform: rotate(90deg); }
+  .framer-Jaj3L .cs-ab__shot { min-height: 0; padding: 16px; }
+  .framer-Jaj3L .cs-ab__chip { white-space: normal; }
+}
+/* Challenge carousel: the old list and the old Create Trigger form, each with its own caption.
+   Slides share one frame size; the next one peeks in. Arrows + counter below; click a slide to enlarge. */
+.framer-Jaj3L .cs-car { margin: 0 0 84px; text-align: left; }
+.framer-Jaj3L .cs-car__track {
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.framer-Jaj3L .cs-car__track::-webkit-scrollbar { display: none; }
+.framer-Jaj3L .cs-car__slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.framer-Jaj3L .cs-car__frame { margin-top: 0; aspect-ratio: 16 / 10; background: #fff; }
+.framer-Jaj3L .cs-car__frame .cs-ba__after { object-fit: contain; padding: 12px; box-sizing: border-box; }
+.framer-Jaj3L .cs-car__cap { margin-top: 12px; text-align: center; }
+.framer-Jaj3L .cs-car__nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.framer-Jaj3L .cs-car__count { min-width: 40px; text-align: center; font: 500 12px/1 var(--cs-sans); color: var(--cs-ink-2); font-variant-numeric: tabular-nums; }
+.framer-Jaj3L .cs-car__btn {
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--cs-line); border-radius: 50%;
+  background: var(--cs-surface, #fff); cursor: pointer; position: relative; transition: opacity .15s ease;
+}
+.framer-Jaj3L .cs-car__btn::before {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: var(--cs-ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.framer-Jaj3L .cs-car__prev::before { transform: scaleX(-1); }
+.framer-Jaj3L .cs-car[data-at="start"] .cs-car__prev, .framer-Jaj3L .cs-car[data-at="end"] .cs-car__next { opacity: .35; pointer-events: none; }
+.framer-Jaj3L .cs-car__btn:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 2px; }
+:root[data-theme="dark"] .framer-Jaj3L .cs-car__btn { background: transparent; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-car { margin-bottom: 32px; }
+  .framer-Jaj3L .cs-car__frame { aspect-ratio: 4 / 3; }
+}
+/* Carousel slides zoomed in: the list fills its frame; the Create Trigger recording shows the top of the form
+   (title, the three steps being clicked, first fields) at close to full size. */
+.framer-Jaj3L .cs-car__frame--video { position: relative; overflow: hidden; border: 1px solid var(--cs-line); border-radius: 8px; background: #fff; box-sizing: border-box; }
+.framer-Jaj3L .cs-car__frame--video { display: flex; align-items: center; justify-content: center; padding: 12px; }
+/* Trim the recording to the form's side edges and top (x 56-656, y 24-854 of 704×854); every step stays whole */
+.framer-Jaj3L .cs-car__crop { position: relative; height: 100%; aspect-ratio: 600 / 830; max-width: 100%; overflow: hidden; border-radius: 4px; }
+.framer-Jaj3L .cs-car__video { position: absolute; display: block; width: 117.333%; height: auto; max-width: none; left: -9.333%; top: -2.892%; }
+/* Trigger template: the "what I changed" line after the quote; bigger text and images inside the before/after card */
+.framer-Jaj3L .cs-cd__then { margin-top: 24px; }
+.framer-Jaj3L .cs-ab__label { font-size: 12px; }
+.framer-Jaj3L .cs-ab__chip { font-size: 13px; padding: 5px 12px; }
+.framer-Jaj3L .cs-ab__line { font-size: 16px; padding-left: 28px; }
+.framer-Jaj3L .cs-ab__line::before { width: 18px; height: 18px; font-size: 12px; line-height: 18px; top: 2px; }
+.framer-Jaj3L .cs-ab__shot img { width: 100%; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-ab__line { font-size: 15px; } }
+/* Trigger template quote: a rule below as well as above */
+.framer-Jaj3L .cs-cd__quote { padding-bottom: 20px; border-bottom: 1px solid var(--cs-line); }
+/* Before/after captions: the exploration story sits under each side, so the main text stays short */
+.framer-Jaj3L .cs-ab__shot { flex: 0 0 auto; min-height: 180px; }
+.framer-Jaj3L .cs-ab__cap { display: flex; flex-direction: column; gap: 14px; }
+.framer-Jaj3L .cs-ab__line { font-size: 15px; line-height: 1.6; color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-ab__line strong { font-weight: 500; color: var(--cs-ink); }
+.framer-Jaj3L .cs-ab__line::before { top: 3px; }
+.framer-Jaj3L .cs-ab__quote { margin: 0 0 0 28px; padding: 0 0 0 14px; border-left: 2px solid color-mix(in srgb, var(--cs-warn) 45%, transparent); }
+.framer-Jaj3L .cs-ab__quote blockquote { margin: 0; font: italic 400 15px/1.55 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-ab__quote figcaption { margin-top: 6px; font: 500 11px/1.4 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-ab__arrow { align-self: start; margin-top: 130px; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ab__arrow { margin: 4px 0; align-self: center; }
+  .framer-Jaj3L .cs-ab__shot { min-height: 0; }
+}
+/* Before/after shots: a thin border so the image area reads apart from the card behind it */
+.framer-Jaj3L .cs-ab__shot { border: 1px solid var(--cs-line); }
+/* Small before/after shots (stat tile): show at natural size instead of stretching to the column */
+.framer-Jaj3L .cs-ab--natural .cs-ab__shot img { width: auto; max-width: 100%; }
+/* Component Design: header has no intro line (the previous section already sets it up) */
+.framer-Jaj3L .framer-m6jfmv { display: none; }
+/* YAML before/after: one plain caption under the slider, like the Challenge carousel.
+   It swaps when the slider passes the middle (the slider sets data-before). */
+.framer-Jaj3L .cs-ba-caps .cs-car__cap { margin-top: 12px; }
+.framer-Jaj3L .cs-ba:not([data-before]) + .cs-ba-caps .cs-ba-caps__before,
+.framer-Jaj3L .cs-ba[data-before] + .cs-ba-caps .cs-ba-caps__after { display: none; }
+/* AI step 01 before/after: a token dump (before) against one focused stylesheet (after) */
+.framer-Jaj3L .cs-y__c { color: #9a9a96; }
+.framer-Jaj3L .cs-y--dump { max-height: 300px; overflow: hidden; line-height: 1.7; font-size: 13px;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.framer-Jaj3L .cs-ai1__sheet { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 8px; border: 1px solid var(--cs-line); background: #fff; }
+.framer-Jaj3L .cs-ba--ai1 { margin-top: 32px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-y--dump { font-size: 11px; max-height: 240px; } }
+.framer-Jaj3L .cs-ba--ai1 { margin-top: 0; }
+.framer-Jaj3L .cs-ba--ai1 + .cs-ba-caps { margin-top: -8px; }
+/* Phone: show the first two swatches only, so the token names stay readable */
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ai1__sheet { aspect-ratio: 446 / 232; object-fit: cover; object-position: left center; }
+}
+/* AI step 03 before/after: Layer Counter panels, Cursor's draft (13 layers) vs my audit (3) */
+.framer-Jaj3L .cs-ai3__shot { display: block; width: 240px; max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.framer-Jaj3L .cs-ba--ai3 { margin-top: 0; }
+.framer-Jaj3L .cs-ba--ai3 + .cs-ba-caps { margin-top: -8px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-ai3__shot { width: 200px; } }
+.framer-Jaj3L .cs-ba--ai3 .cs-ba__panel .cs-ai3__shot { position: static; width: 240px; max-width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-ba--ai3 .cs-ba__panel .cs-ai3__shot { width: 200px; } }
+/* Final Solution panel: same light green tint as the Sneak Peek, so the payoff bookends the story */
+:root html.cs-modern .framer-Jaj3L .framer-17op7z1, html.cs-modern body .framer-Jaj3L .framer-17op7z1 {
+  background-color: #eef5f2 !important;
+  --border-color: #d2e3dc !important;
+}
+:root[data-theme="dark"] .framer-Jaj3L .framer-17op7z1, html.cs-modern[data-theme="dark"] body .framer-Jaj3L .framer-17op7z1 {
+  background-color: hsl(171 25% 16%) !important;
+  --border-color: hsl(164 17% 30%) !important;
+}

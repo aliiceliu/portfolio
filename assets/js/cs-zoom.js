@@ -25,7 +25,7 @@
   function show(slider, from) {
     close();
     var scope = slider.closest(".framer-Jaj3L, .framer-mu8mU");
-    var ratio = getComputedStyle(slider).aspectRatio.split("/").map(parseFloat);
+    var ratio = (slider.getAttribute("data-full-ratio") || getComputedStyle(slider).aspectRatio).split("/").map(parseFloat);
     var r = ratio.length === 2 && ratio[1] ? ratio[0] / ratio[1] : 2;
 
     var box = document.createElement("div");
@@ -44,6 +44,7 @@
     copy.classList.add("cs-ba--zoomed");
     copy.querySelectorAll(".cs-ba__zoom").forEach(function (b) { b.remove(); });
     copy.querySelectorAll("img").forEach(function (i) { i.loading = "eager"; });
+    copy.querySelectorAll("picture source").forEach(function (s) { s.remove(); }); // always the full image when enlarged
     var range = copy.querySelector(".cs-ba__range");
     var orig = slider.querySelector(".cs-ba__range");
     if (range) {
@@ -56,7 +57,9 @@
 
     var hint = document.createElement("p");
     hint.className = "cs-zoom__hint";
-    hint.innerHTML = "Drag to compare<span class=\"cs-zoom__turn\"> · Turn your phone sideways for a bigger view</span>";
+    hint.innerHTML = range
+      ? "Drag to compare<span class=\"cs-zoom__turn\"> · Turn your phone sideways for a bigger view</span>"
+      : "<span class=\"cs-zoom__turn\">Turn your phone sideways for a bigger view</span>";
 
     var stage = document.createElement("div");
     stage.className = "cs-zoom__stage";
