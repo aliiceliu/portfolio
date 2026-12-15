@@ -1327,3 +1327,8 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   background-color: hsl(171 25% 16%) !important;
   --border-color: hsl(164 17% 30%) !important;
 }
+/* Slider captions: cancel the parent's flex gap so every caption sits 12px under its slider, like the YAML one */
+.framer-Jaj3L :is(.cs-ba--ai1, .cs-ba--ai3) + .cs-ba-caps { margin-top: -32px; }
+@media (max-width: 809.98px) { .framer-Jaj3L :is(.cs-ba--ai1, .cs-ba--ai3) + .cs-ba-caps { margin-top: -24px; } }
+/* Overview label: tighter to its paragraph */
+.framer-Jaj3L .cs-intro__label { margin-bottom: 8px; }
