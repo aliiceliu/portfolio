@@ -44,6 +44,7 @@
     copy.classList.add("cs-ba--zoomed");
     copy.querySelectorAll(".cs-ba__zoom").forEach(function (b) { b.remove(); });
     copy.querySelectorAll("img").forEach(function (i) { i.loading = "eager"; });
+    copy.querySelectorAll("video").forEach(function (v) { v.muted = true; v.playsInline = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
     copy.querySelectorAll("picture source").forEach(function (s) { s.remove(); }); // always the full image when enlarged
     var range = copy.querySelector(".cs-ba__range");
     var orig = slider.querySelector(".cs-ba__range");
@@ -83,4 +84,31 @@
     var slider = b.closest(".cs-ba");
     if (slider) { e.preventDefault(); show(slider, b); }
   });
+})();
+
+/* Questionnaire hours explorations: each recording plays only while its card is hovered or focused,
+   and goes back to the start when the pointer leaves. */
+(function () {
+  function card(e) { return e.target.closest && e.target.closest(".cs-hv__card, .cs-hv__before"); }
+  function play(c) {
+    c.querySelectorAll("video").forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+  }
+  function stop(c) {
+    if (c.classList.contains("cs-hv__card--final") && !still) return; // keeps looping
+    c.querySelectorAll("video").forEach(function (v) { v.pause(); v.currentTime = 0; });
+  }
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The final design loops on its own; with reduced motion it waits for a hover like the others.
+  document.addEventListener("play", function (e) {
+    var c = e.target.closest && e.target.closest(".cs-hv__card--final, .cs-ap .cs-ba--ap");
+    if (still && c && !c.matches(":hover, :focus-within")) e.target.pause();
+  }, true);
+  document.addEventListener("pointerover", function (e) {
+    var c = card(e); if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) play(c);
+  });
+  document.addEventListener("pointerout", function (e) {
+    var c = card(e); if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) stop(c);
+  });
+  document.addEventListener("focusin", function (e) { var c = card(e); if (c) play(c); });
+  document.addEventListener("focusout", function (e) { var c = card(e); if (c && !c.contains(e.relatedTarget)) stop(c); });
 })();

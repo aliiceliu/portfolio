@@ -33,7 +33,7 @@
         ["Impact", "uds-reflections"],
         ["Challenge", "questionnaire-challenge"],
         ["Sneak Peek", "questionnaire-sneak-peek"],
-        ["Approach", "questionnaire-approach"],
+        ["Research", "questionnaire-approach"],
         ["Design", "questionnaire-design"],
         ["Final Solution", "questionnaire-final-solution"],
         ["Reflection", "questionnaire-reflections"],
