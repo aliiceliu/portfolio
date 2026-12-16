@@ -1740,3 +1740,73 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 /* Flow 1 slider: the old questionnaire fills the frame from the top left, like the After recording,
    instead of sitting in white bands */
 .framer-mu8mU .cs-ba--wt-ap .cs-ba__before img { object-fit: cover; object-position: left top; }
+
+/* UDS draft 2: walkthrough recording, key decisions and scaling with AI.
+   Decisions reuse the AI parts' head (label + title) and divider; visuals sit one visual gap below the text. */
+.framer-Jaj3L .cs-wtv { margin: var(--cs-gap-visual, 32px) 0 0; width: 100%; }
+.framer-Jaj3L .cs-ba--wtv { aspect-ratio: 1904 / 798; margin-top: 0; }
+.framer-Jaj3L .cs-ba--wtv video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.framer-Jaj3L #uds-decisions .cs-next__label + .cs-dec,
+.framer-Jaj3L #uds-ai .cs-next__body + .cs-aiy { margin-top: 32px; }
+.framer-Jaj3L .cs-dec > :is(.cs-flow, .cs-principles) { margin-top: var(--cs-gap-visual, 32px); }
+.framer-Jaj3L .cs-dec + .cs-dec { margin-top: 48px; }
+.framer-Jaj3L .cs-dec .cs-cd { margin-top: 40px; }
+.framer-Jaj3L .cs-dec .cs-cd__title { margin-top: 0; }
+.framer-Jaj3L .cs-aiy + .cs-aiy { margin-top: 48px; }
+.framer-Jaj3L .cs-aiy__body code, .framer-Jaj3L .cs-next__body code {
+  font: 400 .88em/1 var(--cs-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  padding: 2px 5px; border-radius: 4px; background: var(--cs-surface-soft); border: 1px solid var(--cs-line);
+  color: var(--cs-ink); white-space: nowrap;
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-dec + .cs-dec, .framer-Jaj3L .cs-aiy + .cs-aiy { margin-top: 32px; }
+  .framer-Jaj3L .cs-dec .cs-cd { margin-top: 32px; }
+  .framer-Jaj3L :is(.cs-aiy__body, .cs-next__body) code { white-space: normal; word-break: break-all; }
+}
+/* Dividers before Walkthrough, Decisions, Scaling with AI and Reflection, as on the Questionnaire:
+   one line the width of the text column, 48px above and below (32px on phones). */
+.framer-Jaj3L :is(#uds-walkthrough, #uds-decisions, #uds-ai, #uds-reflections-1) { position: relative; }
+.framer-Jaj3L :is(#uds-walkthrough, #uds-decisions, #uds-ai, #uds-reflections-1)::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(864px, calc(100% - 40px)); height: 1px; background: var(--cs-line); pointer-events: none;
+}
+.framer-Jaj3L :is(#uds-walkthrough, #uds-decisions, #uds-ai) { margin-top: 16px; padding-top: 48px; }
+/* The first decision follows its label directly; the principles lose their own bottom line
+   because the next decision opens with one. */
+.framer-Jaj3L #uds-decisions .cs-next__label + .cs-dec { border-top: 0; padding-top: 0 !important; margin-top: 0; }
+.framer-Jaj3L .cs-dec > .cs-principles { border-bottom: 0; padding-bottom: 0; }
+.framer-Jaj3L :is(.cs-aiy__body, .cs-next__body) code { margin: 0 1px; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L :is(#uds-walkthrough, #uds-decisions, #uds-ai) { margin-top: 0; padding-top: 32px; }
+}
+.framer-Jaj3L #uds-reflections-1 { padding-top: 48px !important; }
+.framer-Jaj3L #uds-walkthrough { margin-top: 0; }
+.framer-Jaj3L #uds-reflections-1 code {
+  font: 400 .88em/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 5px; margin: 0 1px; border-radius: 4px;
+  background: var(--cs-surface-soft); border: 1px solid var(--cs-line); color: var(--cs-ink);
+}
+@media (max-width: 809.98px) { .framer-Jaj3L #uds-reflections-1 { padding-top: 32px !important; } }
+@media (max-width: 809.98px) { .framer-Jaj3L #uds-walkthrough { margin-top: -16px; } }
+.framer-Jaj3L #uds-decisions .cs-next__label + .cs-dec { margin-top: 24px; }
+@media (max-width: 809.98px) { .framer-Jaj3L #uds-decisions .cs-next__label + .cs-dec { margin-top: 16px; } }
+/* Decision 01: "In hindsight" note on the color-named tokens */
+.framer-Jaj3L .cs-dec__note { margin-top: 8px; }
+.framer-Jaj3L .cs-callout__body code {
+  font: 400 .88em/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 5px; margin: 0 1px; border-radius: 4px;
+  background: var(--cs-surface-soft); border: 1px solid var(--cs-line); color: var(--cs-ink);
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L :is(.cs-aiy__body, .cs-next__body, .cs-callout__body) code { white-space: normal; word-break: normal; overflow-wrap: break-word; }
+}
+/* "In hindsight" opens on click: the title is the toggle, with a chevron that turns when open */
+.framer-Jaj3L .cs-hind { padding-top: 14px; padding-bottom: 14px; }
+.framer-Jaj3L .cs-hind__sum { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; }
+.framer-Jaj3L .cs-hind__sum::-webkit-details-marker { display: none; }
+.framer-Jaj3L .cs-hind__sum::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s ease;
+}
+.framer-Jaj3L .cs-hind[open] .cs-hind__sum::after { transform: translateY(2px) rotate(-135deg); }
+.framer-Jaj3L .cs-hind__sum:focus-visible { outline: 2px solid var(--cs-link); outline-offset: 4px; border-radius: 4px; }
+.framer-Jaj3L .cs-hind .cs-callout__body { margin-top: 8px; }
