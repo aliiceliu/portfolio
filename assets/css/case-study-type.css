@@ -1356,7 +1356,7 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 /* Questionnaire: the old questionnaire, in the same grey panel as the ideal flow. Click to enlarge. */
 .framer-mu8mU .cs-shot { margin: 0; padding: 24px; }
 .framer-mu8mU .cs-shot .cs-ba--single { margin-top: 0; }
-.framer-mu8mU .cs-ba--qold { aspect-ratio: 2520 / 1319; } /* also applies in the enlarged view */
+.framer-mu8mU .cs-ba--qold { aspect-ratio: 2288 / 1236; } /* also applies in the enlarged view */
 @media (max-width: 809.98px) {
   .framer-mu8mU .cs-shot { padding: 12px 12px 20px; }
 }
@@ -2091,3 +2091,10 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 /* UDS pain points: bold key phrases, and token names in a small bordered chip */
 .framer-Jaj3L .cs-pp__body strong { font-weight: 500; color: var(--cs-ink); }
 .framer-Jaj3L .cs-pp__body code { padding: 1px 6px; border: 1px solid var(--cs-line); border-radius: 5px; background: var(--cs-surface-soft); font-size: .88em; color: var(--cs-ink); white-space: nowrap; }
+.framer-mu8mU .cs-wt__body strong { font-weight: 500; color: var(--cs-ink); }
+/* Questionnaire overview: jump button removed, so give the text the same space above the divider as below it */
+.framer-mu8mU .framer-5jpic6 { padding-bottom: 48px !important; }
+@media (max-width: 809.98px) { .framer-mu8mU .framer-5jpic6 { padding-bottom: 32px !important; } }
+/* Questionnaire HMW: divider above the card, same spacing as the section dividers */
+.framer-mu8mU .framer-yy4nrj { border-top: 1px solid var(--cs-line); padding-top: 48px !important; margin-top: 24px; }
+@media (max-width: 809.98px) { .framer-mu8mU .framer-yy4nrj { padding-top: 32px !important; margin-top: 8px; } }
