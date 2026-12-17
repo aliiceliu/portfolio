@@ -2086,3 +2086,8 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 }
 .framer-mu8mU .cs-step__num { margin-right: 10px; font: 500 13px/1.4 var(--cs-sans); letter-spacing: .06em; color: var(--cs-link); }
 .framer-mu8mU .cs-step__body strong { font-weight: 500; color: var(--cs-ink); }
+/* UDS decisions 02 and 03: body follows the heading directly, same 16px gap as Decision 01 */
+.framer-Jaj3L .cs-dec > .cs-aiy__head + .cs-dec__part { margin-top: 0; }
+/* UDS pain points: bold key phrases, and token names in a small bordered chip */
+.framer-Jaj3L .cs-pp__body strong { font-weight: 500; color: var(--cs-ink); }
+.framer-Jaj3L .cs-pp__body code { padding: 1px 6px; border: 1px solid var(--cs-line); border-radius: 5px; background: var(--cs-surface-soft); font-size: .88em; color: var(--cs-ink); white-space: nowrap; }
