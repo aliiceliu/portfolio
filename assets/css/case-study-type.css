@@ -2015,3 +2015,74 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: min(864px, calc(100% - 40px)); height: 1px; background: var(--cs-line); pointer-events: none; z-index: 1;
 }
+/* Decision 01 diagram, larger on desktop so it holds its own next to the screenshots */
+@media (min-width: 1200px) {
+  .framer-Jaj3L .cs-lyr__box { padding: 56px 48px; gap: 28px; grid-template-columns: minmax(0, 1.4fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); }
+  .framer-Jaj3L .cs-lyr__col { gap: 16px; }
+  .framer-Jaj3L .cs-lyr__label { font-size: 12px; margin-bottom: 4px; }
+  .framer-Jaj3L .cs-lyr__ramp { grid-template-columns: 56px 1fr; gap: 12px; }
+  .framer-Jaj3L .cs-lyr code { font-size: 13px; }
+  .framer-Jaj3L .cs-lyr__sws { gap: 4px; }
+  .framer-Jaj3L .cs-lyr__sw { border-radius: 4px; }
+  .framer-Jaj3L .cs-lyr__arrow { width: 22px; height: 22px; margin-top: 26px; }
+  .framer-Jaj3L .cs-lyr__token { padding: 20px 22px; gap: 6px; border-radius: 12px; }
+  .framer-Jaj3L .cs-lyr__token code { font-size: 15px; }
+  .framer-Jaj3L .cs-lyr__token span { font-size: 13px; }
+  .framer-Jaj3L .cs-lyr__brands { gap: 16px; }
+  .framer-Jaj3L .cs-lyr__brands li { grid-template-columns: 24px auto 1fr; gap: 12px; }
+  .framer-Jaj3L .cs-lyr__dot { width: 24px; height: 24px; border-radius: 6px; }
+  .framer-Jaj3L .cs-lyr__brand { font-size: 16px; }
+}
+/* Tablet and phone: a bit more room too */
+@media (max-width: 1199.98px) {
+  .framer-Jaj3L .cs-lyr__box { padding-top: 40px; padding-bottom: 40px; }
+  .framer-Jaj3L .cs-lyr__brands { gap: 14px; }
+  .framer-Jaj3L .cs-lyr__dot { width: 20px; height: 20px; }
+  .framer-Jaj3L .cs-lyr__brand { font-size: 15px; }
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-lyr__box { padding: 28px 20px; gap: 18px; }
+  .framer-Jaj3L .cs-lyr__token code { font-size: 14px; }
+}
+
+/* Questionnaire: one main pain point (no accordion), placed before the old-form screenshot */
+.framer-mu8mU .cs-qpp--single { margin: 8px 0 0; }
+.framer-mu8mU .cs-qpp--single .cs-rows { margin: 0; padding: 0; list-style: none; }
+.framer-mu8mU .cs-qpp--single .cs-row__main { display: block; min-width: 0; }
+.framer-mu8mU .cs-qpp--single .cs-row__text { display: block; }
+/* Jump button removed: hide its empty wrapper */
+.framer-mu8mU .framer-ms3yd4:empty { display: none; }
+/* Questionnaire HMW: same emphasized card as the UDS HMW */
+.framer-mu8mU .cs-callout--hmw-big { padding: 36px 40px; border: 0; border-radius: 12px; box-shadow: none; background: var(--cs-surface-soft); }
+:root:not([data-theme="dark"]) .framer-mu8mU .cs-callout--hmw-big { background: #efefed; }
+.framer-mu8mU .cs-callout--hmw-big .cs-callout__title--hmw { margin: 0 0 14px; font-size: 12px !important; letter-spacing: .08em; color: var(--cs-ink-2) !important; }
+.framer-mu8mU .cs-callout--hmw-big .cs-callout__body { font: 500 22px/1.55 var(--cs-sans); letter-spacing: -0.005em; color: var(--cs-ink); }
+.framer-mu8mU .cs-callout--hmw-big .cs-callout__body strong { font-weight: 500; color: inherit; }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-callout--hmw-big { padding: 24px; }
+  .framer-mu8mU .cs-callout--hmw-big .cs-callout__body { font-size: 18px; }
+}
+/* Research header removed: the walkthrough now opens the section, so drop its own divider */
+.framer-mu8mU .framer-d9dd65 > .cs-wt:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Questionnaire: old-form screenshot without the grey container, like UDS images */
+.framer-mu8mU .cs-friction.cs-shot { padding: 0 !important; border: 0; border-radius: 0; background: none; }
+.framer-mu8mU .cs-shot .cs-friction__caption { margin-top: 12px; }
+/* Questionnaire hours iteration: stacked numbered steps, each with short text and one big visual on a soft mat */
+.framer-mu8mU .cs-steps { display: flex; flex-direction: column; gap: 56px; margin: 12px 0 0; padding: 0; list-style: none; text-align: left; }
+.framer-mu8mU .cs-step { display: flex; flex-direction: column; }
+.framer-mu8mU .cs-step__title { margin: 0; font: 500 17px/1.4 var(--cs-sans); color: var(--cs-ink); }
+.framer-mu8mU .cs-step__body { margin: 6px 0 0; font: 400 16px/var(--cs-body-line-height) var(--cs-sans); color: var(--token-b56a9b1e-1dad-4db3-a9fe-8723f076a8c1, rgb(81, 81, 81)); }
+.framer-mu8mU .cs-step__media { display: flex; justify-content: center; margin: 20px 0 0; padding: 40px; border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); }
+.framer-mu8mU .cs-step__media .cs-ba { margin: 0; height: 480px; width: auto; max-width: 100%; border-radius: 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .10); }
+.framer-mu8mU .cs-step > .cs-ep { margin-top: 20px; }
+@media (max-width: 1199.98px) { .framer-mu8mU .cs-step__media .cs-ba { height: 420px; } }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-steps { gap: 40px; }
+  .framer-mu8mU .cs-step__title { font-size: 16px; }
+  .framer-mu8mU .cs-step__body { font-size: 14px; }
+  .framer-mu8mU .cs-step__media { margin-top: 16px; padding: 24px 16px; }
+  .framer-mu8mU .cs-step__media .cs-ba { height: auto; width: min(100%, 240px); }
+  .framer-mu8mU .cs-step > .cs-ep { margin-top: 16px; }
+}
+.framer-mu8mU .cs-step__num { margin-right: 10px; font: 500 13px/1.4 var(--cs-sans); letter-spacing: .06em; color: var(--cs-link); }
+.framer-mu8mU .cs-step__body strong { font-weight: 500; color: var(--cs-ink); }

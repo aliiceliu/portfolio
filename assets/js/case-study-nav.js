@@ -25,13 +25,11 @@
       legacySelector: ".framer-hApqU",
       sections: [
         ["Overview", "questionnaire-overview"],
-        ["Impact", "uds-reflections"],
         ["Challenge", "questionnaire-challenge"],
-        ["Research", "questionnaire-approach"],
         ["Solution", "questionnaire-walkthrough"],
-        ["Iterations", "questionnaire-iterations"],
+        ["Iteration", "questionnaire-iterations"],
+        ["Outcome", "uds-reflections"],
         ["Reflection", "questionnaire-reflections"],
-        ["What's next", "questionnaire-whats-next"],
       ],
     },
   ];
