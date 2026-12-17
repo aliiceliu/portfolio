@@ -2098,3 +2098,43 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
 /* Questionnaire HMW: divider above the card, same spacing as the section dividers */
 .framer-mu8mU .framer-yy4nrj { border-top: 1px solid var(--cs-line); padding-top: 48px !important; margin-top: 24px; }
 @media (max-width: 809.98px) { .framer-mu8mU .framer-yy4nrj { padding-top: 32px !important; margin-top: 8px; } }
+/* UDS decision 04: three-step verify loop; the return path runs from step 03 back to step 02 */
+.framer-Jaj3L .cs-loop--verify .cs-loop__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.framer-Jaj3L .cs-loop--verify .cs-loop__return { margin-left: calc((100% - 80px) / 2 + 40px); margin-right: calc((100% - 80px) / 6); }
+.framer-Jaj3L .cs-loop__code { align-self: flex-start; margin-top: 2px; padding: 2px 7px; border: 1px solid var(--cs-line); border-radius: 5px; background: color-mix(in srgb, var(--cs-ink) 5%, transparent); font: 400 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--cs-ink); white-space: nowrap; }
+.framer-Jaj3L .cs-loop__pass { align-self: flex-start; margin-top: 8px; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, #1f7a4d 12%, transparent); font: 500 12px/1.4 var(--cs-sans); color: #1f7a4d; white-space: nowrap; }
+:root[data-theme="dark"] .framer-Jaj3L .cs-loop__pass { color: #7fd1a4; background: color-mix(in srgb, #7fd1a4 14%, transparent); }
+.framer-Jaj3L #uds-decisions .cs-aiy__body + .cs-loop { margin-top: 24px !important; }
+@media (max-width: 1199.98px) {
+  .framer-Jaj3L .cs-loop--verify .cs-loop__return { margin-left: calc((100% - 56px) / 2 + 28px); margin-right: calc((100% - 56px) / 6); }
+  .framer-Jaj3L .cs-loop__code { font-size: 11px; }
+}
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-loop--verify .cs-loop__steps { grid-template-columns: 1fr; }
+  .framer-Jaj3L .cs-loop--verify .cs-loop__return { margin: 20px 0 0; }
+  .framer-Jaj3L #uds-decisions .cs-aiy__body + .cs-loop { margin-top: 18px !important; }
+}
+/* UDS decision 04: terminal showing the verify check fail, get fixed, then pass (same dark panel in both themes) */
+.framer-Jaj3L .cs-term { margin: 24px 0 0; }
+.framer-Jaj3L .cs-term__win { overflow: hidden; border-radius: 12px; background: #1b1c1f; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 8px 28px rgba(0,0,0,.12); text-align: left; }
+.framer-Jaj3L .cs-term__bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.framer-Jaj3L .cs-term__bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a4b50; }
+.framer-Jaj3L .cs-term__bar span { margin-left: 8px; font: 500 12px/1 var(--cs-sans); color: #8b8d93; }
+.framer-Jaj3L .cs-term__body { display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; font: 400 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #e6e6e6; }
+.framer-Jaj3L .cs-term__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.framer-Jaj3L .cs-term__mark { flex: 0 0 auto; width: 1ch; }
+.framer-Jaj3L .cs-term__prompt { color: #7fd1c4; }
+.framer-Jaj3L .cs-term__name { flex: 0 0 13ch; color: #e6e6e6; }
+.framer-Jaj3L .cs-term__msg { color: #b6b8bd; }
+.framer-Jaj3L .cs-term__line--fail .cs-term__mark { color: #f28b82; }
+.framer-Jaj3L .cs-term__line--note { color: #8b8d93; }
+.framer-Jaj3L .cs-term__line--note .cs-term__msg { color: #8b8d93; font-style: italic; }
+.framer-Jaj3L .cs-term__line + .cs-term__line:not(.cs-term__line--fail):not(.cs-term__line--note):not(.cs-term__line--pass) { margin-top: 8px; }
+.framer-Jaj3L .cs-term__line--pass, .framer-Jaj3L .cs-term__line--pass .cs-term__msg { color: #7fd1a4; }
+:root[data-theme="dark"] .framer-Jaj3L .cs-term__win { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-term { margin-top: 18px; }
+  .framer-Jaj3L .cs-term__body { padding: 18px 16px 20px; font-size: 12px; gap: 8px; }
+  .framer-Jaj3L .cs-term__name { flex-basis: auto; }
+  .framer-Jaj3L .cs-term__line--fail .cs-term__msg { flex-basis: 100%; padding-left: calc(1ch + 12px); }
+}
