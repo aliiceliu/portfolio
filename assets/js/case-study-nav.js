@@ -9,13 +9,11 @@
       legacySelector: ".framer-k490ak-container",
       sections: [
         ["Overview", "uds-overview"],
-        ["Impact", "uds-reflections"],
         ["Challenge", "uds-challenge"],
         ["Solution", "uds-walkthrough"],
         ["Decisions", "uds-decisions"],
-        ["Scaling with AI", "uds-ai"],
+        ["Outcome", "uds-reflections"],
         ["Reflection", "uds-reflections-1"],
-        ["What's next", "uds-whats-next"],
       ],
     },
     {

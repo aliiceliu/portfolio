@@ -15,7 +15,7 @@
   // In the same order as the folders on the home page. Shelf Life isn't live yet, so the last
   // case study points people to Alice instead of a page.
   const caseStudies = [
-    { path: "urban-design-system", title: "Urban Design System", about: "From product foundations to an AI-ready system." },
+    { path: "urban-design-system", title: "Urban Design System", about: "Scaling a design system to 15+ brands." },
     { path: "questionnaire", title: "Property Onboarding", about: "Cutting setup time by up to 90%." },
     { path: "respulse", title: "ResPulse", about: "Making credit health visible and actionable for residents." },
   ];
