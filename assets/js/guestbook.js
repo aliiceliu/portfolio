@@ -1,6 +1,7 @@
 /*
  * Guestbook on the Play page (styles in assets/css/guestbook.css).
- * The guestbook is the last page (or pages) of the photo album. The album component renders empty
+ * Play now has one flat `.pa-gb-mount[data-gb-flat]` sheet at the bottom of the page. The notes below
+ * are for the old photo album, where the guestbook was the last page (or pages) of the album. The album component renders empty
  * `.pa-gb-mount` pages plus a "guestbook ✦" bookmark tab, and listens for three window events:
  *   guestbook:pages  (detail: page count)   how many guestbook pages to show
  *   album:guestbook  (detail: page index)   flip to that guestbook page
@@ -14,12 +15,14 @@
  * browser keeps in localStorage so it can remove its own stamp later.
  */
 (() => {
-  if (!/\/play(\.html)?$/.test(location.pathname) && !document.querySelector(".pa-root")) return;
+  if (!/\/play(\.html)?$/.test(location.pathname) && !document.querySelector(".pa-root, .pa-gb-mount")) return;
 
   // Stamps per guestbook page: beside the title on desktop (4 × 2), under it on phones (2 × 2).
   const isPhone = () => Boolean(document.querySelector(".pa-root.m"));
-  const perPage = () => (isPhone() ? 4 : 8);
   const MAX_STAMPS = 240; // newest first; plenty for a portfolio guestbook
+  // The Play page shows one flat sheet (`data-gb-flat`): every stamp on a single page, no empty slots.
+  const isFlat = () => Boolean(document.querySelector(".pa-gb-mount[data-gb-flat]"));
+  const perPage = () => (isFlat() ? MAX_STAMPS + 1 : isPhone() ? 4 : 8);
   const NAME_MAX = 24;
   const FROM_MAX = 32;
 
@@ -172,7 +175,7 @@
       const cells = items.map((s) => s.invite
         ? '<li class="gb-slot gb-slot--invite"><button type="button" class="gb-slot-invite">make your<br>stamp here ✦</button></li>'
         : stampHtml(s, { yours: Boolean(m && m.id === s.id) })).join("");
-      const empty = '<li class="gb-slot" aria-hidden="true"></li>'.repeat(size - items.length);
+      const empty = isFlat() ? "" : '<li class="gb-slot" aria-hidden="true"></li>'.repeat(size - items.length);
       const message = status === "error" ? "the guestbook couldn't load right now" : status === "loading" ? "loading stamps…" : soFar();
       mount.innerHTML = `
         <div class="pa-title gb-title">
@@ -273,7 +276,7 @@
         justAdded = entry.id;
         await refresh();
         window.dispatchEvent(new CustomEvent("album:guestbook", { detail: 0 }));
-        document.querySelector(".pa-root")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        document.querySelector(".pa-root, .pa-gb-mount")?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         window.miamMascot?.say?.("You're in the guestbook! ✦");
       } catch (error) {
         err.textContent = ADD_ERRORS[error.message] || "Something went wrong. Please try again.";

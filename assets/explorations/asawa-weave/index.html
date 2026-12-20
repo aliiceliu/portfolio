@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Weave</title>
+<meta name="claude:search" content="Weave is an interactive 3D art piece: a hanging sculpture of fine white mesh, made of flared saucers joined by thin necks, nested inside each other and floating on black. Move the mouse to swing the view around it and part the mesh. It looks like a Ruth Asawa wire sculpture knitted from mohair. Also called a generative sculpture or WebGL art.">
+<style>
+  :root { --fg: #f3ecdd; --line: rgba(243,236,221,.18); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: var(--fg); overflow: hidden;
+    font: 12px/1.5 ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .ui { transition: opacity .8s ease; }
+  body.idle .ui { opacity: 0; pointer-events: none; }
+  body.idle { cursor: none; }
+  button { position: fixed; top: 20px; right: 20px; z-index: 3; font: inherit; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--fg); background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+  button:hover { border-color: var(--fg); }
+  button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+  #hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); color: rgba(243,236,221,.5); z-index: 2; pointer-events: none; }
+  #hint.gone { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hint" class="ui">MOVE YOUR MOUSE</div>
+<button id="btnFull" class="ui" aria-label="Fullscreen">⛶</button>
+<script type="module" src="app.js?v=4"></script>
+</body>
+</html>

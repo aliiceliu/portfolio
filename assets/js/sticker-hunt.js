@@ -63,6 +63,14 @@
     const r = rectOf(".site-footer__hand");
     return r && { left: Math.min(r.right + 16, clientWidth() - size - 10), top: r.top + r.height / 2 - size / 2 };
   };
+  // Play: just after the "Play" title (kept on screen on narrow phones).
+  const headSpot = () => {
+    const r = rectOf(".play-head h1");
+    if (!r) return null;
+    const range = document.createRange(); range.selectNodeContents(document.querySelector(".play-head h1"));
+    const t = range.getBoundingClientRect();
+    return { left: Math.min(t.right + 18, clientWidth() - size - 10), top: t.top + t.height / 2 - size / 2 };
+  };
   const spots = {
     // Home: on the sticker sheet's corners (sun top-left, moon bottom-right).
     sun: () => { const r = rectOf(".ah-sheet"); return r && { left: r.left - size * 0.5, top: r.top - size * 0.55 }; },
@@ -70,17 +78,9 @@
     // About: just after the footer's "have a wonderful day" sign-off (day and night share the spot).
     cloud: () => footerSpot(),
     star: () => footerSpot(),
-    // Play: either side of the album, or on its bottom corners when there's no margin.
-    loaf: () => {
-      const r = rectOf(".pa-cover");
-      if (!r) return null;
-      return r.left >= size + 40 ? { left: r.left - size - 28, top: r.top + r.height * 0.55 } : { left: r.left + 14, top: r.bottom - size - 52 };
-    },
-    croissant: () => {
-      const r = rectOf(".pa-cover");
-      if (!r) return null;
-      return clientWidth() - r.right >= size + 40 ? { left: r.right + 28, top: r.top + r.height * 0.4 } : { left: r.right - size - 14, top: r.bottom - size - 52 };
-    },
+    // Play: just after the page title (day and night share the spot).
+    loaf: () => headSpot(),
+    croissant: () => headSpot(),
   };
   const path = location.pathname;
   const page = /about/.test(path) ? "about" : /play/.test(path) ? "play" : /\/(index\.html)?$/.test(path) ? "home" : null;

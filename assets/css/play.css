@@ -1,0 +1,95 @@
+/* Play (play.html): one board mixing small builds with Claude and hobbies (photos, fiber arts).
+   Every tile is a Home folder (home.css); its tab names what kind it is.
+   Exploration cards and their dialog come from explorations.css / explorations.js. */
+
+/* ---------- Header + filters ---------- */
+.home .play-head { padding: 40px 0 0; }
+.home .play-head h1 { margin: 0; font: italic 700 clamp(30px, 3.4vw, 40px)/1.15 var(--home-serif); letter-spacing: -0.015em; }
+.home .play-head p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--home-ink-2); }
+
+.home .play-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.home .play-filters button {
+  padding: 7px 14px; border-radius: 999px; border: .5px solid var(--home-chip-line); background: var(--home-chip);
+  font: 400 14px/1.2 var(--home-sans); color: var(--home-ink-2); cursor: pointer; transition: color .2s, background .2s, border-color .2s;
+}
+.home .play-filters button:hover { color: var(--home-ink); }
+.home .play-filters button[aria-pressed="true"] { background: var(--home-ink); border-color: var(--home-ink); color: var(--home-chip); }
+.home .play-filters button:focus-visible { outline: 2px solid var(--home-blue); outline-offset: 3px; }
+
+/* ---------- The board: a masonry of folders ---------- */
+.home .play-board { columns: 3; column-gap: 32px; margin: 0; padding: 40px 0 96px; list-style: none; }
+.home .play-board > li { break-inside: avoid; padding-top: 34px; margin-bottom: 30px; } /* room for each folder's tab */
+.home .play-board > li[hidden] { display: none; }
+
+/* Photo folders: the picture at its own shape, a one-line caption under it. Each opens large (play.js). */
+.home .play-photo { padding-bottom: 18px; cursor: zoom-in; }
+.home .play-photo__media { position: relative; display: block; border-radius: 12px; overflow: hidden; background: var(--home-frame); }
+.home .play-photo img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.home a.play-photo:hover img { transform: scale(1.025); }
+
+/* One caption style for every tile, the build's title included */
+.home .play-photo__caption,
+.home .play-board .xp-card .folder__title { display: block; margin: 14px 12px 0; font: 400 15px/1.5 var(--home-sans); letter-spacing: 0; color: var(--home-ink); }
+.home .play-board .xp-card { padding-bottom: 18px; }
+.home .play-board .xp-card .folder__body { padding: 0; }
+.home .play-board .xp-card .folder__result,
+.home .play-board .xp-card .chips { display: none; } /* the dialog has them */
+
+/* Tabs that name the kind of tile */
+.home .play-board .folder__tab { font-size: 18px; }
+
+/* "You can open this": a small round badge in the picture's corner. Enlarge on photos, play on builds. */
+.home .play-badge,
+.home .play-board .xp-card .folder__media::after {
+  content: ""; position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; border-radius: 50%;
+  background: color-mix(in srgb, var(--home-chip) 88%, transparent) var(--icon) center / 16px no-repeat;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1a1a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9'/%3E%3C/svg%3E");
+}
+.home .play-board .xp-card .folder__media::after {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z' fill='%231a1a1a'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .home .play-badge { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f2f2ef' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9'/%3E%3C/svg%3E"); }
+[data-theme="dark"] .home .play-board .xp-card .folder__media::after { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z' fill='%23f2f2ef'/%3E%3C/svg%3E"); }
+.home a.folder:hover .play-badge,
+.home .play-board a.xp-card:hover .folder__media::after { transform: scale(1.12); }
+
+/* ---------- Enlarged photo (play.js) ---------- */
+html.play-locked { overflow: hidden; }
+.play-lb { box-sizing: border-box; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #f2f2ef; }
+.play-lb[open] { display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; animation: play-lb-in .2s ease; }
+.play-lb::backdrop { background: rgba(14, 14, 16, .88); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@keyframes play-lb-in { from { opacity: 0; } }
+.play-lb__figure { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; min-width: 0; }
+.play-lb__figure img { display: block; max-width: 100%; max-height: calc(100dvh - 140px); width: auto; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }
+.play-lb__figure figcaption { font: 400 15px/1.5 "Switzer", "Helvetica Neue", Arial, sans-serif; text-align: center; }
+.play-lb__figure figcaption small { display: block; margin-top: 2px; font-size: 13px; color: rgba(242, 242, 239, .6); }
+.play-lb button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: inherit; font: 400 22px/1 system-ui, sans-serif; cursor: pointer; transition: background .2s; }
+.play-lb button:hover { background: rgba(255, 255, 255, .22); }
+.play-lb button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.play-lb__prev { grid-column: 1; justify-self: center; }
+.play-lb__next { grid-column: 3; justify-self: center; }
+.play-lb__close { position: fixed; top: 18px; right: 18px; }
+.play-lb__prev[hidden], .play-lb__next[hidden] { display: none; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 1024px) {
+  .home .play-board { columns: 2; column-gap: 28px; }
+}
+@media (max-width: 560px) {
+  .home .play-head { padding: 28px 0 0; }
+  /* Phones: the photo uses the full width; arrows sit under it (or swipe) */
+  .play-lb[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding: 0 12px 24px; }
+  .play-lb__figure { grid-column: 1 / -1; grid-row: 1; }
+  .play-lb__figure img { max-height: calc(100dvh - 190px); }
+  .play-lb__prev, .play-lb__next { grid-row: 2; }
+  .play-lb__prev { grid-column: 1; }
+  .play-lb__next { grid-column: 2; }
+  .home .play-board { columns: 1; padding-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .play-photo img, .home .play-badge, .home .play-board .xp-card .folder__media::after { transition: none; }
+  .play-lb[open] { animation: none; }
+}

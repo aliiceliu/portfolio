@@ -5,6 +5,8 @@
     ["/index.html", "./index.html"],
     ["/about", "./about.html"],
     ["/about.html", "./about.html"],
+    ["/explorations", "./play.html"],
+    ["/explorations.html", "./play.html"],
     ["/play", "./play.html"],
     ["/play.html", "./play.html"],
     ["/respulse", "./respulse.html"],
@@ -40,8 +42,8 @@
   // The site's pages, shared by the desktop nav and the phone menu.
   const navItems = [
     ["Work", "./index.html"],
-    ["About", "./about.html"],
     ["Play", "./play.html"],
+    ["About", "./about.html"],
     ["Resume", "./assets/Resume_Alice_Liu.pdf"],
   ];
   const caseStudies = /\/(respulse|questionnaire|urban-design-system)(\.html)?$/;
@@ -517,6 +519,9 @@
   function handleLocalNavigation(event) {
     const link = event.target.closest?.("a[href], [data-nested-link][href]");
     if (!link) return;
+    // Links that open a pop-up on this page (e.g. an exploration card on Home) are handled by their own
+    // script; it falls back to the link itself for cmd/ctrl-clicks.
+    if (link.matches('[aria-haspopup="dialog"]')) return;
 
     const destination = localHref(link.getAttribute("href"));
     if (!destination) return;
