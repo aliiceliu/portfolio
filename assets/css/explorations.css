@@ -103,3 +103,8 @@ html.xp-locked { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .xp-dialog[open], .xp-dialog[open]::backdrop { animation: none; }
 }
+
+/* Exploration folders carry no date: an empty tab, the same size as a short one, keeps the folder shape */
+.home .xp-card .folder__tab:empty { min-width: 88px; }
+.home .xp-card .folder__tab:empty::before { content: "\200b"; } /* an invisible character gives it the usual line height */
+.xp-arrow { display: inline-block; width: .8em; height: .8em; vertical-align: -.05em; }

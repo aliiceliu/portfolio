@@ -9,10 +9,46 @@
   const ASAWA = "./assets/media/explorations/asawa/";
   const EXPLORATIONS = [
     {
+      id: "filet-doorway",
+      title: "Filet Crochet Doorway",
+      summary: "A 3D filet crochet installation: a lace wall with an arched doorway, floating in the dark.",
+      tools: ["Claude", "Three.js"],
+      thumb: "./assets/media/explorations/filet-doorway-preview.jpg?v=3",
+      preview: "./assets/media/explorations/filet-doorway-preview.mp4?v=3", // 3.5 s seamless loop past the doorway (cross-faded), rendered frame by frame from the demo
+      recording: "./assets/media/explorations/filet-doorway-recording.mp4?v=1",
+      recordingPoster: "./assets/media/explorations/filet-doorway-recording.jpg?v=1",
+      demo: "./assets/explorations/filet-doorway/index.html?v=1",
+      recordingOnly: true, // the live piece is heavy: the dialog always plays the recording, with a link to try it live
+      demoLabel: "Interactive 3D wall of filet crochet lace with an arched doorway, floating in black.",
+      // DRAFT copy for Alice to edit
+      overview: "Filet crochet makes pictures from an **open mesh** with denser motifs worked into it. I wanted to turn a flat lace panel into a **space you could step into**.",
+      challenge: "**How could flat lace feel like a space without losing its delicacy?**",
+      solution: {
+        intro: "I asked Claude to:",
+        items: [
+          ["Lift the motifs off the net", "so they stand slightly in front, like raised stitches"],
+          ["Add a second wall through the arch", "faded by distance, so the doorway has depth"],
+        ],
+      },
+      iterationsNote: "Each round moved the lace **from a flat drawing toward a space**.",
+      iterationsLink: { label: "Try all 8 iterations", href: "https://claude.ai/artifact/SQKX7X7MHvBbZTVaDPxJXu" },
+      // A few key steps out of the eight; the link above has them all.
+      iterations: [
+        { v: 1, label: "Early: a flat line drawing on black" },
+        { v: 7, label: "The lace becomes a 3D wall with a doorway" },
+        { v: 8, label: "Final: an immersive wall, with more lace through the arch" },
+      ].map((x) => ({ ...x, src: `./assets/media/explorations/filet/iter-0${x.v}.jpg` })),
+      inspoNote: "Photos belong to their original owners.",
+      inspo: [
+        { src: "inspo-03.jpg", w: 680, h: 445, alt: "A visitor stepping through the arched doorway of a large crocheted lace wall in a gallery, a lace slab floating beside it" },
+        { src: "inspo-02.jpg", w: 480, h: 640, alt: "The crocheted lace wall seen edge-on, its arched doorway and open net in thick cream cord" },
+        { src: "inspo-01.jpg", w: 1200, h: 900, alt: "A crocheted lace wall with an arched doorway and floral motifs, beside a floating lace slab" },
+      ].map((img) => ({ ...img, src: "./assets/media/explorations/filet/" + img.src })),
+    },
+    {
       id: "asawa-weave",
       title: "Asawa Weave Sculpture Visualizer",
       summary: "An interactive 3D visualizer inspired by Ruth Asawa’s woven wire sculptures.", // the line on the card
-      date: "Dec 2026",
       tools: ["Claude", "Three.js"],
       thumb: "./assets/media/explorations/asawa-weave-preview.jpg?v=3", // first frame of the preview, so nothing jumps when it starts
       preview: "./assets/media/explorations/asawa-weave-preview.mp4?v=3",  // 2.4 s loop (11.2–13.6 s of the recording), cropped to drop the corner button
@@ -23,8 +59,6 @@
       demoLabel: "Interactive 3D sculpture of nested, hanging white mesh forms. Move the cursor or drag to swing it.",
       // **double asterisks** mark the key words that render bold, for scanning. Keep it to one or two per section.
       overview: "Ruth Asawa was a Japanese American artist known for her **intricate wire sculptures**. I wanted to create a **reactive visualizer** inspired by their organic forms and delicate structures.",
-      keyTitle: "Key characteristics of Asawa’s work",
-      keyComponents: "Although made from wire, Asawa’s sculptures feel remarkably **light and airy**, with intricate **woven structures** that create a sense of openness.",
       challenge: "**How could I make the sculpture feel three-dimensional without losing its lightness?**",
       // A sentence, then a short list: each item's label is bold
       solution: {
@@ -81,8 +115,11 @@
   const rich = (node, text) => node.replaceChildren(
     ...text.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? el("strong", "", part) : document.createTextNode(part))));
 
+  // A drawn arrow, not the ↗ character, which phones show as a color emoji
+  const ARROW = '<svg class="xp-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const link = (x) => {
-    const a = el("a", "", `${x.label} ↗`);
+    const a = el("a", "", `${x.label} `);
+    a.insertAdjacentHTML("beforeend", ARROW);
     Object.assign(a, { href: x.href, target: "_blank", rel: "noopener" });
     return a;
   };
@@ -112,7 +149,7 @@
     tools.setAttribute("aria-label", "Tools");
     tools.append(...item.tools.map((t) => el("li", "", t)));
     body.append(el("h3", "folder__title", item.title), el("p", "folder__result", item.summary), tools);
-    a.append(el("span", "folder__tab", item.date), media, body);
+    a.append(el("span", "folder__tab", item.date || ""), media, body); // no date: an empty tab keeps the folder shape
     li.append(a);
     return li;
   }
@@ -145,7 +182,15 @@
   const stopAllPreviews = () => document.querySelectorAll(".xp-card__preview").forEach(stopPreview);
   const startPreview = (video) => {
     if (!video || document.hidden || dialog?.open) return;
-    if (!video.src) video.src = video.dataset.src;
+    if (!video.src) { video.preload = "auto"; video.src = video.dataset.src; }
+    // Wait until the whole clip can play without stalling, so the first loop never stutters
+    if (video.readyState < 4) {
+      if (!video.dataset.waiting) {
+        video.dataset.waiting = "1";
+        video.addEventListener("canplaythrough", () => { delete video.dataset.waiting; pickPreview(); }, { once: true });
+      }
+      return;
+    }
     // Only show it if it's still meant to be playing once it starts (it may have been stopped meanwhile)
     video.play().then(() => { if (!video.paused) video.closest(".xp-card")?.classList.add("is-previewing"); }).catch(() => {});
   };
@@ -188,7 +233,7 @@
       <div class="xp-dialog__grid">
         <section><h3>Tools</h3><div data-slot="tools"></div></section>
         <section><h3>Overview</h3><p data-slot="overview"></p></section>
-        <section><h3 data-slot="keyTitle"></h3><p data-slot="keyComponents"></p></section>
+        <section data-slot="keyWrap"><h3 data-slot="keyTitle"></h3><p data-slot="keyComponents"></p></section>
       </div>
       <div class="xp-dialog__grid xp-dialog__grid--2">
         <section><h3>Challenge</h3><p data-slot="challenge"></p></section>
@@ -199,7 +244,7 @@
         <p class="xp-note"><span data-slot="iterNote"></span> <span data-slot="iterLink"></span></p>
         <ol class="xp-iters__list" data-slot="iterations"></ol>
       </section>
-      <section class="xp-dialog__block xp-dialog__block--inspo">
+      <section class="xp-dialog__block xp-dialog__block--inspo" data-slot="inspoWrap">
         <h3>Inspo</h3>
         <p class="xp-note"><span data-slot="inspoNote"></span> <span data-slot="links"></span></p>
         <div class="xp-masonry" data-slot="inspo"></div>
@@ -242,20 +287,22 @@
     recording.hidden = false;
     recording.poster = current.recordingPoster || "";
     if (recording.getAttribute("src") !== current.recording) recording.src = current.recording;
-    openLink.innerHTML = 'Try it live <span aria-hidden="true">↗</span>';
+    openLink.innerHTML = `Try it live ${ARROW}`;
     if (demoVisible && dialog.open) recording.play().catch(() => {});
   }
   function showLive() {
     recording.hidden = true;
     frame.hidden = false;
     frame.src = current.demo;
-    openLink.innerHTML = 'Open full screen <span aria-hidden="true">↗</span>';
+    openLink.innerHTML = `Open full screen ${ARROW}`;
     clearTimeout(readyTimer);
     readyTimer = setTimeout(showRecording, 8000); // cleared when the demo says it's drawing
   }
   addEventListener("message", (e) => {
     if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data) return;
     if (e.data.type === "weave:ready") clearTimeout(readyTimer);
+    // WebGL started but the piece takes a while to build (Filet draws its lace first): give it longer
+    if (e.data.type === "weave:started") { clearTimeout(readyTimer); readyTimer = setTimeout(showRecording, 30000); }
     if (e.data.type === "weave:failed") showRecording();
   });
 
@@ -271,8 +318,9 @@
     openLink.href = item.demo;
     slot("tools").replaceChildren(chips(item.tools));
     rich(slot("overview"), item.overview);
-    slot("keyTitle").textContent = item.keyTitle;
-    rich(slot("keyComponents"), item.keyComponents);
+    slot("keyWrap").hidden = !item.keyTitle; // optional
+    slot("keyTitle").textContent = item.keyTitle || "";
+    rich(slot("keyComponents"), item.keyComponents || "");
     rich(slot("challenge"), item.challenge);
     const sol = item.solution;
     if (typeof sol === "string") rich(slot("solution"), sol);
@@ -298,9 +346,11 @@
       li.append(img, cap);
       return li;
     }));
-    rich(slot("inspoNote"), item.inspoNote);
-    slot("links").replaceChildren(...item.links.map(link));
-    slot("inspo").replaceChildren(...item.inspo.map((x) => {
+    const inspo = item.inspo || [];
+    slot("inspoWrap").hidden = !inspo.length;
+    rich(slot("inspoNote"), item.inspoNote || "");
+    slot("links").replaceChildren(...(item.links || []).map(link));
+    slot("inspo").replaceChildren(...inspo.map((x) => {
       const img = el("img");
       Object.assign(img, { src: x.src, alt: x.alt, width: x.w, height: x.h, loading: "lazy", decoding: "async" });
       return img;
@@ -308,7 +358,7 @@
     stopAllPreviews(); // the live demo takes over
     document.documentElement.classList.add("xp-locked");
     dialog.showModal();
-    if (desktop && hasWebGL) showLive(); else showRecording();
+    if (desktop && hasWebGL && !item.recordingOnly) showLive(); else showRecording();
     scroller.scrollTop = 0;
     if (push && isExplorationsPage) history.replaceState(null, "", `#${id}`);
   }
