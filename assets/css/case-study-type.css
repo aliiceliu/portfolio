@@ -2138,38 +2138,39 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   .framer-Jaj3L .cs-term__name { flex-basis: auto; }
   .framer-Jaj3L .cs-term__line--fail .cs-term__msg { flex-basis: 100%; padding-left: calc(1ch + 12px); }
 }
-/* Decision 05: one filter chip drawn large, numbered markers on what the accessibility audit fixed,
-   and the matching notes beside it (under it on tablet and phone). Simplified, representative. */
-/* Colors are Tailwind's: stone stage; primary blue chip (blue-600 fill, white label: 5.2:1, as blue-500 is only 3.7:1);
-   blue-500 focus ring (blue-400 in dark); neutral pins. */
-.framer-Jaj3L .cs-a11y { margin: 24px 0 0; --a11y-stage: #f5f5f4; --a11y-chip: #2563eb; --a11y-chip-ink: #fff; --a11y-chip-line: #2563eb; --a11y-x: #1d4ed8; --a11y-ring: #3b82f6; --a11y-pin: #171717; --a11y-pin-ink: #fff; }
-:root[data-theme="dark"] .framer-Jaj3L .cs-a11y { --a11y-stage: #1c1917; --a11y-chip: #2563eb; --a11y-chip-ink: #fff; --a11y-chip-line: #2563eb; --a11y-x: #1d4ed8; --a11y-ring: #60a5fa; --a11y-pin: #f5f5f5; --a11y-pin-ink: #171717; }
-.framer-Jaj3L .cs-a11y__win { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: 12px; background: var(--cs-surface-soft); box-shadow: 0 0 0 1px var(--cs-line), 0 8px 28px rgba(0,0,0,.06); text-align: left; }
-.framer-Jaj3L .cs-a11y__stage { display: grid; place-items: center; min-height: 240px; padding: 48px 24px; background: var(--a11y-stage); }
-.framer-Jaj3L .cs-a11y__chip { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-radius: 8px;
-  background: var(--a11y-chip); border: 1px solid var(--a11y-chip-line); color: var(--a11y-chip-ink); font: 500 20px/1.2 var(--cs-sans);
-  box-shadow: 0 0 0 3px var(--a11y-stage), 0 0 0 5px var(--a11y-ring); /* the focus ring */ }
-.framer-Jaj3L .cs-a11y__x { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--a11y-x); font-size: 13px; }
-.framer-Jaj3L .cs-a11y__pin, .framer-Jaj3L .cs-a11y__num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--a11y-pin); color: var(--a11y-pin-ink); font: 600 12px/1 var(--cs-sans); }
-.framer-Jaj3L .cs-a11y__pin { position: absolute; }
-.framer-Jaj3L .cs-a11y__pin--1 { top: -34px; left: 28%; }          /* the label */
-.framer-Jaj3L .cs-a11y__pin--2 { top: 50%; left: -36px; translate: 0 -50%; } /* the focus ring */
-.framer-Jaj3L .cs-a11y__pin--3 { top: -34px; right: 17px; }        /* the ✕ */
-.framer-Jaj3L .cs-a11y__notes { display: flex; flex-direction: column; justify-content: center; gap: 18px; margin: 0; padding: 28px 28px 28px 32px; list-style: none; }
-.framer-Jaj3L .cs-a11y__notes li { display: flex; gap: 12px; align-items: flex-start; }
-.framer-Jaj3L .cs-a11y__num { flex: none; margin-top: 1px; }
-.framer-Jaj3L .cs-a11y__text { display: flex; flex-direction: column; gap: 2px; font: 400 14px/1.5 var(--cs-sans); color: var(--cs-ink-2); }
-.framer-Jaj3L .cs-a11y__text strong { font-weight: 500; color: var(--cs-ink); }
-.framer-Jaj3L .cs-a11y__text code { display: inline-block; white-space: nowrap; font: 400 .92em/1.4 var(--cs-mono, ui-monospace, SFMono-Regular, Menlo, monospace); padding: 1px 5px; border-radius: 4px; background: var(--a11y-stage); border: 1px solid var(--cs-line); color: var(--cs-ink); }
+/* Decision 04: one filter chip in the same parked before/after slider as the other decisions. Before, the ✕ was
+   a static icon (dashed red: screen readers skip it); after, the icon wrapper makes it a labeled button (blue focus
+   ring). The paragraph explains it; the callout below shows the code. Tailwind blue-600 chip, blue-500 ring, red-700. */
+.framer-Jaj3L .cs-a11y { --a11y-ring: #3b82f6; --a11y-fail: #b91c1c; }
+.framer-Jaj3L .cs-ba--a11y .cs-ba__panel { min-height: 220px; }
+.framer-Jaj3L .cs-a11y__stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+/* What a screen reader says for the chip (light in both themes, like the panel) */
+.framer-Jaj3L .cs-say { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid #e7e5e4;
+  font: 500 14px/1.35 var(--cs-sans); color: #1c1917; text-align: left; }
+.framer-Jaj3L .cs-say__icon { flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 8v4h3l4 3.5v-11L6 8H3z' fill='%23000'/%3E%3Cpath d='M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.5 6.5 0 0 1 0 9.4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 8v4h3l4 3.5v-11L6 8H3z' fill='%23000'/%3E%3Cpath d='M13 7.5a3.5 3.5 0 0 1 0 5M15.2 5.3a6.5 6.5 0 0 1 0 9.4' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .7; }
+.framer-Jaj3L .cs-say--fail { color: #57534e; }
+.framer-Jaj3L .cs-chip { display: inline-flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 10px; background: #2563eb; color: #fff; font: 500 18px/1.2 var(--cs-sans); white-space: nowrap; }
+.framer-Jaj3L .cs-chip__x { position: relative; width: 26px; height: 26px; border-radius: 6px; background: #1d4ed8; }
+.framer-Jaj3L .cs-chip__x::before { content: ""; position: absolute; inset: 0; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.framer-Jaj3L .cs-chip__x--static { outline: 2px dashed var(--a11y-fail); outline-offset: 4px; }
+.framer-Jaj3L .cs-chip__x--button { margin-left: 4px; box-shadow: 0 0 0 2px #2563eb, 0 0 0 4px #fff, 0 0 0 6px var(--a11y-ring); }
+/* Code callout: a small Before / After label in front of each snippet */
+.framer-Jaj3L .cs-a11y-code .cs-callout__body + .cs-callout__body { margin-top: 14px; }
+/* Code chips: page-colored fill and a visible border, so they stand out on the gray callout (like surface-green-primary) */
+.framer-Jaj3L .cs-a11y-code .cs-callout__body code { padding: 1px 6px; margin: 0; border: 1px solid var(--cs-line); border-radius: 5px; background: color-mix(in srgb, var(--cs-ink) 5%, transparent); font-size: .88em; line-height: 1.6; color: var(--cs-ink); }
+.framer-Jaj3L .cs-a11y-code__label { display: inline-block; min-width: 60px; margin-right: 8px; font: 500 11px/1.2 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
 @media (max-width: 809.98px) {
-  .framer-Jaj3L .cs-a11y { margin-top: 18px; }
-  .framer-Jaj3L .cs-a11y__win { grid-template-columns: minmax(0, 1fr); }
-  .framer-Jaj3L .cs-a11y__stage { min-height: 180px; padding: 44px 16px 36px; }
-  .framer-Jaj3L .cs-a11y__chip { font-size: 17px; gap: 10px; padding: 8px 10px 8px 14px; }
-  .framer-Jaj3L .cs-a11y__x { width: 24px; height: 24px; font-size: 11px; }
-  .framer-Jaj3L .cs-a11y__pin--2 { left: -32px; }
-  .framer-Jaj3L .cs-a11y__notes { gap: 14px; padding: 20px 16px 22px; }
-  .framer-Jaj3L .cs-a11y__text { font-size: 13px; }
+  .framer-Jaj3L .cs-ba--a11y .cs-ba__panel { min-height: 150px; }
+  .framer-Jaj3L .cs-a11y__stage { gap: 10px; }
+  .framer-Jaj3L .cs-say { gap: 5px; padding: 5px 9px; border-radius: 10px; font-size: 11px; }
+  .framer-Jaj3L .cs-say__icon { width: 12px; height: 12px; }
+  .framer-Jaj3L .cs-chip { gap: 5px; padding: 5px 5px 5px 9px; font-size: 13px; border-radius: 7px; }
+  .framer-Jaj3L .cs-chip__x { width: 18px; height: 18px; border-radius: 4px; }
+  .framer-Jaj3L .cs-chip__x::before { -webkit-mask-size: 13px; mask-size: 13px; }
+  .framer-Jaj3L .cs-chip__x--static { outline-offset: 3px; }
+  .framer-Jaj3L .cs-a11y-code__label { display: block; margin: 0 0 2px; }
+  .framer-Jaj3L .cs-a11y-code .cs-callout__body code { display: inline-block; max-width: 100%; box-sizing: border-box; line-height: 1.5; overflow-wrap: anywhere; }
+  .framer-Jaj3L .cs-a11y-code .cs-callout__body + .cs-callout__body { margin-top: 12px; }
 }
 /* Key decision sliders park in the middle (--pos: 50%) so both sides show at once.
    Each side's content keeps a fixed width (half the frame) and stays centred in the part
@@ -2203,4 +2204,9 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
     -webkit-mask-image: linear-gradient(#000 70%, transparent), linear-gradient(to right, #000 80%, transparent);
     -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 70%, transparent), linear-gradient(to right, #000 80%, transparent); mask-composite: intersect; }
   .framer-Jaj3L .cs-ba--mid .cs-doc { padding: 12px; }
+}
+
+/* Phones: no side nav. The thin section rail (and the drawer it opens) crowds the text at this width. */
+@media (max-width: 809.98px) {
+  .case-study-local-nav, .case-study-drawer { display: none !important; }
 }
