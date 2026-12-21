@@ -79,41 +79,79 @@
       items.forEach((item) => observer.observe(item));
     }
   }
-  for (const name of document.querySelectorAll(".type__name")) {
-    const text = name.dataset.text;
-    const out = name.querySelector(".type__out");
-    const split = "surface-".length; // the prefix is drawn lighter, like a namespace
-    // Two text nodes made once and then edited in place. Changing their .data
-    // is a characterData change, so it doesn't rebuild the DOM or wake the
-    // site-wide childList observers on every keystroke.
+  // UDS thumbnail loop: an unstyled card gets its token → the same token themes
+  // brands A, B, C → the verify check passes → wordmark. Runs only while on screen,
+  // restarts from the top each time it comes back, and edits text nodes in place
+  // (characterData changes) so the site-wide childList observers never wake.
+  for (const root of document.querySelectorAll(".uds")) {
+    const scenes = {
+      brands: root.querySelector(".uds__s--brands"),
+      check: root.querySelector(".uds__s--check"),
+      end: root.querySelector(".uds__s--end"),
+    };
+    const token = "uds-color-bg-primary";
+    const split = "uds-".length; // the namespace is drawn lighter
+    const head = "uds-color-".length; // starts half typed, so the loop never opens on a pause
     const dim = document.createElement("span");
     dim.className = "dim";
     const dimText = document.createTextNode("");
     const restText = document.createTextNode("");
     dim.append(dimText);
-    out.replaceChildren(dim, restText);
-    const paint = (count) => {
-      const typed = text.slice(0, count);
-      dimText.data = typed.slice(0, split);
-      restText.data = typed.slice(split);
+    root.querySelector(".uds__out").replaceChildren(dim, restText);
+    const paintToken = (n) => { const t = token.slice(0, n); dimText.data = t.slice(0, split); restText.data = t.slice(split); };
+    const cmd = "npm run test:verify-ui";
+    const cmdText = document.createTextNode("");
+    root.querySelector(".uds__cmd").replaceChildren(cmdText);
+    const button = root.querySelector(".uds__btn");
+    const results = [...root.querySelectorAll(".uds__ok, .uds__pass")];
+
+    let run = 0; // bumping this cancels whatever is in flight
+    const wait = (ms, id) => new Promise((resolve, reject) => setTimeout(() => (id === run ? resolve() : reject()), ms));
+    const show = (name) => {
+      for (const [key, el] of Object.entries(scenes)) el.classList.toggle("is-on", key === name);
+      root.dataset.scene = name;
     };
-    let count = 0;
-    let direction = 1;
-    let timer = null;
-    const tick = () => {
-      count += direction;
-      paint(count);
-      let wait = direction > 0 ? 75 + Math.random() * 70 : 28;
-      if (count >= text.length) { direction = -1; wait = 2600; }
-      else if (count <= 0) { direction = 1; wait = 700; }
-      timer = setTimeout(tick, wait);
+    const brand = (key) => {
+      scenes.brands.dataset.brand = key; root.dataset.brand = key;
+      if (key === "none") return;
+      button.classList.remove("is-pop"); void button.offsetWidth; button.classList.add("is-pop");
     };
-    paint(0);
+    const reset = () => {
+      paintToken(head); cmdText.data = ""; brand("none");
+      results.forEach((el) => el.classList.remove("is-in"));
+      show("brands");
+    };
+    const loop = async (id) => {
+      for (;;) {
+        reset();
+        await wait(120, id);
+        for (let n = head + 1; n <= token.length; n++) { paintToken(n); await wait(38 + Math.random() * 34, id); }
+        await wait(300, id); brand("a");
+        await wait(1400, id); brand("b");
+        await wait(1300, id); brand("c");
+        await wait(1500, id);
+        show("check");
+        await wait(450, id);
+        for (let n = 1; n <= cmd.length; n++) { cmdText.data = cmd.slice(0, n); await wait(30, id); }
+        for (const el of results) { await wait(340, id); el.classList.add("is-in"); }
+        await wait(1300, id);
+        show("end");
+        await wait(1800, id);
+      }
+    };
+    reset();
     // The first time, wait for the folders to finish dealing out so the two don't share frames.
     let firstStart = 950;
+    let running = false;
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !timer) { timer = setTimeout(tick, firstStart); firstStart = 400; }
-      else if (!entry.isIntersecting && timer) { clearTimeout(timer); timer = null; }
-    }, { threshold: 0.4 }).observe(name);
+      if (entry.isIntersecting && !running) {
+        running = true;
+        const id = ++run;
+        wait(firstStart, id).then(() => loop(id)).catch(() => {});
+        firstStart = 300;
+      } else if (!entry.isIntersecting && running) {
+        running = false; run++; reset();
+      }
+    }, { threshold: 0.4 }).observe(root);
   }
 })();
