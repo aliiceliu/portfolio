@@ -14,8 +14,11 @@
 /* Hand-built pages mark where the nav goes with an empty div. The nav is a dock at the bottom of
    the screen now, so the marker and Framer's own nav (with the box it sits in) take no room. */
 [data-site-nav-source] { display: none; }
-[class*="-container"]:has(> nav.framer-xMBmL[data-local-header-replaced="true"]) { display: none !important; }
-nav.framer-xMBmL[data-local-header-replaced="true"] { display: none !important; }
+/* Hidden from the very first paint (not after the nav script runs), so the old nav never flashes.
+   Before Framer wakes the page, its nav sits inside an extra .ssr-variant wrapper. */
+[class*="-container"]:has(> nav.framer-xMBmL),
+[class*="-container"]:has(> .ssr-variant > nav.framer-xMBmL) { display: none !important; }
+nav.framer-xMBmL { display: none !important; }
 /* A little room at the top of every page, where the old top bar was */
 .site-top-space { height: 40px; }
 @media (max-width: 809.98px) { .site-top-space { height: 84px; } } /* phones: room for the dock at the top */
