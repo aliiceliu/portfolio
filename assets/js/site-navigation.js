@@ -22,12 +22,8 @@
 
   let scanScheduled = false;
   let localHeader = null;
-  let mobileHeader = null;
-  let mobileCleanup = null;
   let sourceHeader = null;
   let sourceSignature = "";
-  let closeMobileMenu = null;
-  let savedOverflow = null;
   let floatingToggle = null;
   let siteFooter = null;
   let siteNext = null;
@@ -39,12 +35,16 @@
     { path: "respulse", href: "./respulse.html" },
   ];
 
-  // The site's pages, shared by the desktop nav and the phone menu.
+  // The site's pages, in the dock at the bottom of every page, each with a thin line icon (24px grid).
   const navItems = [
-    ["Work", "./index.html"],
-    ["Play", "./play.html"],
-    ["About", "./about.html"],
-    ["Resume", "./assets/Resume_Alice_Liu.pdf"],
+    // Briefcase: the lid (with its handle) tips open on hover.
+    ["Work", "./index.html", '<g class="i-lid"><path d="M3 12.5V9.5A2.5 2.5 0 0 1 5.5 7h13A2.5 2.5 0 0 1 21 9.5v3Z"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/></g><path d="M3 12.5h18v5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"/><path class="i-clasp" d="M10.5 12.5V14h3v-1.5"/>'],
+    // Sparkles: the big one twinkles, the small one pops.
+    ["Play", "./play.html", '<path class="i-spark" d="M11 3.5c.6 4.3 2.2 5.9 6.5 6.5-4.3.6-5.9 2.2-6.5 6.5-.6-4.3-2.2-5.9-6.5-6.5 4.3-.6 5.9-2.2 6.5-6.5Z"/><path class="i-spark-sm" d="M18 15.5c.25 1.6.9 2.25 2.5 2.5-1.6.25-2.25.9-2.5 2.5-.25-1.6-.9-2.25-2.5-2.5 1.6-.25 2.25-.9 2.5-2.5Z"/>'],
+    // Smiley: tilts its head and winks.
+    ["About", "./about.html", '<g class="i-face"><circle cx="12" cy="12" r="8.5"/><path d="M9.2 10v.6"/><path class="i-wink" d="M14.8 10v.6"/><path d="M8.8 14.2a4 4 0 0 0 6.4 0"/></g>'],
+    // Document: the page lifts and its lines write themselves in.
+    ["Resume", "./assets/Resume_Alice_Liu.pdf", '<g class="i-page"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5"/><path class="i-line" d="M9 12.5h6"/><path class="i-line i-line--2" d="M9 16h4"/></g>'],
   ];
   const caseStudies = /\/(respulse|questionnaire|urban-design-system)(\.html)?$/;
   const footerLinks = [
@@ -52,10 +52,12 @@
     ["Email", "mailto:2003.liu.alice@gmail.com"],
   ];
 
-  function navLink([label, href]) {
+  // One dock button: the icon, with its name in a label that shows on hover or focus.
+  function navLink([label, href, icon]) {
     const link = document.createElement("a");
+    link.className = "site-dock__item";
     link.href = href;
-    link.textContent = label;
+    link.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${icon}</svg><span class="site-dock__label">${label}</span>`;
     if (href.endsWith(".pdf")) {
       link.target = "_blank";
       link.rel = "noopener";
@@ -68,20 +70,10 @@
     return link;
   }
 
-  // Alice's initials, in the nav's font and a little bolder than the links.
-  function logoLink(className) {
-    const link = document.createElement("a");
-    link.className = className;
-    link.href = "./index.html";
-    link.setAttribute("aria-label", "Alice Liu, home");
-    link.textContent = "A-L";
-    return link;
-  }
-
   // The footer goes after Framer's page (#main), on every page that has the site nav.
   function syncFooter() {
     const main = document.getElementById("main");
-    const wanted = Boolean(main && (localHeader?.isConnected || mobileHeader?.isConnected));
+    const wanted = Boolean(main && localHeader?.isConnected);
     if (!wanted) {
       siteFooter?.remove();
       siteFooter = null;
@@ -160,7 +152,7 @@
   function syncNextProject() {
     const main = document.getElementById("main");
     const index = projects.findIndex(({ path }) => location.pathname.includes(path));
-    const wanted = Boolean(main && index >= 0 && (localHeader?.isConnected || mobileHeader?.isConnected));
+    const wanted = Boolean(main && index >= 0 && localHeader?.isConnected);
     if (!wanted) {
       siteNext?.remove();
       siteNext = null;
@@ -191,7 +183,7 @@
 
   // Pages without the site nav (the password screens) still need a way to switch themes.
   function syncFloatingToggle() {
-    const hasNav = Boolean(localHeader?.isConnected || mobileHeader?.isConnected);
+    const hasNav = Boolean(localHeader?.isConnected);
     if (hasNav && floatingToggle) {
       floatingToggle.remove();
       floatingToggle = null;
@@ -221,20 +213,6 @@
     }
   }
 
-  // Stop the page behind the open mobile menu from scrolling.
-  function setScrollLocked(locked) {
-    const root = document.documentElement;
-    const body = document.body;
-    if (locked && !savedOverflow) {
-      savedOverflow = [root.style.overflow, body.style.overflow];
-      root.style.overflow = "hidden";
-      body.style.overflow = "hidden";
-    } else if (!locked && savedOverflow) {
-      [root.style.overflow, body.style.overflow] = savedOverflow;
-      savedOverflow = null;
-    }
-  }
-
   function addStyles() {
     if (document.getElementById("site-local-navigation-styles")) return;
 
@@ -242,86 +220,11 @@
     style.id = "site-local-navigation-styles";
     style.textContent = `
       nav.framer-xMBmL[data-local-header-replaced="true"] { display: none !important; }
-      /* Sit above the cat chatbot (.mc-root, z-index 2147483000). The Play album's photo viewer
-         (.pa-lb, 2147483602) sits above this so its close button stays reachable. */
-      .site-mobile-header {
-        position: fixed;
-        z-index: 2147483601;
-        top: 0;
-        left: 0;
-        display: flex;
-        align-items: center;
-        width: 100vw;
-        height: 56px;
-        padding: 0;
-        box-sizing: border-box;
-        background: var(--site-bg, #fff);
-        border-bottom: 1px solid var(--site-hairline, rgba(0, 0, 0, .08));
-        font-family: Poppins, sans-serif;
-      }
-      .site-mobile-header[data-open="true"] { border-bottom-color: transparent; }
-      .site-mobile-menu-trigger {
-        display: grid;
-        place-items: center start;
-        width: 48px;
-        height: 44px;
-        padding: 0 0 0 16px;
-        border: 0;
-        background: transparent;
-        color: var(--site-nav-text, #8c8c8c);
-        cursor: pointer;
-      }
-      .site-mobile-menu-trigger:hover,
-      .site-mobile-menu-trigger:focus-visible { color: var(--site-nav-text-strong, #222); }
-      .site-mobile-menu-trigger:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 2px; }
-      .site-mobile-menu-icon { display: grid; gap: 5px; width: 24px; }
-      .site-mobile-menu-icon span { display: block; height: 1px; background: currentColor; transition: transform .16s ease; }
-      .site-mobile-header[data-open="true"] .site-mobile-menu-icon span:first-child { transform: translateY(3px) rotate(45deg); }
-      .site-mobile-header[data-open="true"] .site-mobile-menu-icon span:last-child { transform: translateY(-3px) rotate(-45deg); }
-      .site-mobile-menu {
-        position: fixed;
-        z-index: 2147483600;
-        inset: 0;
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        max-height: 100dvh;
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
-        gap: 36px;
-        padding: 77px 26px 32px;
-        box-sizing: border-box;
-        background: var(--site-bg, #fff);
-        font-family: Poppins, sans-serif;
-      }
-      .site-mobile-menu[hidden] { display: none; }
-      .site-mobile-menu a {
-        display: block;
-        padding: 0;
-        color: var(--site-nav-text, #8c8c8c);
-        font-size: 15px;
-        font-weight: 500;
-        line-height: 30px;
-        letter-spacing: -0.2px;
-        text-decoration: none;
-      }
-      .site-mobile-menu a:hover,
-      .site-mobile-menu a:focus-visible,
-      .site-mobile-menu a[aria-current="page"] { color: var(--site-nav-text-strong, #000); }
-      .site-mobile-menu a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 2px; }
-      .site-mobile-header .theme-toggle { margin-left: auto; margin-right: 6px; }
       .theme-toggle.theme-toggle-floating {
         position: fixed;
         z-index: 2147483601;
         top: 12px;
         right: 12px;
-      }
-      @media (min-width: 901px) {
-        .site-mobile-header, .site-mobile-menu { display: none !important; }
       }
       .mc-root:not(.static) {
         bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
@@ -369,89 +272,40 @@
     addStyles();
 
     const nav = document.createElement("nav");
-    nav.className = "site-nav";
+    nav.className = "site-dock";
     nav.setAttribute("data-site-local-header", "true");
     nav.setAttribute("aria-label", "Site navigation");
-    const links = document.createElement("div");
-    links.className = "site-nav__links";
-    for (const item of navItems) links.append(navLink(item));
-    nav.append(logoLink("site-nav__logo"), links);
+    const links = document.createElement("ul");
+    links.className = "site-dock__links";
+    for (const item of navItems) {
+      const li = document.createElement("li");
+      li.append(navLink(item));
+      links.append(li);
+    }
+    const divider = document.createElement("span");
+    divider.className = "site-dock__divider";
+    divider.setAttribute("aria-hidden", "true");
+    nav.append(links, divider);
     const toggle = createThemeToggle();
-    if (toggle) nav.append(toggle);
+    if (toggle) {
+      const label = document.createElement("span");
+      label.className = "site-dock__label";
+      label.setAttribute("aria-hidden", "true"); // the button already has its own name
+      label.textContent = "Light / dark";
+      toggle.append(label);
+      nav.append(toggle);
+    }
 
     source.setAttribute("data-local-header-replaced", "true");
-    // Outside Framer's page, so its re-renders never touch it.
+    // Outside Framer's page, so its re-renders never touch it. The spacer keeps a little room at the top.
+    if (!document.querySelector(".site-top-space")) {
+      const space = document.createElement("div");
+      space.className = "site-top-space";
+      space.setAttribute("aria-hidden", "true");
+      document.body.prepend(space);
+    }
     document.body.prepend(nav);
     localHeader = nav;
-    sourceHeader = source;
-    sourceSignature = headerSignature(source);
-  }
-
-  function mountMobileHeader(source) {
-    addStyles();
-
-    const header = document.createElement("header");
-    header.className = "site-mobile-header";
-    header.setAttribute("aria-label", "Site navigation");
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "site-mobile-menu-trigger";
-    button.setAttribute("aria-label", "Open navigation");
-    button.setAttribute("aria-expanded", "false");
-    button.setAttribute("aria-controls", "site-mobile-menu");
-    button.innerHTML = '<span class="site-mobile-menu-icon" aria-hidden="true"><span></span><span></span></span>';
-
-    const menu = document.createElement("nav");
-    menu.id = "site-mobile-menu";
-    menu.className = "site-mobile-menu";
-    menu.setAttribute("aria-label", "Main navigation");
-    menu.hidden = true;
-
-    for (const item of navItems) menu.append(navLink(item));
-
-    header.append(button);
-    const toggle = createThemeToggle();
-    if (toggle) header.append(toggle);
-    // Mount on <body> so Framer's stacking contexts can't put the header under the menu.
-    document.body.append(header);
-    source.setAttribute("data-local-header-replaced", "true");
-    document.body.append(menu);
-
-    const abortController = new AbortController();
-    function setMenuOpen(expanded) {
-      menu.hidden = !expanded;
-      header.dataset.open = String(expanded);
-      button.setAttribute("aria-expanded", String(expanded));
-      button.setAttribute("aria-label", expanded ? "Close navigation" : "Open navigation");
-      setScrollLocked(expanded);
-    }
-    function closeMenu() {
-      setMenuOpen(false);
-    }
-
-    button.addEventListener("click", () => {
-      setMenuOpen(menu.hidden);
-    });
-    menu.addEventListener("click", (event) => {
-      if (event.target.closest?.("a[href]")) closeMenu();
-    });
-    document.addEventListener("pointerdown", (event) => {
-      if (!header.contains(event.target) && !menu.contains(event.target)) closeMenu();
-    }, { capture: true, signal: abortController.signal });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    }, { signal: abortController.signal });
-
-    mobileHeader = header;
-    closeMobileMenu = closeMenu;
-    mobileCleanup = () => {
-      closeMenu();
-      closeMobileMenu = null;
-      abortController.abort();
-      menu.remove();
-      header.remove();
-    };
     sourceHeader = source;
     sourceSignature = headerSignature(source);
   }
@@ -464,37 +318,7 @@
         sourceHeader = null;
         sourceSignature = "";
       }
-      if (mobileHeader && !mobileHeader.isConnected) {
-        mobileCleanup?.();
-        mobileHeader = null;
-        mobileCleanup = null;
-        sourceHeader = null;
-        sourceSignature = "";
-      }
       return;
-    }
-
-    const mobile = window.matchMedia("(max-width: 900px)").matches;
-    if (mobile) {
-      localHeader?.remove();
-      localHeader = null;
-      if (mobileHeader?.isConnected && source === sourceHeader) {
-        normalizeLocalLinks();
-        return;
-      }
-      mobileCleanup?.();
-      mobileHeader = null;
-      source.removeAttribute("data-local-header-replaced");
-      mountMobileHeader(source);
-      normalizeLocalLinks();
-      return;
-    }
-
-    if (mobileHeader) {
-      mobileCleanup?.();
-      mobileHeader = null;
-      mobileCleanup = null;
-      source.removeAttribute("data-local-header-replaced");
     }
 
     const signature = headerSignature(source);
@@ -526,8 +350,7 @@
     const destination = localHref(link.getAttribute("href"));
     if (!destination) return;
 
-    // This capture listener stops propagation, so the menu's own click handler never sees local links.
-    closeMobileMenu?.();
+    // This capture listener stops propagation, so other click handlers never see local links.
     event.preventDefault();
     event.stopImmediatePropagation();
     location.assign(new URL(destination, location.href).href);
@@ -614,6 +437,7 @@
     const pager = document.querySelector(".site-pager");
     const atEnd = Boolean(pager && pager.getBoundingClientRect().top < window.innerHeight - 24);
     root.classList.toggle("site-at-end", atEnd);
+    if (atEnd && localHeader?.dataset.hidden === "true") localHeader.dataset.hidden = "false"; // the dock comes back at the end
 
     // The cat and any bubble it's showing, against the footer's sign-off and links.
     const catParts = [...document.querySelectorAll(".mc-root:not(.static) :is(.mc-cat, .mc-bubble)")];
@@ -637,6 +461,41 @@
     if (!endFrame) endFrame = requestAnimationFrame(syncPageEnd);
   }
   window.addEventListener("scroll", schedulePageEnd, { passive: true });
+
+  // While scrolling, the dock dims so it doesn't compete with the page, and comes back to full
+  // strength a moment after scrolling stops (or right away on hover or keyboard focus, see CSS).
+  // On phones (every page) and on case studies, it slides away instead while reading down and comes back
+  // on scrolling up, near the top or the end of the page, or when keyboard focus moves into it.
+  const phoneWidth = window.matchMedia("(max-width: 809.98px)");
+  let lastScrollY = window.scrollY;
+  let dimTimer = 0;
+  function syncDockOnScroll() {
+    if (!localHeader?.isConnected) return;
+    const y = window.scrollY;
+    const slides = phoneWidth.matches || caseStudies.test(location.pathname);
+    // Where the dock slides away instead, it isn't dimmed, so it comes back at full strength.
+    if (y > 80 && !slides) {
+      localHeader.dataset.dim = "true";
+      clearTimeout(dimTimer);
+      dimTimer = setTimeout(() => { if (localHeader) localHeader.dataset.dim = "false"; }, 900);
+    } else {
+      localHeader.dataset.dim = "false";
+    }
+    if (!slides) {
+      localHeader.dataset.hidden = "false";
+      return;
+    }
+    const dy = y - lastScrollY;
+    if (Math.abs(dy) < 8) return;
+    lastScrollY = y;
+    const nearEdge = y < 160 || document.documentElement.classList.contains("site-at-end");
+    const hide = dy > 0 && !nearEdge && !localHeader.contains(document.activeElement);
+    localHeader.dataset.hidden = String(hide);
+  }
+  window.addEventListener("scroll", syncDockOnScroll, { passive: true });
+  document.addEventListener("focusin", (event) => {
+    if (localHeader?.contains(event.target)) localHeader.dataset.hidden = "false";
+  });
   window.addEventListener("resize", schedulePageEnd);
 
   new MutationObserver(scheduleScan).observe(document.documentElement, {
@@ -651,9 +510,5 @@
   window.matchMedia("(max-width: 900px)").addEventListener("change", scheduleScan);
   // The cat scales with the viewport width.
   window.addEventListener("resize", scheduleScan);
-  // Pages restored from the back/forward cache could otherwise come back with the menu open.
-  window.addEventListener("pageshow", (event) => {
-    if (event.persisted) closeMobileMenu?.();
-  });
   scheduleScan();
 })();

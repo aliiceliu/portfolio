@@ -24,21 +24,21 @@
   <link rel="preload" href="./assets/fonts/playfair/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/theme.css?v=7">
   <link rel="stylesheet" href="./assets/css/site-modern.css?v=9">
-  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=8">
+  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=18">
   <link rel="stylesheet" href="./assets/css/delight.css?v=7">
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link rel="stylesheet" href="./assets/css/sticker-hunt.css?v=5">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
   <link rel="stylesheet" href="./assets/css/explorations.css?v=20">
-  <link rel="stylesheet" href="./assets/css/play.css?v=5">
-  <script defer src="./assets/js/site-navigation.js?v=32"></script>
+  <link rel="stylesheet" href="./assets/css/play.css?v=13">
+  <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
   <script defer src="./assets/js/sticker-hunt.js?v=5"></script>
-  <script defer src="./assets/js/explorations.js?v=29"></script>
-  <script defer src="./assets/js/play.js?v=5"></script>
+  <script defer src="./assets/js/explorations.js?v=30"></script>
+  <script defer src="./assets/js/play.js?v=15"></script>
 </head>
 <body>
 <div data-site-nav-source></div>
@@ -56,77 +56,68 @@
 
   <!-- One board, mixed on purpose. Builds come from EXPLORATIONS in explorations.js (data-exploration="<id>"). -->
   <ul class="play-board" aria-label="Things I make">
-    <li data-kind="build" data-exploration="asawa-weave" data-tab="AI tinkering"></li>
+    <li class="is-key" data-kind="build" data-exploration="asawa-weave" data-tab="AI tinkering"></li>
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/mount-si-lg.jpg" data-lightbox>
-        <span class="folder__tab">photography</span>
         <span class="play-photo__media"><img src="./assets/media/play/mount-si.jpg" width="960" height="679" alt="Mountains seen through tall pine trees" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Mount Si in Seattle</span>
+        <span class="play-photo__caption" data-meta="Photography">Mount Si in Seattle</span>
       </a>
     </li>
 
     <li data-kind="fiber">
       <a class="folder play-photo play-video" href="./assets/media/play/crochet-installations.mp4" data-lightbox data-video>
-        <span class="folder__tab">fiber arts</span>
         <span class="play-photo__media"><img src="./assets/media/play/crochet-installations.jpg" width="960" height="1706" alt="Video: me talking through crochet art installations that inspire me, with photos of each piece" loading="lazy" decoding="async"><video muted playsinline loop preload="none" aria-hidden="true"></video><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Crochet art installations that inspire me</span>
+        <span class="play-photo__caption" data-meta="Fiber arts">Crochet art installations that inspire me</span>
       </a>
     </li>
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/porto-lg.jpg" data-lightbox>
-        <span class="folder__tab">photography</span>
         <span class="play-photo__media"><img src="./assets/media/play/porto.jpg" width="960" height="1078" alt="A quiet Porto street of cream and orange houses under a blue sky" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Colorful streets in Porto</span>
+        <span class="play-photo__caption" data-meta="Photography">Colorful streets in Porto</span>
       </a>
     </li>
 
     <li data-kind="fiber">
       <a class="folder play-photo" href="./assets/media/play/mesh-hood-lg.jpg" data-lightbox>
-        <span class="folder__tab">fiber arts</span>
         <span class="play-photo__media"><img src="./assets/media/play/mesh-hood.jpg" width="960" height="1305" alt="Me wearing a loose, spiderweb-like mesh hood" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Spiderweb mesh festival hood</span>
+        <span class="play-photo__caption" data-meta="Fiber arts">Spiderweb mesh festival hood</span>
       </a>
     </li>
 
     <li data-kind="build">
       <a class="folder play-photo" href="./assets/media/play/colorwork-chart-lg.jpg" data-lightbox>
-        <span class="folder__tab">AI tinkering</span>
         <span class="play-photo__media"><img src="./assets/media/play/colorwork-chart.jpg" width="960" height="1008" alt="Pixel chart in dark grey and beige of five bunnies leaping and bouncing on a trampoline under scattered stars" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Pixel chart of AI bunnies on a trampoline for knitting / crochet colorwork</span>
+        <span class="play-photo__caption" data-meta="Claude">Pixel chart of AI bunnies on a trampoline for knitting / crochet colorwork</span>
       </a>
     </li>
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/laguna-beach-lg.jpg" data-lightbox>
-        <span class="folder__tab">photography</span>
         <span class="play-photo__media"><img src="./assets/media/play/laguna-beach.jpg" width="960" height="642" alt="Dark rocks and white surf at the edge of a sandy beach, with a seagull in the corner" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Laguna Beach, California</span>
+        <span class="play-photo__caption" data-meta="Photography">Laguna Beach, California</span>
       </a>
     </li>
 
-    <li data-kind="build" data-exploration="filet-doorway" data-tab="AI tinkering"></li>
+    <li class="is-key" data-kind="build" data-exploration="filet-doorway" data-tab="AI tinkering"></li>
     <li data-kind="fiber">
       <a class="folder play-photo" href="./assets/media/play/teal-halter-lg.jpg" data-lightbox>
-        <span class="folder__tab">fiber arts</span>
         <span class="play-photo__media"><img src="./assets/media/play/teal-halter.jpg" width="960" height="644" alt="Me wearing a hand-knit teal halter top on a balcony" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Knit teal halter in 100% cotton</span>
+        <span class="play-photo__caption" data-meta="Fiber arts">Knit teal halter in 100% cotton</span>
       </a>
     </li>
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/morning-light-lg.jpg" data-lightbox>
-        <span class="folder__tab">photography</span>
         <span class="play-photo__media"><img src="./assets/media/play/morning-light.jpg" width="960" height="707" alt="Morning sun through a kitchen window, lighting up a plant" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Morning light in my kitchen</span>
+        <span class="play-photo__caption" data-meta="Photography">Morning light in my kitchen</span>
       </a>
     </li>
 
     <li data-kind="fiber">
       <a class="folder play-photo" href="./assets/media/play/knit-shorts-lg.jpg" data-lightbox>
-        <span class="folder__tab">fiber arts</span>
         <span class="play-photo__media"><img src="./assets/media/play/knit-shorts.jpg" width="960" height="1212" alt="Grey knit shorts with yellow stripes, laid on a bed beside the yarn" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
-        <span class="play-photo__caption">Knit shorts mid-project, in baby alpaca and merino wool</span>
+        <span class="play-photo__caption" data-meta="Fiber arts">Knit shorts mid-project, in baby alpaca and merino wool</span>
       </a>
     </li>
   </ul>

@@ -11,92 +11,142 @@
 }
 @media (max-width: 1100px) { :root { --chrome-pad: 32px; } }
 
-/* Hand-built pages mark where the nav goes with an empty div; on phones it holds the room the
-   fixed header covers. */
+/* Hand-built pages mark where the nav goes with an empty div. The nav is a dock at the bottom of
+   the screen now, so the marker and Framer's own nav (with the box it sits in) take no room. */
 [data-site-nav-source] { display: none; }
-@media (max-width: 900px) { [data-site-nav-source] { display: block; height: 56px; } }
-
-/* ---------- Desktop nav (901px and up) ---------- */
-/* Framer's nav and the box it sits in make way for ours. */
-@media (min-width: 901px) {
-  [class*="-container"]:has(> nav.framer-xMBmL[data-local-header-replaced="true"]) { display: none !important; }
-}
+[class*="-container"]:has(> nav.framer-xMBmL[data-local-header-replaced="true"]) { display: none !important; }
 nav.framer-xMBmL[data-local-header-replaced="true"] { display: none !important; }
+/* A little room at the top of every page, where the old top bar was */
+.site-top-space { height: 40px; }
+@media (max-width: 809.98px) { .site-top-space { height: 84px; } } /* phones: room for the dock at the top */
 
-.site-nav {
-  position: relative;
-  z-index: 10;
+/* ---------- Dock: Work, Play, About, Resume and light/dark, floating at the bottom ----------
+   Icons only; each one's name appears above it on hover or keyboard focus (and is always read out
+   by screen readers). The current page sits in a soft filled square. On case studies it slides away
+   while reading down and comes back on scrolling up (site-navigation.js). */
+.site-dock {
+  /* Light: a soft grey pill that stands apart from the white page; the current page is a white tile. */
+  --dock-bg: rgba(226, 226, 222, .94);
+  --dock-edge: rgba(0, 0, 0, .14);
+  --dock-ink: #474745;          /* 7.3:1 on the dock */
+  --dock-ink-strong: #111;
+  --dock-current: #fff;
+  --dock-current-shadow: 0 0 0 .5px rgba(0, 0, 0, .06), 0 1px 3px rgba(0, 0, 0, .14);
+  --dock-hover: rgba(0, 0, 0, .06);
+  position: fixed;
+  z-index: 2147482900; /* above the page and the stickers, below the cat (2147483000) and its chat */
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
-  gap: 28px;
-  max-width: var(--chrome-max);
-  height: 84px;
-  margin: 0 auto;
-  padding: 0 var(--chrome-pad);
-  box-sizing: border-box;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--dock-bg);
+  box-shadow: 0 0 0 .5px var(--dock-edge), 0 1px 2px rgba(0, 0, 0, .06), 0 12px 32px rgba(20, 20, 30, .12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
   font-family: var(--chrome-sans);
+  transform: translateX(-50%);
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
 }
-.site-nav__logo {
-  display: inline-block;
-  margin-right: auto;
-  color: var(--site-nav-text-strong, #000);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: .02em;
-  text-decoration: none;
-  transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+:root[data-theme="dark"] .site-dock {
+  --dock-bg: rgba(38, 37, 34, .82);
+  --dock-edge: rgba(255, 255, 255, .14);
+  --dock-ink: #b4b3ad;          /* 7.2:1 on the dock */
+  --dock-ink-strong: #f4f3ef;
+  --dock-current: rgba(255, 255, 255, .13);
+  --dock-current-shadow: none;
+  --dock-hover: rgba(255, 255, 255, .07);
+  box-shadow: 0 0 0 .5px var(--dock-edge), 0 12px 32px rgba(0, 0, 0, .45);
 }
-.site-nav__logo:hover { transform: rotate(-4deg) scale(1.04); }
-.site-nav__links { display: flex; gap: 28px; }
-.site-nav__links a {
+/* Dimmed while the page scrolls; full strength again on hover, focus, or when scrolling stops */
+.site-dock[data-dim="true"]:not([data-hidden="true"]):not(:hover):not(:focus-within) { opacity: .45; }
+.site-dock[data-hidden="true"] { transform: translate(-50%, calc(100% + 32px)); opacity: 0; }
+.site-dock__links { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.site-dock__item,
+.site-dock .theme-toggle {
   position: relative;
-  padding: 4px 0;
-  color: var(--site-nav-text, #707070);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 14px;
+  color: var(--dock-ink);
   text-decoration: none;
-  transition: color .2s ease;
+  transition: color .2s ease, background-color .2s ease;
 }
-/* Hover: the text darkens and an underline sweeps in from the left (and out to the right). */
-.site-nav__links a::after {
-  content: "";
+.site-dock__item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.site-dock__item:hover,
+.site-dock .theme-toggle:hover { color: var(--dock-ink-strong); background: var(--dock-hover); }
+.site-dock__item[aria-current="page"] { color: var(--dock-ink-strong); background: var(--dock-current); box-shadow: var(--dock-current-shadow); }
+.site-dock__item:focus-visible,
+.site-dock .theme-toggle:focus-visible { outline: 2px solid var(--dock-ink-strong); outline-offset: 2px; }
+.site-dock__divider { width: 1px; height: 24px; margin: 0 4px; background: var(--dock-edge); }
+
+/* The name, in a small pill above the icon */
+.site-dock__label {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1.5px;
-  border-radius: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  left: 50%;
+  bottom: calc(100% + 10px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--dock-ink-strong);
+  color: var(--site-bg, #fff);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .18s ease, transform .25s cubic-bezier(.22, 1, .36, 1);
 }
-.site-nav__links a:hover::after,
-.site-nav__links a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
-.site-nav__links a:hover,
-.site-nav__links a:focus-visible,
-.site-nav__links a[aria-current="page"] { color: var(--site-nav-text-strong, #000); }
-.site-nav a:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 4px; border-radius: 2px; }
-.site-nav .theme-toggle { flex: none; margin-right: -8px; }
+:is(.site-dock__item, .site-dock .theme-toggle):is(:hover, :focus-visible) .site-dock__label { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { .site-dock__label { display: none; } }
 
-/* ---------- Phone and tablet header (900px and down) ---------- */
-/* Hamburger on the left, light/dark toggle on the right. */
-.site-mobile-header { justify-content: space-between; }
-.site-mobile-header .site-mobile-menu-trigger { place-items: center start; padding: 0 0 0 20px; width: 64px; }
-.site-mobile-header .theme-toggle { margin: 0 14px 0 0 !important; }
-/* The open menu: the pages stacked in the middle of the screen. */
-.site-mobile-menu {
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 28px !important;
-  padding: 56px 20px !important;
-  font-family: var(--chrome-sans) !important;
-  text-align: center;
+/* Room at the end of every page so the dock never covers the footer */
+body:has(> .site-dock) .site-footer__inner { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* Phones: the dock sits at the top, so the cat keeps the bottom corner to itself */
+@media (max-width: 809.98px) {
+  .site-dock { top: calc(12px + env(safe-area-inset-top, 0px)); bottom: auto; padding: 5px; gap: 2px; border-radius: 18px; }
+  .site-dock[data-hidden="true"] { transform: translate(-50%, calc(-100% - 28px)); }
+  .site-dock__links { gap: 2px; }
+  .site-dock__divider { margin: 0 3px; }
+  body:has(> .site-dock) .site-footer__inner { padding-bottom: 48px; }
 }
-.site-mobile-menu a { font-family: var(--chrome-sans); font-size: 22px !important; line-height: 1.3 !important; }
 
+/* ---------- Icon micro-interactions, on hover or keyboard focus ---------- */
+.site-dock svg * { transform-box: view-box; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.i-lid { transform-origin: 3px 12.5px; }                      /* hinged at the back */
+.i-spark { transform-origin: 11px 10px; }
+.i-spark-sm { transform-origin: 18px 18px; }
+.i-face { transform-origin: 12px 12px; }
+.i-wink { transform-origin: 14.8px 10.3px; }
+.i-page { transform-origin: 12px 20px; }
+.i-line { stroke-dasharray: 7; stroke-dashoffset: 0; transition: stroke-dashoffset .3s ease; }
+.site-dock__item:is(:hover, :focus-visible) .i-lid { transform: translateY(-1px) rotate(-16deg); }
+.site-dock__item:is(:hover, :focus-visible) .i-clasp { transform: translateY(.6px); }
+.site-dock__item:is(:hover, :focus-visible) .i-spark { animation: dock-twinkle .6s ease; }
+.site-dock__item:is(:hover, :focus-visible) .i-spark-sm { animation: dock-pop .5s .12s ease backwards; }
+.site-dock__item:is(:hover, :focus-visible) .i-face { transform: rotate(-12deg); }
+.site-dock__item:is(:hover, :focus-visible) .i-wink { transform: scaleY(.15); }
+.site-dock__item:is(:hover, :focus-visible) .i-page { transform: translateY(-1.5px) rotate(-5deg); }
+.site-dock__item:is(:hover, :focus-visible) .i-line { animation: dock-write .45s ease backwards; }
+.site-dock__item:is(:hover, :focus-visible) .i-line--2 { animation-delay: .12s; }
+@keyframes dock-twinkle { 40% { transform: scale(1.22) rotate(18deg); } 100% { transform: none; } }
+@keyframes dock-pop { 0% { transform: scale(.2); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+@keyframes dock-write { from { stroke-dashoffset: 7; } }
+/* The light/dark toggle: the sun's rays turn, the moon rocks */
+.site-dock .theme-toggle-sun path { transform-origin: 12px 12px; transform-box: view-box; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.site-dock .theme-toggle:is(:hover, :focus-visible) .theme-toggle-sun path { transform: rotate(45deg); }
+.site-dock .theme-toggle:is(:hover, :focus-visible) .theme-toggle-moon path { animation: dock-rock .7s ease; transform-origin: 12px 12px; transform-box: view-box; }
+@keyframes dock-rock { 30% { transform: rotate(-14deg); } 65% { transform: rotate(8deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .site-dock svg *, .site-dock .theme-toggle * { transition: none !important; animation: none !important; transform: none !important; }
+}
 
 /* ---------- Footer ---------- */
 /* Framer's footer note makes way for ours. */
@@ -149,7 +199,7 @@ body:has(> .site-footer) #main { padding-bottom: 0 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav__logo, .site-nav__links a::after, .site-footer__arrow { transition: none; }
+  .site-dock, .site-dock__label, .site-footer__arrow { transition: none; }
 }
 
 /* ---------- Previous / next project (end of each case study) ---------- */

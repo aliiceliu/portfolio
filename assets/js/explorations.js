@@ -148,7 +148,9 @@
     const tools = el("ul", "chips");
     tools.setAttribute("aria-label", "Tools");
     tools.append(...item.tools.map((t) => el("li", "", t)));
-    body.append(el("h3", "folder__title", item.title), el("p", "folder__result", item.summary), tools);
+    const title = el("h3", "folder__title", item.title);
+    title.dataset.meta = item.tools.join(" · "); // shown beside the title on Play's hover overlay (play.css)
+    body.append(title, el("p", "folder__result", item.summary), tools);
     a.append(el("span", "folder__tab", item.date || ""), media, body); // no date: an empty tab keeps the folder shape
     li.append(a);
     return li;

@@ -2,8 +2,7 @@
 //  - Filter buttons over the board. Each tile has data-kind; "all" shows everything.
 //  - Photo tiles are links to the large photo; a plain click opens it in a lightbox instead,
 //    with arrows (buttons, arrow keys or a swipe) through the photos currently shown.
-//  - Video tiles (data-video) play a muted preview on hover or focus (on touch screens, while
-//    on screen) and open in the same lightbox as a player with sound.
+//  - Video tiles (data-video) play a muted preview while they're on screen, and open in the same lightbox as a player with sound.
 //  - Each photo and video has its own link: opening one sets play.html#<name> (the file name without
 //    "-lg"), and visiting that link opens it. Builds use the same pattern in explorations.js.
 (() => {
@@ -12,17 +11,104 @@
 
   // ---------- Filters ----------
   const buttons = [...document.querySelectorAll(".play-filters button")];
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      const kind = button.dataset.kind;
-      for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
-      for (const tile of board.children) tile.hidden = kind !== "all" && tile.dataset.kind !== kind;
-    });
-  }
+  const tabs = document.querySelector(".play-filters");
+  const motionOk = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // One underline bar slides to the tab that's showing
+  const bar = document.createElement("span");
+  bar.className = "play-filters__bar";
+  bar.setAttribute("aria-hidden", "true");
+  tabs?.append(bar);
+  const placeBar = (animate) => {
+    const on = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (!on) return;
+    if (!animate) bar.style.transition = "none";
+    bar.style.width = `${on.offsetWidth}px`;
+    bar.style.transform = `translateX(${on.offsetLeft}px)`;
+    if (!animate) { bar.getBoundingClientRect(); bar.style.transition = ""; }
+  };
+  placeBar(false);
+  addEventListener("resize", () => placeBar(false));
+  document.fonts?.ready.then(() => placeBar(false));
+
+  // Switching tabs slides the board sideways like a pager: a copy of the old tiles leaves one way while the
+  // new tiles arrive from the other, as solid sheets on one fast-start curve. Everything the move needs
+  // (the new tiles, their decoded photos, the scroll position) is ready before it begins, and video previews
+  // wait until it ends, so the browser only has to move finished pictures.
+  // The page returns to the top of the tiles first, if you'd scrolled past them.
+  const EASE = "cubic-bezier(.22, 1, .36, 1)"; // starts fast, settles softly
+  let sliding = null;
+  const endSlide = () => {
+    if (!sliding) return;
+    sliding.clone.remove();
+    board.getAnimations().forEach((a) => a.cancel());
+    board.style.transform = "";
+    board.style.opacity = "";
+    sliding = null;
+    resumePreviews();
+  };
+  const select = async (button) => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const dir = Math.sign(buttons.indexOf(button) - buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true"));
+    const kind = button.dataset.kind;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+    placeBar(motionOk);
+    button.scrollIntoView?.({ inline: "nearest", block: "nearest", behavior: motionOk ? "smooth" : "auto" });
+    endSlide();
+
+    // Where the page should be afterwards: the first tile just under the tabs
+    const stick = parseFloat(getComputedStyle(tabs).top) || 0;
+    const top = board.getBoundingClientRect().top + scrollY - stick - tabs.offsetHeight - 8;
+    const target = scrollY > top ? Math.max(0, top) : scrollY;
+    const filter = () => { for (const tile of board.children) tile.hidden = kind !== "all" && tile.dataset.kind !== kind; };
+    if (!motionOk) { filter(); scrollTo(0, target); return; }
+
+    // The old tiles stay behind as a picture of themselves, held where they were on screen
+    const clone = board.cloneNode(true);
+    clone.removeAttribute("aria-label");
+    clone.setAttribute("aria-hidden", "true");
+    clone.inert = true;
+    clone.classList.add("play-board--leaving");
+    clone.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    Object.assign(clone.style, { top: `${board.offsetTop + scrollY - target}px`, left: `${board.offsetLeft}px`, width: `${board.offsetWidth}px` });
+    board.after(clone);
+    sliding = { clone };
+    stopPreviews();
+    const far = (sign) => `translateX(calc(${sign * dir * 100}% + ${sign * dir * 24}px))`;
+    board.style.opacity = "0.01"; // drawn in place but unseen, so the browser paints them before they move
+    filter();
+    scrollTo(0, target);
+
+    // Let the new photos finish decoding and get one frame to be drawn, then move
+    clone.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    const photos = [...board.querySelectorAll("li:not([hidden]) img"), ...clone.querySelectorAll("li:not([hidden]) img")];
+    await Promise.all(photos.map((img) => img.decode?.().catch(() => {})));
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (sliding?.clone !== clone) return; // another tab was pressed meanwhile
+    board.style.opacity = "";
+
+    const opts = { duration: 320, easing: EASE, fill: "both" };
+    clone.animate([{ transform: "none" }, { transform: far(-1) }], opts);
+    const arrive = board.animate([{ transform: far(1) }, { transform: "none" }], opts);
+    arrive.finished.then(() => { if (sliding?.clone === clone) endSlide(); }, () => {});
+  };
+  for (const button of buttons) button.addEventListener("click", () => select(button));
+
+  // Phones: swiping the board sideways moves to the next or previous tab
+  let swipe = null;
+  board.addEventListener("touchstart", (e) => { swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  board.addEventListener("touchend", (e) => {
+    if (!swipe) return;
+    const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    const now = buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+    const next = buttons[now + (dx < 0 ? 1 : -1)];
+    if (next) select(next);
+  }, { passive: true });
 
   // ---------- Video previews ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const previews = [...board.querySelectorAll("a[data-video]")].map((a) => {
     const video = a.querySelector("video");
     video.addEventListener("playing", () => video.classList.add("is-playing"));
@@ -30,7 +116,7 @@
     return {
       a,
       play() {
-        if (calm) return;
+        if (calm || sliding) return; // while the board slides, previews wait (resumePreviews)
         if (!video.getAttribute("src")) { video.preload = "auto"; video.src = a.href; }
         video.play().catch(() => {});
       },
@@ -38,14 +124,18 @@
     };
   });
   const stopPreviews = () => previews.forEach((v) => v.stop());
-  if (canHover) {
+  // After a slide: start the previews of tiles that are mostly on screen
+  const resumePreviews = () => {
+    if (dialog && dialog.open) return;
     for (const v of previews) {
-      v.a.addEventListener("mouseenter", v.play);
-      v.a.addEventListener("mouseleave", v.stop);
-      v.a.addEventListener("focus", v.play);
-      v.a.addEventListener("blur", v.stop);
+      if (v.a.closest("li").hidden) continue;
+      const r = v.a.getBoundingClientRect();
+      const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      if (r.height && seen / r.height >= 0.6) v.play();
     }
-  } else if (previews.length) {
+  };
+  // Every device: the preview plays on mute while the tile is mostly on screen, so it reads as a video
+  if (previews.length) {
     const seen = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const v = previews.find((p) => p.a === entry.target);
