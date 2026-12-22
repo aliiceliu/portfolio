@@ -27,7 +27,7 @@
         ["Overview", "questionnaire-overview"],
         ["Challenge", "questionnaire-challenge"],
         ["Solution", "questionnaire-walkthrough"],
-        ["Iteration", "questionnaire-iterations"],
+        ["Decisions", "questionnaire-iterations"],
         ["Outcome", "uds-reflections"],
         ["Reflection", "questionnaire-reflections"],
       ],
