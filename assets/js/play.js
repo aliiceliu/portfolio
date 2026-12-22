@@ -4,6 +4,8 @@
 //    with arrows (buttons, arrow keys or a swipe) through the photos currently shown.
 //  - Video tiles (data-video) play a muted preview on hover or focus (on touch screens, while
 //    on screen) and open in the same lightbox as a player with sound.
+//  - Each photo and video has its own link: opening one sets play.html#<name> (the file name without
+//    "-lg"), and visiting that link opens it. Builds use the same pattern in explorations.js.
 (() => {
   const board = document.querySelector(".play-board");
   if (!board) return;
@@ -55,6 +57,8 @@
 
   // ---------- Lightbox ----------
   const links = () => [...board.querySelectorAll("a[data-lightbox]")].filter((a) => !a.closest("li").hidden);
+  const nameOf = (a) => a.getAttribute("href").split("/").pop().replace(/\.[^.]+$/, "").replace(/-lg$/, "");
+  const setHash = (name) => history.replaceState(null, "", name ? `#${name}` : location.pathname + location.search);
   for (const a of board.querySelectorAll("a[data-lightbox]")) a.setAttribute("aria-haspopup", "dialog");
 
   let dialog, img, player, caption, count, prev, next, list = [], index = 0;
@@ -78,7 +82,7 @@
     prev.addEventListener("click", () => show(index - 1));
     next.addEventListener("click", () => show(index + 1));
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => { player.pause(); document.documentElement.classList.remove("play-locked"); });
+    dialog.addEventListener("close", () => { player.pause(); document.documentElement.classList.remove("play-locked"); setHash(""); });
     dialog.addEventListener("keydown", (e) => {
       if (e.target === player) return; // arrow keys seek the video
       if (e.key === "ArrowLeft") show(index - 1);
@@ -116,17 +120,27 @@
     caption.textContent = a.querySelector(".play-photo__caption").textContent;
     count.textContent = list.length > 1 ? `${index + 1} of ${list.length}` : "";
     prev.hidden = next.hidden = list.length < 2;
+    setHash(nameOf(a));
   }
 
-  board.addEventListener("click", (e) => {
-    const a = e.target.closest("a[data-lightbox]");
-    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
+  function openAt(a) {
     if (!dialog) build();
     stopPreviews();
     list = links();
     show(list.indexOf(a));
     document.documentElement.classList.add("play-locked");
     dialog.showModal();
+  }
+
+  board.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-lightbox]");
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openAt(a);
   });
+
+  // A shared link (play.html#mount-si) opens that photo or video. Unknown names are left to explorations.js.
+  const shared = decodeURIComponent(location.hash.slice(1));
+  const target = shared && [...board.querySelectorAll("a[data-lightbox]")].find((a) => nameOf(a) === shared);
+  if (target) openAt(target);
 })();
