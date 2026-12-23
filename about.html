@@ -25,6 +25,8 @@
 
   <!-- Sets data-theme before first paint, so dark mode never flashes light -->
   <script src="./assets/js/theme.js?v=1"></script>
+  <!-- Scroll-in motion is set up before first paint, so nothing flashes; skipped with reduced motion -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("js-appear")}catch(e){}</script>
   <link rel="preload" href="./assets/fonts/playfair/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/theme.css?v=7">
   <link rel="stylesheet" href="./assets/css/site-modern.css?v=9">
@@ -33,12 +35,12 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/about-page.css?v=1">
+  <link rel="stylesheet" href="./assets/css/about-page.css?v=3">
   <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
-  <script defer src="./assets/js/about-page.js?v=1"></script>
+  <script defer src="./assets/js/about-page.js?v=3"></script>
 </head>
 <body><div data-site-nav-source></div>
 <main id="main" class="home">
@@ -49,9 +51,9 @@
     <section class="ab-loving">
       <h2 class="ab-h">Currently loving</h2>
       <ul class="ab-list">
-        <li><svg class="ab-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M7 2.5l3 2.5 3-2.5M7 17.5h6"/></svg><span class="sr">Watching: </span><b>Big Little Lies</b> <span>/ watching</span></li>
-        <li><svg class="ab-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15V4.5l9-2V13"/><circle cx="5.5" cy="15" r="2"/><circle cx="14.5" cy="13" r="2"/></svg><span class="sr">Listening: </span><b>Crash Out</b> <span>/ Tinashe</span></li>
-        <li><svg class="ab-ico" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="6"/><path d="M4.5 8.5c3 0 6.5 1.5 8.5 5M6 5.8c2.5.8 5.5 3.6 6.3 7.7M3.5 12.5c2.5-.5 5 .5 6.5 3.2"/><path d="M14 6.5l3.5-3.5"/></svg><span class="sr">Making: </span><b>A bonnet scarf</b> <span>/ knitting</span></li>
+        <li><svg class="ab-ico ab-ico--tv" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M7 2.5l3 2.5 3-2.5M7 17.5h6"/></svg><span class="sr">Watching: </span><b>Big Little Lies</b> <span>/ watching</span></li>
+        <li><svg class="ab-ico ab-ico--note" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15V4.5l9-2V13"/><circle cx="5.5" cy="15" r="2"/><circle cx="14.5" cy="13" r="2"/></svg><span class="sr">Listening: </span><b>Crash Out</b> <span>/ Tinashe</span></li>
+        <li><svg class="ab-ico ab-ico--yarn" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="11" r="6"/><path d="M4.5 8.5c3 0 6.5 1.5 8.5 5M6 5.8c2.5.8 5.5 3.6 6.3 7.7M3.5 12.5c2.5-.5 5 .5 6.5 3.2"/><path d="M14 6.5l3.5-3.5"/></svg><span class="sr">Making: </span><b>A bonnet scarf</b> <span>/ knitting</span></li>
       </ul>
     </section>
   </aside>

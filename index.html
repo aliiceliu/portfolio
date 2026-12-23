@@ -25,6 +25,8 @@
 
   <!-- Sets data-theme before first paint, so dark mode never flashes light -->
   <script src="./assets/js/theme.js?v=1"></script>
+  <!-- Motion classes before first paint: .hp-motion unless reduced motion; .hp-intro on the first visit of a session -->
+  <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var c=document.documentElement.classList;c.add("hp-motion");if(!sessionStorage.getItem("hpIntro"))c.add("hp-intro")}}catch(e){}</script>
   <link rel="preload" href="./assets/fonts/playfair/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/theme.css?v=7">
   <link rel="stylesheet" href="./assets/css/site-modern.css?v=9">
@@ -33,13 +35,13 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/home-profile.css?v=1">
+  <link rel="stylesheet" href="./assets/css/home-profile.css?v=4">
   <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
   <script defer src="./assets/js/home.js?v=9"></script>
-  <script defer src="./assets/js/home-profile.js?v=1"></script>
+  <script defer src="./assets/js/home-profile.js?v=4"></script>
 </head>
 <body>
 <div data-site-nav-source></div>
@@ -132,13 +134,15 @@
 
 <dialog class="st" aria-label="Alice's intro video">
   <div class="st__stage"><div class="st__wrap"><div class="st__card">
-    <div class="st__bars"><input class="st__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" aria-valuetext="0:00 of 0:55"></div>
-    <div class="st__who"><img src="./assets/media/home/alice-face.jpg" alt=""> alice <span class="st__time">0:00 / 0:55</span>
+    <div class="st__prog" aria-hidden="true"><i></i></div>
+    <div class="st__who"><img src="./assets/media/home/alice-face.jpg" alt=""> alice
       <button class="st__btn st__speed" type="button" aria-label="Playback speed: 1 times">1×</button>
       <button class="st__btn st__pause" type="button" aria-label="Pause"></button>
       <button class="st__btn st__mute" type="button" aria-label="Mute"></button>
       <button class="st__btn st__close" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
     </div>
+    <div class="st__bars"><input class="st__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" aria-valuetext="0:00 of 0:55"><span class="st__time" aria-hidden="true">0:00 / 0:55</span></div>
+    <img class="st__face" src="./assets/media/home/alice-face.jpg" alt="">
     <div class="st__slide"><video class="st__video" src="./assets/media/home/intro.mp4" poster="./assets/media/home/intro-poster.jpg" playsinline preload="none" aria-label="Alice's intro video, with captions"></video></div>
     <button class="st__tap st__tap--prev" type="button" aria-label="Replay from the start"></button>
     <button class="st__tap st__tap--next" type="button" aria-label="Pause or play"></button>

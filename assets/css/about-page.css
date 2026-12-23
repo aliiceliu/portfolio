@@ -105,3 +105,40 @@ h1.ab-name { margin: 22px 0 0; font: italic 700 28px/1.15 var(--home-serif); let
   .js-appear .ab-appear { opacity: 1; transform: none; transition: none; }
   .ab-boards .cover img { transition: none; }
 }
+
+/* ---------- Motion (quiet; all of it is skipped with reduced motion) ---------- */
+/* Why design: a soft marker sweeps under the bold words, one after another, as the section comes in */
+.ab-intro { --ab-mark: rgba(159, 208, 255, .62); }
+[data-theme="dark"] .ab-intro { --ab-mark: rgba(159, 208, 255, .3); }
+.ab-intro strong { background: linear-gradient(var(--ab-mark), var(--ab-mark)) no-repeat 0 88% / 100% .42em; }
+.js-appear .ab-intro strong { background-size: 0% .42em; transition: background-size .9s cubic-bezier(.22,1,.36,1); }
+.js-appear .ab-intro.is-in strong { background-size: 100% .42em; }
+.js-appear .ab-intro p:first-of-type strong:first-of-type { transition-delay: .45s; }
+.js-appear .ab-intro p:first-of-type strong:nth-of-type(2) { transition-delay: .8s; }
+.js-appear .ab-intro p:nth-of-type(2) strong { transition-delay: 1.15s; }
+
+/* How I design: the steps come in one by one, each number a beat before its words */
+.js-appear .ab-how li > * { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.js-appear .ab-how .n { transform: translateX(-6px); }
+.js-appear .ab-how.is-in li > * { opacity: 1; transform: none; }
+.js-appear .ab-how li:nth-child(1) .n { transition-delay: .2s; }   .js-appear .ab-how li:nth-child(1) > div { transition-delay: .28s; }
+.js-appear .ab-how li:nth-child(2) .n { transition-delay: .36s; }  .js-appear .ab-how li:nth-child(2) > div { transition-delay: .44s; }
+.js-appear .ab-how li:nth-child(3) .n { transition-delay: .52s; }  .js-appear .ab-how li:nth-child(3) > div { transition-delay: .6s; }
+
+/* Currently loving: each icon does a small move on hover (the TV flickers, the note bobs, the yarn rolls) */
+.ab-ico { transform-box: fill-box; transform-origin: center; }
+@keyframes ab-flicker { 0%, 100% { opacity: 1; } 20% { opacity: .3; } 40% { opacity: 1; } 60% { opacity: .5; } }
+@keyframes ab-bob { 0%, 100% { transform: none; } 35% { transform: translateY(-3px) rotate(-10deg); } 70% { transform: rotate(6deg); } }
+@keyframes ab-roll { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-loving li:hover .ab-ico--tv, .ab-loving.is-play .ab-ico--tv { animation: ab-flicker .5s linear; }
+  .ab-loving li:hover .ab-ico--note, .ab-loving.is-play .ab-ico--note { animation: ab-bob .6s ease-in-out; }
+  .ab-loving li:hover .ab-ico--yarn, .ab-loving.is-play .ab-ico--yarn { animation: ab-roll .8s cubic-bezier(.22,1,.36,1); }
+  .ab-loving.is-play .ab-ico--note { animation-delay: .25s; }
+  .ab-loving.is-play .ab-ico--yarn { animation-delay: .5s; }
+}
+
+/* Off the clock: the boards rise in one by one as they scroll in (the second and third share a row, so the third follows a beat later) */
+.js-appear .ab-boards > li { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.js-appear .ab-boards > li.is-in { opacity: 1; transform: none; }
+.js-appear .ab-boards > li:nth-child(3) { transition-delay: .12s; }
