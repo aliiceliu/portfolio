@@ -94,18 +94,131 @@
   };
   for (const button of buttons) button.addEventListener("click", () => select(button));
 
-  // Phones: swiping the board sideways moves to the next or previous tab
-  let swipe = null;
-  board.addEventListener("touchstart", (e) => { swipe = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
-  board.addEventListener("touchend", (e) => {
-    if (!swipe) return;
-    const dx = e.changedTouches[0].clientX - swipe.x, dy = e.changedTouches[0].clientY - swipe.y;
-    swipe = null;
-    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-    const now = buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
-    const next = buttons[now + (dx < 0 ? 1 : -1)];
-    if (next) select(next);
+  // Touch screens: the board follows your thumb sideways, with the neighbouring tab's tiles already
+  // beside it (like Pinterest). Let go past about a third of the way, or flick, and it carries on to that
+  // tab; otherwise it springs back. Past the first or last tab it stretches with resistance. The underline
+  // glides between the two tabs as you drag. Vertical scrolling is left alone.
+  let drag = null;
+  let dragging = false;
+  const GAP = 24; // dark gap between boards while they move
+  const currentIndex = () => buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+  const scrollTarget = () => {
+    const stick = parseFloat(getComputedStyle(tabs).top) || 0;
+    const top = board.getBoundingClientRect().top + scrollY - stick - tabs.offsetHeight - 8;
+    return scrollY > top ? Math.max(0, top) : scrollY;
+  };
+  // A light copy of the board showing another tab's tiles, placed beside it
+  const neighbour = (index, target) => {
+    const b = buttons[index];
+    if (!b) return null;
+    const kind = b.dataset.kind;
+    const c = board.cloneNode(true);
+    c.removeAttribute("aria-label");
+    c.setAttribute("aria-hidden", "true");
+    c.inert = true;
+    c.classList.add("play-board--leaving");
+    c.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    c.querySelectorAll("video").forEach((v) => v.remove()); // the still underneath stands in
+    for (const tile of c.children) tile.hidden = kind !== "all" && tile.dataset.kind !== kind;
+    c.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    Object.assign(c.style, { top: `${board.offsetTop + scrollY - target}px`, left: `${board.offsetLeft}px`, width: `${board.offsetWidth}px` });
+    board.after(c);
+    return c;
+  };
+  const place = (x) => {
+    board.style.transform = `translateX(${x}px)`;
+    if (drag.prev) drag.prev.style.transform = `translateX(${x - drag.w}px)`;
+    if (drag.next) drag.next.style.transform = `translateX(${x + drag.w}px)`;
+    // Underline: part way between this tab and the one being dragged in
+    const p = Math.max(-1, Math.min(1, -x / drag.w));
+    const from = buttons[drag.index], to = buttons[drag.index + Math.sign(p)];
+    if (!to || !p) return placeBar(false);
+    const t = Math.abs(p);
+    bar.style.transition = "none";
+    bar.style.width = `${from.offsetWidth + (to.offsetWidth - from.offsetWidth) * t}px`;
+    bar.style.transform = `translateX(${from.offsetLeft + (to.offsetLeft - from.offsetLeft) * t}px)`;
+  };
+  const rubber = (d, w) => Math.sign(d) * w * (1 - 1 / (Math.abs(d) * 0.55 / w + 1));
+
+  board.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1 || !motionOk) { drag = null; return; }
+    const t = e.touches[0];
+    drag = { x0: t.clientX, y0: t.clientY, state: "pending" };
   }, { passive: true });
+
+  board.addEventListener("touchmove", (e) => {
+    if (!drag || drag.state === "off") return;
+    const t = e.touches[0];
+    const dx = t.clientX - drag.x0, dy = t.clientY - drag.y0;
+    if (drag.state === "pending") {
+      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) { drag.state = "off"; return; } // a scroll: leave it
+      if (Math.abs(dx) < 8) return;
+      // It's a sideways drag: set up the neighbours
+      endSlide();
+      const target = scrollTarget();
+      const index = currentIndex();
+      Object.assign(drag, { state: "on", index, target, w: board.offsetWidth + GAP, x0: t.clientX, track: [] });
+      drag.prev = neighbour(index - 1, target);
+      drag.next = neighbour(index + 1, target);
+      dragging = true;
+      stopPreviews();
+    }
+    e.preventDefault(); // no vertical scrolling while dragging sideways
+    const raw = t.clientX - drag.x0;
+    const blocked = (raw > 0 && !drag.prev) || (raw < 0 && !drag.next);
+    drag.x = blocked ? rubber(raw, drag.w) : Math.max(-drag.w, Math.min(drag.w, raw));
+    drag.track.push({ x: raw, t: e.timeStamp });
+    if (drag.track.length > 5) drag.track.shift();
+    place(drag.x);
+  }, { passive: false });
+
+  const release = () => {
+    if (!drag || drag.state !== "on") { drag = null; return; }
+    const d = drag;
+    drag = null;
+    const first = d.track[0], last = d.track[d.track.length - 1];
+    const v = first && last && last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0; // px per ms
+    const dirNext = d.x < 0;
+    const can = dirNext ? d.next : d.prev;
+    const commit = can && (Math.abs(d.x) > d.w * 0.3 || (Math.abs(v) > 0.35 && Math.sign(v) === Math.sign(d.x)));
+    const end = commit ? (dirNext ? -d.w : d.w) : 0;
+    const duration = Math.min(340, Math.max(180, Math.abs(end - d.x) / Math.max(Math.abs(v), 0.9)));
+    const opts = { duration, easing: "cubic-bezier(.25, .9, .3, 1)", fill: "forwards" };
+    const move = (el, offset) => el && el.animate([{ transform: `translateX(${d.x + offset}px)` }, { transform: `translateX(${end + offset}px)` }], opts);
+    const anim = move(board, 0);
+    move(d.prev, -d.w);
+    move(d.next, d.w);
+    // Underline settles on wherever the board is heading
+    const goTo = commit ? buttons[d.index + (dirNext ? 1 : -1)] : buttons[d.index];
+    bar.style.transition = `transform ${duration}ms cubic-bezier(.25, .9, .3, 1), width ${duration}ms cubic-bezier(.25, .9, .3, 1)`;
+    bar.style.width = `${goTo.offsetWidth}px`;
+    bar.style.transform = `translateX(${goTo.offsetLeft}px)`;
+    // A drag is not a tap: don't open the tile under the thumb
+    const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); };
+    board.addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => board.removeEventListener("click", swallow, { capture: true }), 400);
+
+    anim.finished.then(() => {
+      // Swap in the same frame: the real board takes the new tab's tiles where the copy was
+      if (commit) {
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === goTo));
+        const kind = goTo.dataset.kind;
+        for (const tile of board.children) tile.hidden = kind !== "all" && tile.dataset.kind !== kind;
+        scrollTo(0, d.target);
+        goTo.scrollIntoView?.({ inline: "nearest", block: "nearest", behavior: "smooth" });
+      }
+      board.getAnimations().forEach((a) => a.cancel());
+      board.style.transform = "";
+      d.prev?.remove();
+      d.next?.remove();
+      bar.style.transition = "";
+      placeBar(false);
+      dragging = false;
+      resumePreviews();
+    }, () => {});
+  };
+  board.addEventListener("touchend", release, { passive: true });
+  board.addEventListener("touchcancel", release, { passive: true });
 
   // ---------- Video previews ----------
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -116,7 +229,7 @@
     return {
       a,
       play() {
-        if (calm || sliding) return; // while the board slides, previews wait (resumePreviews)
+        if (calm || sliding || dragging) return; // while the board moves, previews wait (resumePreviews)
         if (!video.getAttribute("src")) { video.preload = "auto"; video.src = a.href; }
         video.play().catch(() => {});
       },

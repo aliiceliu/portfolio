@@ -8,7 +8,8 @@
 .home .play-head p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--home-ink-2); }
 
 /* Text tabs (like Pinterest's board tabs): an underline marks the one showing. They scroll sideways when
-   they don't fit and stay pinned under the dock (phones) or the top edge while the board scrolls. */
+   they don't fit and stay pinned under the dock (phones) or the top edge while the board scrolls.
+   They sit outside the header in play.html, so they can stay pinned past it. */
 .home .play-filters { position: sticky; top: 0; z-index: 20; display: flex; gap: 22px; margin: 12px 0 0; padding: 6px 0 0; overflow-x: auto; list-style: none; background: var(--site-bg, var(--c-bg)); scrollbar-width: none; }
 .home .play-filters::-webkit-scrollbar { display: none; }
 .home .play-filters button {
@@ -21,6 +22,8 @@
 .home .play-filters__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 1px; background: var(--home-ink); transform-origin: 0 0; transition: transform .3s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
 /* Changing tab: the board slides sideways like a pager (play.js). The page clips what slides past its edge. */
 .home:has(.play-board) { position: relative; overflow-x: clip; }
+/* Sideways drags on the board are ours (play.js follows the thumb); vertical scrolling and zoom stay the browser's */
+.home .play-board { touch-action: pan-y pinch-zoom; }
 .home .play-board--leaving { position: absolute; margin: 0; pointer-events: none; }
 .home .play-filters button:focus-visible { outline: 2px solid var(--home-blue); outline-offset: 3px; }
 
@@ -100,6 +103,11 @@ html.play-locked { overflow: hidden; }
 .play-lb__prev[hidden], .play-lb__next[hidden] { display: none; }
 
 /* ---------- Tablet and phone ---------- */
+/* Up to 810px the dock sits at the top of the screen, so the pinned tabs sit under it */
+@media (max-width: 809.98px) {
+  .home .play-filters { top: 66px; transition: top .3s cubic-bezier(.22, 1, .36, 1); } /* sits under the dock */
+  body:has(.site-dock[data-hidden="true"]) .home .play-filters { top: env(safe-area-inset-top, 0px); } /* the dock slid away: tabs move up */
+}
 @media (max-width: 560px) {
   /* Phones: the photo uses the full width; arrows sit under it (or swipe) */
   .play-lb[open] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; padding: 0 12px 24px; }
@@ -110,7 +118,6 @@ html.play-locked { overflow: hidden; }
   .play-lb__next { grid-column: 2; }
   .home .play-board { column-gap: 6px; }
   .home .play-board > li { margin-bottom: 6px; }
-  .home .play-filters { top: 66px; } /* sits under the dock */
 }
 
 @media (prefers-reduced-motion: reduce) {
