@@ -7,7 +7,7 @@
 (() => {
   const NOTE = "If you're a recruiter, refer to the password on my resume. Otherwise, get in touch.";
   // the smiling lock, drawn quietly: thin strokes, closed happy eyes, a small smile, a faint blush
-  const LOCK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/><path d="M8.6 14.6q.9-1 1.8 0M13.6 14.6q.9-1 1.8 0"/><path d="M10.4 17.1q1.6 1.2 3.2 0"/><circle class="pp-blush" cx="7.9" cy="16.6" r=".9" stroke="none"/><circle class="pp-blush" cx="16.1" cy="16.6" r=".9" stroke="none"/></svg>';
+  const LOCK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><rect x="5" y="10.5" width="14" height="10.5" rx="2.6"/><path d="M8.6 14.6q.9-1 1.8 0M13.6 14.6q.9-1 1.8 0"/><path d="M10.4 17.1q1.6 1.2 3.2 0"/><circle class="pp-blush" cx="7.9" cy="16.5" r="1.25" stroke="none"/><circle class="pp-blush" cx="16.1" cy="16.5" r="1.25" stroke="none"/></svg>';
   let marker = null;
 
   const dress = (input) => {
@@ -26,7 +26,7 @@
     }
     const head = document.createElement("div");
     head.className = "pp-head";
-    head.innerHTML = `<p class="pp-note"></p><span class="pp-ring" aria-hidden="true"><span class="pp-ring__in">${LOCK}</span></span><h1 class="pp-title">This one's <span>password-protected</span></h1>`;
+    head.innerHTML = `<p class="pp-note"></p><span class="pp-ring" aria-hidden="true"><span class="pp-ring__in">${LOCK}</span></span><h1 class="pp-title">This case study is <span>password-protected</span></h1>`;
     head.querySelector(".pp-note").textContent = NOTE;
     main.insertBefore(head, form);
   };

@@ -12,11 +12,15 @@
   const head = text.closest(".hp-head");
   head.addEventListener("pointerenter", () => { paused = true; });
   head.addEventListener("pointerleave", () => { paused = false; });
-  setInterval(() => {
-    if (paused || document.hidden) return;
-    text.classList.add("is-out");
-    setTimeout(() => { i = (i + 1) % lines.length; text.textContent = lines[i]; text.classList.remove("is-out"); }, 300);
-  }, 4500);
+  // Switch soon after load so visitors see both lines right away, then keep a quick rhythm.
+  const swap = () => {
+    if (!paused && !document.hidden) {
+      text.classList.add("is-out");
+      setTimeout(() => { i = (i + 1) % lines.length; text.textContent = lines[i]; text.classList.remove("is-out"); }, 300);
+    }
+    setTimeout(swap, 2000);
+  };
+  setTimeout(swap, 1500);
 })();
 
 /* Story = intro video */

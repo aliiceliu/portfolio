@@ -35,13 +35,15 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/home-profile.css?v=4">
+  <link rel="stylesheet" href="./assets/css/home-profile.css?v=6">
+  <link rel="stylesheet" href="./assets/css/covers.css?v=8">
   <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
   <script defer src="./assets/js/home.js?v=9"></script>
-  <script defer src="./assets/js/home-profile.js?v=4"></script>
+  <script defer src="./assets/js/home-profile.js?v=6"></script>
+  <script defer src="./assets/js/covers.js?v=4"></script>
 </head>
 <body>
 <div data-site-nav-source></div>
@@ -64,58 +66,102 @@
   <ul class="hp-boards">
     <li>
       <a class="board" href="./urban-design-system.html">
-        <div class="cover">
-          <img src="./assets/media/home/thumb-uds-1200.jpg" srcset="./assets/media/home/thumb-uds-1200.jpg 1200w, ./assets/media/home/thumb-uds.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" decoding="async">
-          <div class="uds" aria-hidden="true">
-          <div class="uds__s uds__s--brands is-on" data-brand="none">
-            <span class="uds__pill uds__pill--token"><i></i><span class="uds__out"></span><span class="uds__caret"></span></span>
-            <div class="uds__card">
-              <div class="uds__img"><span class="uds__tag">Available</span></div>
-              <div class="uds__lines"><span></span><span></span></div>
-              <div class="uds__row"><span class="uds__chip">2 bed</span><span class="uds__btn">Schedule a tour</span></div>
-            </div>
-            <span class="uds__seg"><b class="uds__thumb"></b><span data-b="a">Brand A</span><span data-b="b">Brand B</span><span data-b="c">Brand C</span></span>
+        <div class="cover c-uds" data-loop="uds" data-t="base">
+          <span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div class="ud" aria-hidden="true">
+          <div class="ud__bar">
+            <span class="ud__chip ud__brand"><span class="ud__logo"></span><span data-brand>Base</span></span>
+            <span class="ud__chip">Dashboard</span>
+            <span class="ud__chip ud__work">My Work <span class="ud__badge">290</span></span>
           </div>
-          <div class="uds__s uds__s--check">
-            <div class="uds__term">
-              <div class="uds__bar"><i></i><i></i><i></i></div>
-              <div class="uds__tl"><span class="uds__p">$</span><span class="uds__cmd"></span><span class="uds__caret uds__caret--term"></span></div>
-              <div class="uds__tl uds__ok">Tokens</div>
-              <div class="uds__tl uds__ok">Components</div>
-              <div class="uds__tl uds__ok">Accessibility</div>
-              <div class="uds__tl uds__pass">All UI checks passed</div>
-            </div>
+          <p class="ud__hi">Good afternoon, <span class="pii">Sam</span></p>
+          <div class="ud__date">Monday, October 26</div>
+          <div class="ud__tabs"><span class="on">High priority (81)</span><span>Low priority (96)</span></div>
+          <div class="ud__rows">
+            <div class="ud__row"><span><b><span class="pii">Rosa Almeida</span></b><small>Lead</small></span><span>310</span><span class="ud__tag">Tour</span><span class="ud__when">Today, 1:00 PM</span></div>
+            <div class="ud__row"><span><b><span class="pii">Sable Moore</span></b><small>Lead</small></span><span>201</span><span class="ud__tag">Tour</span><span class="ud__when">Today, 4:00 PM</span></div>
           </div>
-          <div class="uds__s uds__s--end">
-            <span class="uds__mark">UDS</span>
-            <span class="uds__sub">Urban Design System</span>
+          <div class="ud__pop">
+            <div class="ud__label">BRAND THEME</div>
+            <div class="ud__sw">
+              <span data-k="base" class="on"><i style="--c:#22c3e6"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" fill="none" stroke="#0d1114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Base</span>
+              <span data-k="resman"><i style="--c:#6f9dff"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" fill="none" stroke="#0d1114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>ResMan</span>
+              <span data-k="inhabit"><i style="--c:#f2b724"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" fill="none" stroke="#0d1114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Inhabit</span>
+              <span data-k="anyone"><i style="--c:#3ccf91"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" fill="none" stroke="#0d1114" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>AnyoneHome</span>
+            </div>
+            <div class="ud__label">FONT</div>
+            <div class="ud__font"><span class="on">Inter</span><span>Roboto</span></div>
           </div>
         </div>
-          <span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
         </div>
         <h3>Urban Design System: Scaling to 15+ brands</h3>
         <p class="desc">Evolved a single-brand design system into a scalable foundation that designers, developers, and AI all build from consistently.</p>
+        <p class="meta">Inhabit <span class="status" style="--dot:#2f9e6a">Shipped</span></p>
       </a>
     </li>
     <li>
       <a class="board" href="./questionnaire.html">
-        <div class="cover"><img src="./assets/media/home/thumb-onb-1200.jpg" srcset="./assets/media/home/thumb-onb-1200.jpg 1200w, ./assets/media/home/thumb-onb.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" decoding="async"><span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+        <div class="cover c-onb" data-loop="onb">
+          <span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div class="ob" aria-hidden="true">
+          <div class="ob__head"><div><p class="ob__title">Business Hours</p><span class="ob__x">×</span></div><p class="ob__sub">Set custom business hours if the default doesn’t apply.</p></div>
+          <div class="ob__body"><div class="ob__inner">
+            <div class="ob__sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open Hours</div>
+            <p class="ob__hint">Select the days of the week you’d like to edit that share the same hours.</p>
+            <div class="ob__chips" data-open><span class="on">Mon</span><span class="on">Tues</span><span class="on">Wed</span><span class="on">Thurs</span><span class="on">Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="ob__times"><span class="ob__time"><span class="ob__v">9 : 00 <b>AM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><span class="ob__dash"></span><span class="ob__time"><span class="ob__v">5 : 00 <b>PM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><svg class="ob__clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7 7l6 6M13 7l-6 6"/></svg></div>
+            <div class="ob__line"></div>
+            <div class="ob__sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>Exceptions</div>
+            <p class="ob__hint">Add the days of the week that do not share the same hours.</p>
+            <div class="ob__chips" data-ex><span>Mon</span><span>Tues</span><span>Wed</span><span>Thurs</span><span>Fri</span><span class="on">Sat</span><span class="on">Sun</span></div>
+            <div class="ob__rows">
+              <div class="ob__grow" data-thu><div><div class="ob__row"><strong>Thursday</strong><div class="ob__times"><span class="ob__time" data-from><span class="ob__v">9 : 00 <b>AM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><span class="ob__dash"></span><span class="ob__time"><span class="ob__v">5 : 00 <b>PM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><svg class="ob__clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7 7l6 6M13 7l-6 6"/></svg></div></div></div></div>
+              <div class="ob__row"><strong>Saturday</strong><div class="ob__times"><span class="ob__time"><span class="ob__v">10 : 00 <b>AM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><span class="ob__dash"></span><span class="ob__time"><span class="ob__v">1 : 00 <b>PM</b></span><span class="ob__step"><svg data-up viewBox="0 0 12 8"><path d="M2 6l4-4 4 4"/></svg><svg data-down viewBox="0 0 12 8"><path d="M2 2l4 4 4-4"/></svg></span></span><svg class="ob__clear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M7 7l6 6M13 7l-6 6"/></svg></div></div>
+              <div class="ob__row"><strong>Sunday</strong><div class="ob__off">Unavailable<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 6v8M6 10h8"/></svg></div></div>
+            </div>
+            <div class="ob__check"><span class="ob__box"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>Save as default business hours</div>
+          </div></div>
+          <div class="ob__foot"><span class="ob__btn">Cancel</span><span class="ob__btn go" data-save>Save</span></div>
+        </div>
+        <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
         <h3>Property Onboarding: Cutting setup time by up to 90%</h3>
         <p class="desc">Turned a weeks-long manual questionnaire into an intuitive, guided flow, now used by 1k+ live users.</p>
+        <p class="meta">AnyoneHome <span class="status" style="--dot:#2f9e6a">Shipped</span></p>
       </a>
     </li>
     <li>
       <a class="board" href="./respulse.html">
-        <div class="cover"><img src="./assets/media/home/thumb-resp-1200.jpg" srcset="./assets/media/home/thumb-resp-1200.jpg 1200w, ./assets/media/home/thumb-resp.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+        <div class="cover c-resp">
+          <div class="rp" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rp__mark"><span>ResPulse</span></div>
+        </div>
         <h3>ResPulse: Making credit health visible &amp; actionable</h3>
         <p class="desc">A centralized platform for residents to see and track their rent history, and discover clear, actionable ways to improve their credit.</p>
+        <p class="meta">Western Reporting <span class="status" style="--dot:#9b5a8a">Confidential</span></p>
       </a>
     </li>
     <li>
       <div class="board board--soon">
-        <div class="cover"><img src="./assets/media/home/thumb-fridge-1200.jpg" srcset="./assets/media/home/thumb-fridge-1200.jpg 1200w, ./assets/media/home/thumb-fridge.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"><span class="soon">Coming soon</span></div>
+        <div class="cover c-shelf" data-loop="shelf">
+          <div class="ph" aria-hidden="true"><div class="ph__scr sl">
+          <span class="ph__island"></span>
+          <div class="ph__status"><span>9:41</span><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#17191a" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#17191a"/><rect x="23.5" y="4" width="1.8" height="4" rx=".9" fill="#17191a" opacity=".4"/></svg></div>
+          <div class="ph__nav glass"><b>Ask Shelf Life</b><span class="ph__conn">Pantry synced</span></div>
+          <div class="ph__msgs">
+            <div class="sl__me" data-s="1">What can I make for dinner with what’s in my pantry?</div>
+            <div class="sl__tool" data-s="2"><span class="sl__spin"></span><span>Reading your pantry</span></div>
+            <p class="sl__say" data-s="3">You have everything for this one:</p>
+            <div class="sl__card" data-s="4"><span class="sl__dish"><svg viewBox="0 0 32 32" fill="none" stroke="#2e6b2f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15h22a11 9 0 0 1-22 0z"/><path d="M9 11c1-2 3-2 4 0s3 2 4 0 3-2 4 0"/><path d="M12 28h8"/></svg></span><span><b>One-pot pasta with mushrooms &amp; spinach</b><small>20 min · 2 people</small><span class="sl__have">All 9 in pantry</span></span></div>
+            <span class="sl__btn" data-s="5" data-add>Add to Thursday</span>
+          </div>
+        </div></div>
+        <span class="tap" aria-hidden="true"></span>
+        </div>
         <h3>Shelf Life: Engineering a smarter fridge</h3>
         <p class="desc">A grocery-tracking app paired with a custom Raspberry Pi display that helps reduce food waste.</p>
+        <p class="meta">Personal project <span class="status" style="--dot:#c98a1b">In progress</span></p>
       </div>
     </li>
   </ul>
