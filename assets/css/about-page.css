@@ -1,0 +1,107 @@
+/* About page (about.html): a sticky profile column on the left, the story on the right.
+   Phone: one column with a compact profile row on top. Behaviour: assets/js/about-page.js.
+   Variables (--home-ink, --home-serif, ...) come from home.css. */
+
+body { overflow-x: clip; }
+main.home { padding-bottom: 96px; font-size: 17px; line-height: 1.65; }
+
+.ab-layout { display: grid; grid-template-columns: 316px minmax(0, 1fr); gap: 80px; align-items: start; padding-top: 48px; margin-bottom: 96px; }
+.ab-side { position: sticky; top: 48px; }
+.ab-panel + .ab-panel { margin-top: 56px; }
+
+/* ---------- Left: photo, name, currently loving ---------- */
+.ab-photo { margin: 0; width: 220px; }
+/* round starburst with a warm edge; the frame turns slowly and the photo turns back so it stays upright (GPU transform only) */
+.ab-burst, .ab-burst__in { clip-path: polygon(50.00% 0.00%, 56.43% 5.26%, 64.09% 2.03%, 68.78% 8.88%, 77.03% 7.94%, 79.60% 15.84%, 87.79% 17.26%, 88.02% 25.56%, 95.48% 29.23%, 93.37% 37.27%, 99.49% 42.88%, 95.20% 50.00%, 99.49% 57.12%, 93.37% 62.73%, 95.48% 70.77%, 88.02% 74.44%, 87.79% 82.74%, 79.60% 84.16%, 77.03% 92.06%, 68.78% 91.12%, 64.09% 97.97%, 56.43% 94.74%, 50.00% 100.00%, 43.57% 94.74%, 35.91% 97.97%, 31.22% 91.12%, 22.97% 92.06%, 20.40% 84.16%, 12.21% 82.74%, 11.98% 74.44%, 4.52% 70.77%, 6.63% 62.73%, 0.51% 57.12%, 4.80% 50.00%, 0.51% 42.88%, 6.63% 37.27%, 4.52% 29.23%, 11.98% 25.56%, 12.21% 17.26%, 20.40% 15.84%, 22.97% 7.94%, 31.22% 8.88%, 35.91% 2.03%, 43.57% 5.26%); }
+.ab-burst { aspect-ratio: 1; padding: 6px; background: conic-gradient(from 300deg, #8ec5e8, #f3d38c, #f4a37c, #e9675c, #d9534f, #f08a6c, #f3d38c, #8ec5e8); animation: burst-spin 40s linear infinite; will-change: transform; }
+.ab-burst__in { height: 100%; padding: 4px; background: var(--site-bg, var(--c-bg, #fff)); }
+.ab-burst__in img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; scale: 1.02; animation: burst-spin 40s linear infinite reverse; will-change: transform; }
+@keyframes burst-spin { to { transform: rotate(1turn); } }
+
+h1.ab-name { margin: 22px 0 0; font: italic 700 28px/1.15 var(--home-serif); letter-spacing: -.01em; }
+.ab-sub { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--home-ink-2); }
+.ab-role { color: var(--home-ink); }
+
+.ab-h { margin: 0 0 12px; font: 500 18px/1.5 var(--home-sans); color: var(--home-ink); }
+.ab-list { margin: 0; padding: 0; list-style: none; }
+.ab-list li + li { margin-top: 10px; }
+.ab-list b { font-weight: 500; color: var(--home-ink); }
+.ab-list span { color: var(--home-ink-2); }
+
+.ab-side .ab-loving { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--home-chip-line, rgba(0,0,0,.1)); }
+.ab-side .ab-loving .ab-h { font-size: 15px; }
+.ab-side .ab-list { font-size: 15px; line-height: 1.5; }
+.ab-loving .ab-list li { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ab-ico { flex: none; margin-right: 6px; color: var(--home-ink-2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Right: why design, how I design, off the clock ---------- */
+/* the section title is the first line: line its top up with the photo's top */
+.ab-intro > .ab-h:first-child { margin-top: -6px; }
+@supports (text-box: trim-both cap alphabetic) { .ab-intro > .ab-h:first-child { margin-top: 0; text-box: trim-start cap alphabetic; } }
+.ab-intro p { margin: 0 0 14px; color: var(--home-ink-2); }
+.ab-intro strong { color: var(--home-ink); font-weight: 500; }
+.ab-intro em { font-style: italic; }
+
+.ab-list--how li { display: grid; grid-template-columns: 36px 1fr; }
+.ab-list--how .n { color: var(--home-ink-2); font-variant-numeric: tabular-nums; }
+.ab-list--how p { margin: 2px 0 0; color: var(--home-ink-2); }
+
+.ab-lead { margin: 0 0 24px; color: var(--home-ink-2); }
+.ab-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; margin: 0; padding: 0; list-style: none; }
+.ab-boards li:first-child { grid-column: 1 / -1; }
+.ab-boards a { display: block; color: inherit; text-decoration: none; border-radius: 22px; }
+.ab-boards a:focus-visible { outline: 2px solid var(--home-ink); outline-offset: 4px; }
+.ab-boards .cover { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: var(--home-frame); }
+.ab-boards li:first-child .cover { aspect-ratio: 16 / 9; }
+.ab-boards .cover > :first-child { grid-row: 1 / -1; }
+/* photos stay grey until hovered, focused, or (on touch screens) scrolled to the middle */
+.ab-boards .cover img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; filter: grayscale(1) contrast(.95); transition: filter .5s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+.ab-boards a:hover img, .ab-boards a:focus-visible img, .ab-boards a.is-lit img { filter: none; }
+.ab-boards a:hover img { transform: scale(1.03); }
+.ab-boards h3 { margin: 10px 2px 0; font: 500 17px/1.4 var(--home-sans); }
+.ab-boards h3::after { content: " →"; opacity: 0; transition: opacity .25s; }
+.ab-boards a:hover h3::after, .ab-boards a:focus-visible h3::after { opacity: 1; }
+.ab-boards p { margin: 0 2px; font-size: 15px; color: var(--home-ink-2); }
+
+/* sections fade up once as they scroll in */
+.js-appear .ab-appear { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); }
+.js-appear .ab-appear.is-in { opacity: 1; transform: none; }
+
+/* ---------- Desktop and tablet: vertical divider between the columns ---------- */
+@media (min-width: 810px) {
+  .ab-layout { column-gap: 0; }
+  .ab-side { padding-right: 56px; }
+  .ab-main { padding-left: 56px; border-left: 1px solid var(--home-chip-line, rgba(0,0,0,.1)); }
+}
+@media (min-width: 810px) and (max-width: 1099.98px) {
+  .ab-layout { grid-template-columns: 236px minmax(0, 1fr); }
+  .ab-photo { width: 190px; }
+  .ab-side { padding-right: 36px; }
+  .ab-main { padding-left: 36px; }
+}
+
+/* ---------- Phone: compact profile row, then every section in one column, divided ---------- */
+@media (max-width: 809.98px) {
+  main.home { font-size: 16px; }
+  .ab-layout { grid-template-columns: 80px minmax(0, 1fr); gap: 0 16px; align-items: center; padding-top: 24px; margin-bottom: 64px; }
+  .ab-side, .ab-main { display: contents; }
+  .ab-layout > *, .ab-side > *, .ab-main > * { grid-column: 1 / -1; }
+  .ab-photo { order: 1; grid-column: 1; width: 80px; }
+  .ab-id { order: 2; grid-column: 2; }
+  .ab-id h1.ab-name { margin: 0; font-size: 22px; }
+  .ab-id .ab-sub { margin-top: 2px; font-size: 14px; }
+  .ab-intro { order: 3; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--home-chip-line, rgba(0,0,0,.1)); }
+  .ab-how { order: 4; }
+  .ab-side .ab-loving { order: 5; }
+  .ab-off { order: 6; }
+  .ab-how, .ab-side .ab-loving, .ab-off, .ab-panel + .ab-panel { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--home-chip-line, rgba(0,0,0,.1)); }
+  .ab-side .ab-loving .ab-h { font-size: 18px; }
+  .ab-side .ab-list { font-size: 16px; line-height: 1.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-burst, .ab-burst__in img { animation: none; }
+  .js-appear .ab-appear { opacity: 1; transform: none; transition: none; }
+  .ab-boards .cover img { transition: none; }
+}

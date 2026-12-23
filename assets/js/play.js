@@ -27,6 +27,13 @@
     bar.style.transform = `translateX(${on.offsetLeft}px)`;
     if (!animate) { bar.getBoundingClientRect(); bar.style.transition = ""; }
   };
+  // A link like play.html?tab=fiber opens on that tab, with no slide (the About page's boards use this).
+  const startKind = new URLSearchParams(location.search).get("tab");
+  const startButton = startKind && buttons.find((b) => b.dataset.kind === startKind);
+  if (startButton) {
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b === startButton));
+    for (const tile of board.children) tile.hidden = startKind !== "all" && tile.dataset.kind !== startKind;
+  }
   placeBar(false);
   addEventListener("resize", () => placeBar(false));
   document.fonts?.ready.then(() => placeBar(false));

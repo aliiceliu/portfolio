@@ -33,123 +33,116 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/explorations.css?v=20">
+  <link rel="stylesheet" href="./assets/css/home-profile.css?v=1">
   <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
   <script defer src="./assets/js/home.js?v=9"></script>
-  <script defer src="./assets/js/explorations.js?v=30"></script>
+  <script defer src="./assets/js/home-profile.js?v=1"></script>
 </head>
 <body>
 <div data-site-nav-source></div>
 <main id="main" class="home">
-  <section class="hero" aria-labelledby="hero-name">
-    <div>
-      <h1 class="hero__name" id="hero-name" data-text="Hi, I'm Alice">Hi, I'm Alice</h1>
-      <p class="hero__line">I design 0→1 products and the systems that help them scale <span class="hand" aria-hidden="true">✿</span></p>
-      <dl class="facts">
-        <div><dt>Previously</dt><dd>Product Designer @ Inhabit</dd></div>
-        <div><dt>Focused on</dt><dd>0→1 products, design systems &amp; AI</dd></div>
-      </dl>
+  <header class="hp-head">
+    <p class="pf-note" aria-hidden="true"><span class="pf-note__text">I move between design, code, and AI</span></p>
+    <div class="pf">
+      <button class="pf-ring" type="button" aria-haspopup="dialog" aria-label="Watch Alice's intro video">
+        <img class="hp-avatar" src="./assets/media/home/alice-face.jpg" width="250" height="250" alt="">
+      </button>
     </div>
-    <span class="hero__rule" aria-hidden="true"></span>
-    <aside class="side" aria-label="About me">
-      <div class="side__me">
-        <span class="photo">
-          <img src="./assets/media/home/alice-field.jpg" width="480" height="720" alt="Alice sitting in a field of white wildflowers">
-          <span class="tape tape--tr" aria-hidden="true"></span>
-          <span class="tape tape--bl" aria-hidden="true"></span>
-        </span>
-      </div>
-      <div class="side__text">
-        <p class="side__hi">Nice to meet you<span class="hand" aria-hidden="true">ᵔ•ᴗ•ᵔ</span></p>
-        <p class="side__bio">Today, I move between <button type="button" data-ask="How do you implement AI into your workflow?" aria-label="design, code, &amp; AI (ask Miam Miam the cat how Alice uses AI)">design, code, &amp; AI</button> to better understand problems from different angles and build more holistically.</p>
-        <p class="side__hint" aria-hidden="true">↑ psst, the dotted words are tappable</p>
-      </div>
-    </aside>
-  </section>
+    <div>
+      <h1>Hi, I'm Alice</h1>
+      <p class="line">I design 0→1 products and the systems that help them scale.</p>
+      <p class="prev">Previously Product Designer @ Inhabit</p>
+    </div>
+  </header>
 
-  <h2 class="section-label">Selected work</h2>
-  <ul class="folders">
+  <div class="hp-section"><h2>Selected work</h2></div>
+  <ul class="hp-boards">
     <li>
-      <a class="folder" href="./urban-design-system.html">
-        <span class="folder__tab">2025 – 2026</span>
-        <div class="folder__media">
-          <img class="thumb" src="./assets/media/home/thumb-uds-1200.jpg" srcset="./assets/media/home/thumb-uds-1200.jpg 1200w, ./assets/media/home/thumb-uds.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async">
+      <a class="board" href="./urban-design-system.html">
+        <div class="cover">
+          <img src="./assets/media/home/thumb-uds-1200.jpg" srcset="./assets/media/home/thumb-uds-1200.jpg 1200w, ./assets/media/home/thumb-uds.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" decoding="async">
           <div class="uds" aria-hidden="true">
-            <div class="uds__s uds__s--brands is-on" data-brand="none">
-              <span class="uds__pill uds__pill--token"><i></i><span class="uds__out"></span><span class="uds__caret"></span></span>
-              <div class="uds__card">
-                <div class="uds__img"><span class="uds__tag">Available</span></div>
-                <div class="uds__lines"><span></span><span></span></div>
-                <div class="uds__row"><span class="uds__chip">2 bed</span><span class="uds__btn">Schedule a tour</span></div>
-              </div>
-              <span class="uds__seg"><b class="uds__thumb"></b><span data-b="a">Brand A</span><span data-b="b">Brand B</span><span data-b="c">Brand C</span></span>
+          <div class="uds__s uds__s--brands is-on" data-brand="none">
+            <span class="uds__pill uds__pill--token"><i></i><span class="uds__out"></span><span class="uds__caret"></span></span>
+            <div class="uds__card">
+              <div class="uds__img"><span class="uds__tag">Available</span></div>
+              <div class="uds__lines"><span></span><span></span></div>
+              <div class="uds__row"><span class="uds__chip">2 bed</span><span class="uds__btn">Schedule a tour</span></div>
             </div>
-            <div class="uds__s uds__s--check">
-              <div class="uds__term">
-                <div class="uds__bar"><i></i><i></i><i></i></div>
-                <div class="uds__tl"><span class="uds__p">$</span><span class="uds__cmd"></span><span class="uds__caret uds__caret--term"></span></div>
-                <div class="uds__tl uds__ok">Tokens</div>
-                <div class="uds__tl uds__ok">Components</div>
-                <div class="uds__tl uds__ok">Accessibility</div>
-                <div class="uds__tl uds__pass">All UI checks passed</div>
-              </div>
-            </div>
-            <div class="uds__s uds__s--end">
-              <span class="uds__mark">UDS</span>
-              <span class="uds__sub">Urban Design System</span>
+            <span class="uds__seg"><b class="uds__thumb"></b><span data-b="a">Brand A</span><span data-b="b">Brand B</span><span data-b="c">Brand C</span></span>
+          </div>
+          <div class="uds__s uds__s--check">
+            <div class="uds__term">
+              <div class="uds__bar"><i></i><i></i><i></i></div>
+              <div class="uds__tl"><span class="uds__p">$</span><span class="uds__cmd"></span><span class="uds__caret uds__caret--term"></span></div>
+              <div class="uds__tl uds__ok">Tokens</div>
+              <div class="uds__tl uds__ok">Components</div>
+              <div class="uds__tl uds__ok">Accessibility</div>
+              <div class="uds__tl uds__pass">All UI checks passed</div>
             </div>
           </div>
+          <div class="uds__s uds__s--end">
+            <span class="uds__mark">UDS</span>
+            <span class="uds__sub">Urban Design System</span>
+          </div>
         </div>
-        <div class="folder__body">
-          <h3 class="folder__title">Urban Design System: Scaling to 15+ brands</h3>
-          <p class="folder__result">Evolved a single-brand design system into a scalable foundation that designers, developers, and AI all build from consistently.</p>
-          <ul class="chips" aria-label="Skills"><li>Agent-friendly design systems</li><li>Multi-brand theming</li></ul>
+          <span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
         </div>
+        <h3>Urban Design System: Scaling to 15+ brands</h3>
+        <p class="desc">Evolved a single-brand design system into a scalable foundation that designers, developers, and AI all build from consistently.</p>
       </a>
     </li>
     <li>
-      <a class="folder" href="./questionnaire.html">
-        <span class="folder__tab">2025 – 2026</span>
-        <div class="folder__media"><img class="thumb" src="./assets/media/home/thumb-onb-1200.jpg" srcset="./assets/media/home/thumb-onb-1200.jpg 1200w, ./assets/media/home/thumb-onb.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
-        <div class="folder__body">
-          <h3 class="folder__title">Property Onboarding: Cutting setup time by up to 90%</h3>
-          <p class="folder__result">Turned a weeks-long manual questionnaire into an intuitive, guided flow, now used by 1k+ live users.</p>
-          <ul class="chips" aria-label="Skills"><li>End-to-end design</li><li>AI prototyping</li></ul>
-        </div>
+      <a class="board" href="./questionnaire.html">
+        <div class="cover"><img src="./assets/media/home/thumb-onb-1200.jpg" srcset="./assets/media/home/thumb-onb-1200.jpg 1200w, ./assets/media/home/thumb-onb.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" decoding="async"><span class="lock" role="img" aria-label="Password protected"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+        <h3>Property Onboarding: Cutting setup time by up to 90%</h3>
+        <p class="desc">Turned a weeks-long manual questionnaire into an intuitive, guided flow, now used by 1k+ live users.</p>
       </a>
     </li>
     <li>
-      <a class="folder" href="./respulse.html">
-        <span class="folder__tab">2026</span>
-        <div class="folder__media"><img class="thumb" src="./assets/media/home/thumb-resp-1200.jpg" srcset="./assets/media/home/thumb-resp-1200.jpg 1200w, ./assets/media/home/thumb-resp.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
-        <div class="folder__body">
-          <h3 class="folder__title">ResPulse: Making credit health visible &amp; actionable</h3>
-          <p class="folder__result">A centralized platform for residents to see and track their rent history, and discover clear, actionable ways to improve their credit.</p>
-          <ul class="chips" aria-label="Skills"><li>End-to-end design</li><li>AI prototyping</li></ul>
-        </div>
+      <a class="board" href="./respulse.html">
+        <div class="cover"><img src="./assets/media/home/thumb-resp-1200.jpg" srcset="./assets/media/home/thumb-resp-1200.jpg 1200w, ./assets/media/home/thumb-resp.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"></div>
+        <h3>ResPulse: Making credit health visible &amp; actionable</h3>
+        <p class="desc">A centralized platform for residents to see and track their rent history, and discover clear, actionable ways to improve their credit.</p>
       </a>
     </li>
     <li>
-      <div class="folder folder--soon">
-        <span class="folder__tab">2026</span>
-        <div class="folder__media">
-          <img class="thumb" src="./assets/media/home/thumb-fridge-1200.jpg" srcset="./assets/media/home/thumb-fridge-1200.jpg 1200w, ./assets/media/home/thumb-fridge.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async">
-          <span class="badge-soon"><i aria-hidden="true"></i>Coming soon</span>
-        </div>
-        <div class="folder__body">
-          <h3 class="folder__title">Shelf Life: Engineering a smarter fridge</h3>
-          <p class="folder__result">A grocery-tracking app paired with a custom Raspberry Pi display that helps reduce food waste.</p>
-          <ul class="chips" aria-label="Skills"><li>Design engineering</li></ul>
-        </div>
+      <div class="board board--soon">
+        <div class="cover"><img src="./assets/media/home/thumb-fridge-1200.jpg" srcset="./assets/media/home/thumb-fridge-1200.jpg 1200w, ./assets/media/home/thumb-fridge.jpg 2400w" sizes="(min-width: 810px) 46vw, 92vw" width="1200" height="675" alt="" loading="lazy" decoding="async"><span class="soon">Coming soon</span></div>
+        <h3>Shelf Life: Engineering a smarter fridge</h3>
+        <p class="desc">A grocery-tracking app paired with a custom Raspberry Pi display that helps reduce food waste.</p>
       </div>
     </li>
   </ul>
 
-  <h2 class="section-label xp-label">Explorations <a href="./play.html">See all <span aria-hidden="true">→</span></a></h2>
-  <ul class="folders" data-explorations data-limit="2"></ul>
+  <div class="hp-pin">
+    <section class="hp-strip" aria-labelledby="hp-play">
+      <div class="hp-section"><h2 id="hp-play">Explore my playground</h2><a href="./play.html">See all on Play <span aria-hidden="true">→</span></a></div>
+      <ul class="hp-strip__row">
+        <li><a class="board" href="./play.html#asawa-weave"><div class="cover"><img src="./assets/media/explorations/asawa-weave-preview.jpg?v=3" alt="" loading="lazy" decoding="async"></div><h3>Asawa Weave Sculpture Visualizer</h3><p class="desc">An interactive 3D visualizer inspired by Ruth Asawa's woven wire sculptures.</p></a></li>
+        <li><a class="board" href="./play.html#filet-doorway"><div class="cover"><img src="./assets/media/explorations/filet-doorway-preview.jpg?v=3" alt="" loading="lazy" decoding="async"></div><h3>Filet Crochet Doorway</h3><p class="desc">A 3D filet crochet installation: a lace wall with an arched doorway, floating in the dark.</p></a></li>
+        <li><a class="board" href="./play.html#colorwork-chart"><div class="cover"><img src="./assets/media/play/colorwork-chart.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></div><h3>Bunny colorwork chart</h3><p class="desc">Pixel chart of AI bunnies on a trampoline for knitting or crochet colorwork.</p></a></li>
+      </ul>
+    </section>
+  </div>
 </main>
+
+<dialog class="st" aria-label="Alice's intro video">
+  <div class="st__stage"><div class="st__wrap"><div class="st__card">
+    <div class="st__bars"><input class="st__seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" aria-valuetext="0:00 of 0:55"></div>
+    <div class="st__who"><img src="./assets/media/home/alice-face.jpg" alt=""> alice <span class="st__time">0:00 / 0:55</span>
+      <button class="st__btn st__speed" type="button" aria-label="Playback speed: 1 times">1×</button>
+      <button class="st__btn st__pause" type="button" aria-label="Pause"></button>
+      <button class="st__btn st__mute" type="button" aria-label="Mute"></button>
+      <button class="st__btn st__close" type="button" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+    </div>
+    <div class="st__slide"><video class="st__video" src="./assets/media/home/intro.mp4" poster="./assets/media/home/intro-poster.jpg" playsinline preload="none" aria-label="Alice's intro video, with captions"></video></div>
+    <button class="st__tap st__tap--prev" type="button" aria-label="Replay from the start"></button>
+    <button class="st__tap st__tap--next" type="button" aria-label="Pause or play"></button>
+  </div></div></div>
+</dialog>
 </body>
 </html>
