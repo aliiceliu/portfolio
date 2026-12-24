@@ -45,7 +45,8 @@
 /* Height cap: no tile is taller than 125% of its width, so square and tall pieces don't take over.
    They're cropped from the centre here; the whole picture shows when opened. */
 .home .play-board .folder { container-type: inline-size; }
-.home .play-photo img { display: block; width: 100%; height: auto; max-height: 125cqw; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.home .play-photo img { display: block; width: 100%; height: auto; max-height: 125cqw; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .4s ease; }
+html.pl-fade .home .play-board:not(.play-board--leaving) .play-photo__media img:not(.is-in) { opacity: 0; }
 .home .play-board a.folder:hover :is(img, video) { transform: scale(1.03); }
 .home .play-badge { display: none; }
 

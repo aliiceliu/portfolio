@@ -30,7 +30,9 @@
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
   <link rel="stylesheet" href="./assets/css/explorations.css?v=20">
-  <link rel="stylesheet" href="./assets/css/play.css?v=15">
+  <link rel="stylesheet" href="./assets/css/play.css?v=16">
+  <!-- Photos fade in as each one arrives instead of drawing in strips. Runs before the body, so it sees every photo load. -->
+  <script>(()=>{const d=document,mark=(e)=>{const t=e.target;if(t.tagName==="IMG")t.classList.add("is-in");};d.documentElement.classList.add("pl-fade");d.addEventListener("load",mark,true);d.addEventListener("error",mark,true);addEventListener("load",()=>d.querySelectorAll(".play-photo__media img").forEach((i)=>{if(i.complete&&i.naturalWidth)i.classList.add("is-in");}));})();</script>
   <script defer src="./assets/js/site-navigation.js?v=38"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
@@ -58,42 +60,42 @@
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/mount-si-lg.jpg" data-lightbox>
-        <span class="play-photo__media"><img src="./assets/media/play/mount-si.jpg" width="960" height="679" alt="Mountains seen through tall pine trees" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/mount-si.jpg" width="960" height="679" alt="Mountains seen through tall pine trees" loading="eager" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Photography">Mount Si in Seattle</span>
       </a>
     </li>
 
     <li data-kind="fiber">
       <a class="folder play-photo play-video" href="./assets/media/play/crochet-installations.mp4" data-lightbox data-video>
-        <span class="play-photo__media"><img src="./assets/media/play/crochet-installations.jpg" width="960" height="1706" alt="Video: me talking through crochet art installations that inspire me, with photos of each piece" loading="lazy" decoding="async"><video muted playsinline loop preload="none" aria-hidden="true"></video><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/crochet-installations.jpg" width="960" height="1706" alt="Video: me talking through crochet art installations that inspire me, with photos of each piece" loading="eager" decoding="async"><video muted playsinline loop preload="none" aria-hidden="true"></video><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Fiber arts">Crochet art installations that inspire me</span>
       </a>
     </li>
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/porto-lg.jpg" data-lightbox>
-        <span class="play-photo__media"><img src="./assets/media/play/porto.jpg" width="960" height="1078" alt="A quiet Porto street of cream and orange houses under a blue sky" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/porto.jpg" width="960" height="1078" alt="A quiet Porto street of cream and orange houses under a blue sky" loading="eager" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Photography">Colorful streets in Porto</span>
       </a>
     </li>
 
     <li data-kind="fiber">
       <a class="folder play-photo" href="./assets/media/play/mesh-hood-lg.jpg" data-lightbox>
-        <span class="play-photo__media"><img src="./assets/media/play/mesh-hood.jpg" width="960" height="1305" alt="Me wearing a loose, spiderweb-like mesh hood" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/mesh-hood.jpg" width="960" height="1305" alt="Me wearing a loose, spiderweb-like mesh hood" loading="eager" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Fiber arts">Spiderweb mesh festival hood</span>
       </a>
     </li>
 
     <li data-kind="build">
       <a class="folder play-photo" href="./assets/media/play/colorwork-chart-lg.jpg" data-lightbox>
-        <span class="play-photo__media"><img src="./assets/media/play/colorwork-chart.jpg" width="960" height="1008" alt="Pixel chart in dark grey and beige of five bunnies leaping and bouncing on a trampoline under scattered stars" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/colorwork-chart.jpg" width="960" height="1008" alt="Pixel chart in dark grey and beige of five bunnies leaping and bouncing on a trampoline under scattered stars" loading="eager" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Claude">Pixel chart of AI bunnies on a trampoline for knitting / crochet colorwork</span>
       </a>
     </li>
 
     <li data-kind="photo">
       <a class="folder play-photo" href="./assets/media/play/laguna-beach-lg.jpg" data-lightbox>
-        <span class="play-photo__media"><img src="./assets/media/play/laguna-beach.jpg" width="960" height="642" alt="Dark rocks and white surf at the edge of a sandy beach, with a seagull in the corner" loading="lazy" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
+        <span class="play-photo__media"><img src="./assets/media/play/laguna-beach.jpg" width="960" height="642" alt="Dark rocks and white surf at the edge of a sandy beach, with a seagull in the corner" loading="eager" decoding="async"><span class="play-badge" aria-hidden="true"></span></span>
         <span class="play-photo__caption" data-meta="Photography">Laguna Beach, California</span>
       </a>
     </li>
