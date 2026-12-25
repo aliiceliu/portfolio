@@ -498,6 +498,9 @@
     childList: true,
     subtree: true,
   });
+  // A page that unlocks by swapping a class on <html> (Playbooks' password screen) shows its sections without
+  // adding nodes, so watch that class too.
+  new MutationObserver(scheduleScan).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("popstate", scheduleScan);
   window.addEventListener("hashchange", scheduleScan);
   scheduleScan();
