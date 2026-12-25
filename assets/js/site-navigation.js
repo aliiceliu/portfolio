@@ -28,11 +28,13 @@
   let siteFooter = null;
   let siteNext = null;
 
-  // Case studies in the order of the folders on the home page (Shelf Life, the fourth, isn't live yet).
+  // Case studies in the order of the cards on the home page (Shelf Life, the fourth, isn't live yet).
   const projects = [
     { path: "urban-design-system", href: "./urban-design-system.html" },
+    { path: "playbooks", href: "./playbooks.html" },
     { path: "questionnaire", href: "./questionnaire.html" },
-    { path: "respulse", href: "./respulse.html" },
+    // Off the home page: still reachable by its own link and links back to Onboarding, but no page links forward to it.
+    { path: "respulse", href: "./respulse.html", draft: true },
   ];
 
   // The site's pages, in the dock at the bottom of every page, each with a thin line icon (24px grid).
@@ -46,7 +48,7 @@
     // Document: the page lifts and its lines write themselves in.
     ["Resume", "./assets/Resume_Alice_Liu.pdf", '<g class="i-page"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8Z"/><path d="M14 3.5V8h4.5"/><path class="i-line" d="M9 12.5h6"/><path class="i-line i-line--2" d="M9 16h4"/></g>'],
   ];
-  const caseStudies = /\/(respulse|questionnaire|urban-design-system)(\.html)?$/;
+  const caseStudies = /\/(respulse|questionnaire|urban-design-system|playbooks)(\.html)?$/;
   const footerLinks = [
     ["LinkedIn", "https://www.linkedin.com/in/alice-liu-a5249322b/"],
     ["Email", "mailto:2003.liu.alice@gmail.com"],
@@ -162,7 +164,7 @@
     if (siteNext?.isConnected && siteNext.previousElementSibling === main) return;
     if (!siteNext) {
       const previous = projects[index - 1];
-      const following = projects[index + 1];
+      const following = projects.slice(index + 1).find((project) => !project.draft);
       siteNext = document.createElement("nav");
       siteNext.className = "site-pager";
       siteNext.setAttribute("aria-label", "More projects");

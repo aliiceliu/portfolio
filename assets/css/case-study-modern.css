@@ -25,21 +25,17 @@ html.cs-modern {
   --cs-ink: #1a1a1a;
   --cs-ink-2: #6b6b69;
   --cs-line: rgba(0, 0, 0, 0.1);
-  --cs-link: #355854;
+  --cs-link: var(--cs-ink);   /* accent: neutral ink on every case study */
   --cs-surface-soft: #f7f7f7;
 }
 html.cs-modern[data-theme="dark"] {
   --cs-ink: var(--c-text);
   --cs-ink-2: var(--c-text-2);
   --cs-line: var(--c-border);
-  --cs-link: #9fd3c7;
+  --cs-link: var(--cs-ink);
   --cs-surface-soft: var(--c-surface);
 }
-/* Each case study's accent: Questionnaire a muted blue (7:1 on white), ResPulse a muted plum (7:1) */
-html.cs-modern .framer-mu8mU { --cs-link: #2b5797; }
-html.cs-modern .framer-7AIo1 { --cs-link: #8b3f87; }
-html.cs-modern[data-theme="dark"] .framer-mu8mU { --cs-link: #a9c4f5; }
-html.cs-modern[data-theme="dark"] .framer-7AIo1 { --cs-link: #e4a9e0; }
+/* Every case study shares the neutral accent above (Questionnaire was blue, ResPulse plum). */
 
 /* Every tagged block, and the links/bold/spans inside it, uses Switzer. */
 html.cs-modern :is(.framer-Jaj3L, .framer-mu8mU, .framer-7AIo1) [data-cs-role],

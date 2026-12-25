@@ -32,6 +32,22 @@
         ["Reflection", "questionnaire-reflections"],
       ],
     },
+    {
+      key: "playbooks",
+      route: "playbooks",
+      navTop: 82,
+      navLeft: 0,
+      navWidth: "min(15vw, 216px)",
+      legacySelector: ".pb-no-legacy-nav",
+      sections: [
+        ["Overview", "pb-overview"],
+        ["Challenge", "pb-problem"],
+        ["Solution", "pb-redesign"],
+        ["Decisions", "pb-decisions"],
+        ["Outcome", "pb-outcome"],
+        ["Reflection", "pb-reflection"],
+      ],
+    },
   ];
   let activeMount = null;
   let scanScheduled = false;

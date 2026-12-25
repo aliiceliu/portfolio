@@ -141,7 +141,7 @@ p.framer-text.framer-styles-preset-ox056n {
   --cs-ink: #1a1a1a;                 /* titles */
   --cs-ink-2: #6b6b69;               /* body, labels: 5.3:1 on white */
   --cs-line: rgba(0, 0, 0, 0.1);
-  --cs-link: #355854;                /* project green: 7.6:1 on white */
+  --cs-link: var(--cs-ink);          /* accent: neutral ink on every case study (callouts, numbers, chevrons) */
   --cs-surface-soft: #f7f7f7;
   --cs-sans: Poppins, sans-serif;    /* the preview switches this to Switzer */
 }
@@ -149,7 +149,7 @@ p.framer-text.framer-styles-preset-ox056n {
   --cs-ink: var(--c-text);
   --cs-ink-2: var(--c-text-2);
   --cs-line: var(--c-border);
-  --cs-link: #9fd3c7;
+  --cs-link: var(--cs-ink);
   --cs-surface-soft: var(--c-surface);
 }
 .framer-Jaj3L { --cs-acc-label-col: 136px; }
@@ -567,8 +567,7 @@ html.cs-modern :is(.framer-Jaj3L, .framer-mu8mU) .cs-callout__body strong { font
   color: var(--cs-ink-2);
 }
 .framer-7AIo1 .cs-contrib .cs-rows { margin-top: 16px; }
-.framer-7AIo1 { --cs-link: #8b3f87; }                              /* ResPulse accent: muted plum */
-:root[data-theme="dark"] .framer-7AIo1 { --cs-link: #e4a9e0; }
+/* ResPulse used its own plum accent here; every case study now shares the neutral one. */
 /* The Challenge section paints its white background over the space the question is pulled into:
    lift the question above it. */
 .framer-Jaj3L .cs-block--attached { position: relative; z-index: 1; }
@@ -595,8 +594,7 @@ html.cs-modern :is(.framer-Jaj3L, .framer-mu8mU) .cs-callout__body strong { font
 /* ---------------------------------------------------------------------------------------------
    Questionnaire Reflection: the two blue cards become numbered rows, same as UDS.
    --------------------------------------------------------------------------------------------- */
-.framer-mu8mU { --cs-link: #2b5797; }                                /* Questionnaire accent: muted blue */
-:root[data-theme="dark"] .framer-mu8mU { --cs-link: #a9c4f5; }
+/* Questionnaire used its own blue accent here; every case study now shares the neutral one. */
 .framer-mu8mU .framer-qea8or {
   flex-direction: column !important;
   gap: 0 !important;

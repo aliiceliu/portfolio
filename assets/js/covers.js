@@ -3,6 +3,7 @@
 //  - UDS: the brand theme picker switches the dashboard between brands
 //  - Onboarding: un-pick Thursday, it becomes an exception, set its hours, save as default
 //  - Shelf Life: ask the assistant, it reads the pantry and suggests a recipe from the app
+//  - Playbooks: open Create automation, check Preview impact, resolve the same-day clash, see it land in the table
 // Reduced motion shows each finished state instead.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -92,12 +93,42 @@
         await wait(2600);
       }
     },
+    async pb(cover, alive) {
+      // The table → "+ Create automation" opens the panel → "Preview impact" flags a same-day clash →
+      // pick the suggested fix and save → "Moved to Day 26" → Done, and the new automation lands in the table.
+      const q = (sel) => cover.querySelector(sel);
+      const add = q(".pbx-new"), peek = q(".pbx-peek"), box = q(".pbx"), fix = q("[data-fix]"), save = q("[data-save]"), label = save.querySelector("span:last-child"), done = q(".pbx__done span"), row = q(".pbx-added");
+      const stage = (name) => { cover.classList.toggle("s-panel", name === "panel"); cover.classList.toggle("s-preview", name === "preview"); };
+      const reset = () => { stage(""); box.classList.remove("saved"); fix.classList.remove("on"); save.classList.remove("busy"); label.textContent = "Save changes"; row.classList.remove("in", "settled"); };
+      reset();
+      while (alive()) {
+        await wait(1000);
+        point(cover, add, .5, .6); await wait(700); if (!alive()) return;
+        add.classList.add("press"); await click(cover); add.classList.remove("press");
+        stage("panel"); await wait(1200);
+        point(cover, peek, .45, .6); await wait(700); if (!alive()) return;
+        await click(cover); stage("preview"); await wait(1000);
+        point(cover, fix, .3, .55); await wait(650); if (!alive()) return;
+        await click(cover); fix.classList.add("on"); await wait(600);
+        point(cover, save, .5, .6); await wait(600); if (!alive()) return;
+        save.classList.add("press"); await click(cover); save.classList.remove("press");
+        save.classList.add("busy"); label.textContent = "Moving…";
+        await wait(1200); if (!alive()) return;
+        box.classList.add("saved"); await wait(500);
+        point(cover, done, .5, .6); await wait(1100); if (!alive()) return;
+        await click(cover); stage(""); await wait(450);
+        row.classList.add("in"); await wait(1400); row.classList.add("settled");
+        await wait(1600); if (!alive()) return;
+        reset(); await wait(500);
+      }
+    },
   };
 
   document.querySelectorAll("[data-loop]").forEach(cover => {
     const kind = cover.dataset.loop;
     if (still) {   // finished state, no motion
       if (kind === "onb") { const o = cover.querySelectorAll("[data-open] span"), e = cover.querySelectorAll("[data-ex] span"); o[3].classList.remove("on"); e[3].classList.add("on"); cover.querySelector("[data-thu]").classList.add("in"); cover.querySelector("[data-from] .ob__v").innerHTML = "12 : 00 <b>PM</b>"; cover.querySelector(".ob__check").classList.add("on");  const ob = cover.querySelector(".ob"), sv = cover.querySelector("[data-save]"), c = cover.getBoundingClientRect(); ob.style.transition = "none"; ob.style.transform = `translateY(${Math.min(0, -(sv.getBoundingClientRect().bottom - (c.bottom - c.width * .07)))}px)`; }
+      if (kind === "pb") { cover.classList.add("s-preview"); cover.querySelector("[data-fix]").classList.add("on"); }
       if (kind === "shelf") { cover.querySelectorAll("[data-s]").forEach(s => s.classList.add("in")); cover.querySelector(".sl__tool").classList.add("done"); cover.querySelector(".sl__tool span:last-child").textContent = "Checked your pantry · 24 items"; }
       return;
     }
