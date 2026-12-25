@@ -12,17 +12,17 @@
   <script src="./assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="./assets/css/theme.css?v=7">
   <link rel="stylesheet" href="./assets/css/site-modern.css?v=9">
-  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=19">
+  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=20">
   <link rel="stylesheet" href="./assets/css/delight.css?v=7">
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/playbooks.css?v=24">
+  <link rel="stylesheet" href="./assets/css/playbooks.css?v=34">
   <link rel="stylesheet" href="./assets/css/password-screen.css?v=4">
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
-  <script src="./assets/js/site-modern.js?v=3"></script>
-  <script defer src="./assets/js/site-navigation.js?v=40"></script>
+  <script src="./assets/js/site-modern.js?v=4"></script>
+  <script defer src="./assets/js/site-navigation.js?v=42"></script>
   <script defer src="./assets/js/case-study-nav.js?v=32"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
@@ -61,7 +61,8 @@
     </dl>
     <div class="pb-overview">
       <p class="pb-label">Overview</p>
-      <p class="pb-body">Playbooks management is where property managers come into AnyoneHome to manage their <strong>automated lead communications</strong>, like texting a lead two days after their tour. I redesigned it so property managers can <strong>confidently create and understand</strong> the messages their leads receive, without help from our admin team.</p>
+      <p class="pb-body">Playbooks Management is where property managers set up <strong>automated messages to prospective residents</strong>, like sending a text two days after a tour.</p>
+      <p class="pb-body">I redesigned the experience to help them create and manage these communications <strong>with confidence</strong>, without relying on our admin team.</p>
     </div>
   </header>
 
@@ -83,7 +84,6 @@
       <div class="pb-panel pb-panel--stage">
         <video src="./assets/media/uds-old-create-trigger.mp4#t=0.1" width="704" height="854" muted loop playsinline preload="metadata" data-pb-auto aria-label="The old create form, scrolling through its fields: description, conditions and actions, all shown at once."></video>
       </div>
-      <figcaption class="pb-caption">The old form for creating an automation</figcaption>
     </figure>
 
     <div class="pb-group">
@@ -129,7 +129,6 @@
         <div class="pb-shot">
           <video src="./assets/media/pb-stages.mp4?v=6" poster="./assets/media/pb-stages-poster.jpg?v=6" width="1600" height="712" muted loop playsinline preload="none" data-pb-auto aria-label="Scrolling the lead automation interface: Application, Pre-tour and Post-tour stages, each with its automations in run order."></video>
         </div>
-        <figcaption class="pb-caption">Automations grouped by stage, in run order</figcaption>
       </figure>
     </div>
 
@@ -141,7 +140,6 @@
         <div class="pb-shot">
           <video src="./assets/media/pb-create.mp4?v=7" poster="./assets/media/pb-create-poster.jpg?v=7" width="1600" height="720" muted loop playsinline preload="none" data-pb-auto aria-label="Creating an automation: choosing the Send text template, then stepping through Description, Condition and Action, and saving."></video>
         </div>
-        <figcaption class="pb-caption">Creating an automation from a template</figcaption>
       </figure>
     </div>
 
@@ -153,7 +151,6 @@
         <div class="pb-shot">
           <video src="./assets/media/pb-preview.mp4?v=5" poster="./assets/media/pb-preview-poster.jpg?v=5" width="1600" height="716" muted loop playsinline preload="none" data-pb-auto aria-label="Preview impact: a same-day conflict with Send email, the suggested fix to move this automation to Day 26, saving, and the confirmation Moved to Day 26."></video>
         </div>
-        <figcaption class="pb-caption">Preview impact flags a same-day conflict and suggests a fix</figcaption>
       </figure>
     </div>
   </section>
@@ -166,56 +163,90 @@
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 01</p>
       <h3 class="pb-sub">How should property managers find an automation?</h3>
-      <p class="pb-body">My first instinct was that the rows were the problem. If each row were simpler, the whole table would be easier to read. However, at scale, the design ended up looking like before, with <strong>minimal visual hierarchy</strong>.</p>
+      <p class="pb-body">I assumed that simplifying each row would make the whole table easier to read. At scale, though, it looked just like before: one long list with <strong>minimal visual hierarchy</strong>.</p>
+      <p class="pb-body">So I grouped automations by <strong>the stage a lead is in</strong>. Property managers see <strong>the shape of the whole system</strong> at a glance, and open a stage when they <strong>need more detail</strong>.</p>
       <figure class="pb-fig">
-        <div class="pb-bare"><img src="./assets/media/pb-dec-list-v1.png" width="1632" height="737" loading="lazy" alt="First version: one flat list of 26 automations with a Stage column, every row repeating Application."></div>
-        <figcaption class="pb-caption">First version: simpler rows, still one flat list</figcaption>
+        <div class="pb-ba pb-ba--bare" data-pb-ba>
+          <div class="pb-ba__panel"><img src="./assets/media/pb-dec-list-final.png?v=2" width="1632" height="675" loading="lazy" alt="Final: an Application card with its own count of active and paused automations, showing the first eight and a Show 18 more link."></div>
+          <div class="pb-ba__panel pb-ba__before"><img src="./assets/media/pb-dec-list-v1.png?v=2" width="1632" height="675" loading="lazy" alt="First version: one flat list of 26 automations with a Stage column, every row repeating Application."></div>
+          <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
+          <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
+          <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
+          <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final design. Use the arrow keys to move the divider.">
+        </div>
       </figure>
       <details class="pb-callout pb-fold">
         <summary class="pb-callout__title">A known ceiling changed the goal</summary>
         <p class="pb-callout__body">Interviews showed that even larger clients had only <strong>50–70 automations</strong>, letting me shift focus away from accommodating <strong>longer tables and endless growth</strong>.</p>
       </details>
-      <p class="pb-body">I landed on grouping automations by <strong>the lifecycle a lead moves through</strong>: applying, then before and after a tour. Each stage starts collapsed, so property managers see the shape of the whole system first and open only the stage they care about.</p>
-      <figure class="pb-fig">
-        <div class="pb-bare"><img src="./assets/media/pb-dec-list-final.png" width="1657" height="685" loading="lazy" alt="Final: an Application card with its own count of active and paused automations, showing the first eight and a Show 18 more link."></div>
-        <figcaption class="pb-caption">Final: grouped by stage, collapsed until needed</figcaption>
-      </figure>
     </div>
 
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 02</p>
       <h3 class="pb-sub">How much should property managers see at once?</h3>
-      <p class="pb-body">Creating an automation means answering <strong>a lot of questions</strong>: what starts it, who it's for and what it sends. Asking them <strong>all at once</strong> is what made the old form so hard to learn.</p>
-      <p class="pb-body">My first try was <strong>conditional fields</strong>, which show a field only when it applies. That shortened the form, but there was <strong>still a lot to take in</strong> at a glance. Property managers <strong>didn't know where to look first</strong>.</p>
-      <figure class="pb-fig">
-        <div class="pb-still"><img src="./assets/media/pb-dec-create-before.png" width="636" height="798" loading="lazy" alt="First version: the create panel with tabs, and automation name, stage, parent playbook, description and tags all open at once."></div>
-        <figcaption class="pb-caption">First version: every field open</figcaption>
-      </figure>
+      <p class="pb-body">Creating an automation means answering <strong>a lot of questions</strong>: what starts it, who it's for and what it sends. The old form asked them <strong>all at once</strong>.</p>
+      <p class="pb-body">I started with <strong>conditional fields</strong>, which only appear when they apply. The form got shorter, but property managers still <strong>didn't know where to look first</strong>.</p>
       <blockquote class="pb-quote"><p>&ldquo;My eyes are going kinda crazy all over the page.&rdquo;</p><cite>Property manager</cite></blockquote>
-      <p class="pb-body">To help property managers <strong>stay focused</strong>, I only exposed the <strong>required fields on load</strong>.</p>
-      <figure class="pb-fig">
-        <div class="pb-still"><video src="./assets/media/pb-dec-optional.mp4?v=1" poster="./assets/media/pb-dec-optional-poster.jpg?v=1" width="626" height="734" muted loop playsinline preload="none" data-pb-auto aria-label="Final: the create panel with only the required fields. Clicking Optional details opens description, tags and timing."></video></div>
-        <figcaption class="pb-caption">Final: optional details open only when needed</figcaption>
-      </figure>
-      <aside class="pb-callout"><p class="pb-callout__title">Tabs to a stepper</p><p class="pb-callout__body">Switching from simple tabs to a stepper also subtly gave property managers a better sense of progress as they moved through, and confidence that they were doing it correctly.</p></aside>
+      <p class="pb-body">To help them <strong>stay focused</strong>, I only show the <strong>required fields on load</strong>. Optional details stay one click away.</p>
+      <div class="pb-steps">
+      <div class="pb-pair">
+        <figure class="pb-fig">
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-before.png" width="621" height="792" loading="lazy" alt="First version, Description step: name, stage, parent playbook, plus an open Description box and Tags, all on screen at once."><span class="pb-mk__mark" style="--x:2.7%;--y:76.4%;--w:92.8%;--h:15.2%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">First version</figcaption>
+        </figure>
+        <figure class="pb-fig">
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-after.png" width="645" height="792" loading="lazy" alt="Final, Description step: only name, stage and parent playbook, with description, tags and timing folded into Optional details."><span class="pb-mk__mark" style="--x:5.4%;--y:75.5%;--w:91.2%;--h:9.1%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">Final</figcaption>
+        </figure>
+      </div>
+      <div class="pb-pair">
+        <figure class="pb-fig">
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-before.png" width="611" height="792" loading="lazy" alt="First version, Condition step: an additional condition already open, with a long list of agent names to check."><span class="pb-mk__mark" style="--x:3.3%;--y:56.2%;--w:94.3%;--h:35%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">First version</figcaption>
+        </figure>
+        <figure class="pb-fig">
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-after.png" width="641" height="782" loading="lazy" alt="Final, Condition step: no additional conditions until the property manager adds one with Add condition."><span class="pb-mk__mark" style="--x:3.7%;--y:56%;--w:91.7%;--h:11.8%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">Final</figcaption>
+        </figure>
+      </div>
+      </div>
     </div>
 
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 03</p>
       <h3 class="pb-sub">What should the preview tell property managers?</h3>
       <p class="pb-body">Before saving an automation, a property manager's questions are simple. What else runs at this stage, and will this clash with it?</p>
-      <p class="pb-body">My first instinct was to <strong>show everything</strong>. With the whole stage in view, property managers could judge the impact themselves.</p>
+      <p class="pb-body">I tried <strong>showing everything</strong> first, so property managers could judge the impact themselves.</p>
       <figure class="pb-fig">
         <div class="pb-still"><video src="./assets/media/pb-dec-preview-v1.mp4?v=1" poster="./assets/media/pb-dec-preview-v1-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="First version: Preview impact with a warning, four stat cards (26 automations in stage, 24 active, 2 paused, 1 same-day) and a long list of every automation, scrolling."></video></div>
         <figcaption class="pb-caption">First version: stats for the whole stage</figcaption>
       </figure>
-      <p class="pb-body">But a wall of numbers <strong>didn't make the actual issue easier to spot</strong>.</p>
-      <p class="pb-body">Because of this, I simplified the preview to show <strong>only the issue and a fix</strong> they can act on, instead of leaving property managers to work it out themselves.</p>
+      <p class="pb-body">But a wall of numbers didn't answer the question: <strong>what do I need to do?</strong> So I narrowed the preview to <strong>only the issue and a fix</strong> they can act on.</p>
       <figure class="pb-fig">
-        <div class="pb-still"><video src="./assets/media/pb-dec-preview-v2.mp4?v=1" poster="./assets/media/pb-dec-preview-v2-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26. Save changes shows Moving, then the confirmation Moved to Day 26."></video></div>
-        <figcaption class="pb-caption">Final: the issue, a fix and a clear save</figcaption>
+        <div class="pb-still"><img src="./assets/media/pb-dec-preview-final.jpg" width="760" height="800" loading="lazy" alt="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26, or keeping it as is."></div>
+        <figcaption class="pb-caption">Final</figcaption>
       </figure>
-      <aside class="pb-callout"><p class="pb-callout__title">A small detail that built trust</p><p class="pb-callout__body">A loading state and a confirmation now show the save happening, so property managers know exactly what changed.</p></aside>
+    </div>
+
+    <div class="pb-part pb-dec">
+      <p class="pb-label">Decision 04</p>
+      <h3 class="pb-sub">How should the interface confirm progress?</h3>
+      <p class="pb-body">I saw a chance to make small moments feel more reassuring, by <strong>confirming progress</strong> along the way.</p>
+      <p class="pb-body"><strong>While filling in the form</strong>, a stepper shows property managers <strong>how far along they are</strong>, and which steps are done.</p>
+      <figure class="pb-fig">
+        <div class="pb-ba pb-ba--strip" data-pb-ba>
+          <div class="pb-ba__panel"><img src="./assets/media/pb-dec-stepper.png" width="636" height="186" loading="lazy" alt="Final: a numbered stepper, Description, Condition and Action, with completed steps checked."></div>
+          <div class="pb-ba__panel pb-ba__before"><img src="./assets/media/pb-dec-tabs.png" width="636" height="186" loading="lazy" alt="First version: plain tabs for Description, Condition and Action."></div>
+          <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
+          <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
+          <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
+          <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare tabs and the stepper. Use the arrow keys to move the divider.">
+        </div>
+      </figure>
+      <p class="pb-body"><strong>After saving</strong>, a loading state and a confirmation show <strong>the change going through</strong>. Before, the form simply closed, leaving property managers unsure whether it had saved.</p>
+      <figure class="pb-fig">
+        <div class="pb-still"><video src="./assets/media/pb-dec-save.mp4?v=1" poster="./assets/media/pb-dec-save-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="Save changes shows Moving with a spinner, then the confirmation Moved to Day 26 with a Done button."></video></div>
+      </figure>
     </div>
   </section>
 
@@ -235,6 +266,7 @@
     <ol class="pb-learn">
       <li><b>01</b><div><strong>Trust comes from seeing what will happen</strong><p>None of these changes added new power to the interface. They made what it already did visible.</p></div></li>
       <li><b>02</b><div><strong>Show less up front, keep the rest one click away</strong><p>Every iteration ended the same way: the flat list, the full form and the busy preview all improved when I showed only what someone needed in that moment.</p></div></li>
+      <li><b>03</b><div><strong>Designing to make the invisible visible</strong><p>The moments in between, like saving and confirming, matter as much to the experience as the main screens.</p></div></li>
     </ol>
   </section>
 
@@ -299,12 +331,37 @@
       frame.addEventListener("click", (e) => { if (e.target.controls) return; open(frame); });
       frame.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(frame); } });
     });
-    // Before/after sliders: the range input moves the divider (drag, click, or arrow keys).
-    document.querySelectorAll("[data-pb-ba]").forEach((ba) => {
+    // Before/after sliders: drag anywhere to move the divider (or focus it and use the arrow keys).
+    // On the page, a tap without a drag enlarges it, like every other image; the enlarged copy is a slider too.
+    const initBA = (ba, zoomable) => {
       const range = ba.querySelector(".pb-ba__range");
-      const set = () => ba.style.setProperty("--pos", `${range.value}%`);
-      range.addEventListener("input", set);
-      set();
+      const set = (v) => { range.value = Math.max(0, Math.min(100, v)); ba.style.setProperty("--pos", `${range.value}%`); };
+      const at = (e) => { const r = ba.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+      range.addEventListener("input", () => set(+range.value));
+      let down = null;
+      ba.addEventListener("pointerdown", (e) => { if (e.button) return; down = { x: e.clientX, y: e.clientY, drag: !zoomable }; ba.setPointerCapture(e.pointerId); if (!zoomable) set(at(e)); });
+      ba.addEventListener("pointermove", (e) => {
+        if (!down) { if (zoomable) ba.classList.toggle("is-near", Math.abs(at(e) - +range.value) * ba.offsetWidth / 100 < 28); return; }
+        if (!down.drag && Math.abs(e.clientX - down.x) > 4) down.drag = true;
+        if (down.drag) set(at(e));
+      });
+      ba.addEventListener("pointerup", (e) => { const d = down; down = null; if (d && !d.drag && zoomable && Math.abs(e.clientY - d.y) < 6) openBA(ba); });
+      ba.addEventListener("pointercancel", () => { down = null; });
+      ba.addEventListener("dragstart", (e) => e.preventDefault()); // the browser's own image drag would cancel ours
+      set(+range.value);
+    };
+    const openBA = (ba) => {
+      const big = ba.cloneNode(true);
+      big.classList.add("pb-ba--zoom"); big.removeAttribute("tabindex"); big.removeAttribute("role"); big.removeAttribute("aria-label"); big.classList.remove("pb-zoomable", "is-near");
+      big.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+      stage.replaceChildren(big); initBA(big, false);
+      from = ba; box.showModal();
+    };
+    document.querySelectorAll("[data-pb-ba]").forEach((ba) => {
+      ba.classList.add("pb-zoomable"); ba.tabIndex = 0; ba.setAttribute("role", "button");
+      ba.setAttribute("aria-label", "Enlarge the before and after comparison");
+      ba.addEventListener("keydown", (e) => { if (e.target === ba && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openBA(ba); } });
+      initBA(ba, true);
     });
   })();
 </script>

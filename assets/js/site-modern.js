@@ -29,7 +29,7 @@
   }
 
   // Blur and grain belong to the case studies only; the font change is site-wide.
-  const CASE_STUDY = /\/(urban-design-system|questionnaire|respulse)(\.html)?$/;
+  const CASE_STUDY = /\/(urban-design-system|playbooks|questionnaire|respulse)(\.html)?$/;
 
   function addLayers() {
     if (!CASE_STUDY.test(location.pathname)) return;

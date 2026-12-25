@@ -53,6 +53,7 @@
     ["LinkedIn", "https://www.linkedin.com/in/alice-liu-a5249322b/"],
     ["Email", "mailto:2003.liu.alice@gmail.com"],
   ];
+  const resumeHref = `${siteRootPath}assets/Resume_Alice_Liu.pdf`;
 
   // One dock button: the icon, with its name in a label that shows on hover or focus.
   function navLink([label, href, icon]) {
@@ -83,33 +84,93 @@
     }
     const anchor = siteNext?.isConnected ? siteNext : main;
     if (siteFooter?.isConnected && siteFooter.previousElementSibling === anchor) return;
-    if (!siteFooter) {
-      siteFooter = document.createElement("footer");
-      siteFooter.className = "site-footer";
-      const inner = document.createElement("div");
-      inner.className = "site-footer__inner";
-      const hand = document.createElement("p");
-      hand.className = "site-footer__hand";
-      hand.textContent = "have a wonderful day ᵔ•ᴗ•ᵔ";
-      const list = document.createElement("ul");
-      list.className = "site-footer__links";
-      list.setAttribute("aria-label", "Find me elsewhere");
-      for (const [label, href] of footerLinks) {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = href;
-        link.innerHTML = `${label} <svg class="site-footer__arrow" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-        if (href.startsWith("http")) {
-          link.target = "_blank";
-          link.rel = "noopener";
-        }
-        item.append(link);
-        list.append(item);
-      }
-      inner.append(hand, list);
-      siteFooter.append(inner);
-    }
+    if (!siteFooter) siteFooter = buildFooter();
     anchor.after(siteFooter);
+    syncPageBg();
+  }
+
+  // The footer is a small profile card: photo, name, links and three photos. The page sits on top
+  // of it like a card and lifts away as you reach the end (the footer is sticky behind it, see
+  // site-chrome.css), and a "liked your visit" note floats up once it's fully in view.
+  function buildFooter() {
+    const media = (file) => `${siteRootPath}assets/media/${file}`;
+    const footer = document.createElement("footer");
+    footer.className = "site-footer";
+    const links = [...footerLinks, ["Resume", resumeHref]].map(([label, href], i) => {
+      const external = !href.startsWith("mailto:");
+      return `<li><a class="site-footer__btn${i === 0 ? " site-footer__btn--main" : ""}" href="${href}"${external ? ' target="_blank" rel="noopener"' : ""}>${label}</a></li>`;
+    }).join("");
+    const photos = [
+      ["footer/totoro.jpg", "Alice posing with a Totoro statue", 480, 588],
+      ["footer/marathon.jpg", "Alice holding up her Austin Marathon finisher medal", 410, 640],
+      ["footer/rock.jpg", "Alice next to a wax figure at Madame Tussauds New York", 480, 640],
+    ].map(([file, alt, w, h]) => `<li><img src="${media(file)}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></li>`).join("");
+    footer.innerHTML = `
+      <div class="site-footer__inner">
+        <div class="site-footer__stage">
+          <section class="site-footer__card" aria-label="Find me elsewhere">
+            <div class="site-footer__top">
+              <span class="site-footer__ring"><img src="${media("home/alice-face.jpg")}" alt="" width="78" height="78" loading="lazy" decoding="async"></span>
+              <div>
+                <p class="site-footer__name">Alice Liu</p>
+                <p class="site-footer__role">Product designer</p>
+                <p class="site-footer__bio">Find me elsewhere!</p>
+              </div>
+            </div>
+            <ul class="site-footer__links">${links}</ul>
+            <ul class="site-footer__photos">${photos}</ul>
+          </section>
+          <div class="site-footer__live" aria-hidden="true">
+            <span class="site-footer__hearts"><i>♥</i><i>♥</i><i>♥</i></span>
+            <span class="site-footer__toast"><img src="${media("home/alice-face.jpg")}" alt="" width="28" height="28"><span><b>alice</b> liked your visit <span class="site-footer__heart">♥</span></span></span>
+          </div>
+        </div>
+        <p class="site-footer__hand">thanks for stopping by ᵔᴗᵔ</p>
+      </div>`;
+    return footer;
+  }
+
+  // The page lifts off the footer, so it needs a solid background in the page's own color.
+  // Framer pages and the hand-built ones set it on <body> (or <html>), and dark mode changes it.
+  function syncPageBg() {
+    const root = document.documentElement;
+    const clear = (c) => !c || c === "transparent" || /rgba\(.*,\s*0\)$/.test(c);
+    let bg = getComputedStyle(document.body).backgroundColor;
+    if (clear(bg)) bg = getComputedStyle(root).backgroundColor;
+    if (clear(bg)) bg = root.dataset.theme === "dark" ? "#000" : "#fff";
+    if (root.style.getPropertyValue("--site-page-bg") !== bg) root.style.setProperty("--site-page-bg", bg);
+    // Each block's page-color layer spans the whole window, however wide the block is.
+    for (const block of document.querySelectorAll("body > :is(#main, .site-pager)")) {
+      const left = `${-Math.round(block.getBoundingClientRect().left)}px`;
+      const width = `${root.clientWidth}px`;
+      if (block.style.getPropertyValue("--cap-left") !== left) block.style.setProperty("--cap-left", left);
+      if (block.style.getPropertyValue("--cap-w") !== width) block.style.setProperty("--cap-w", width);
+    }
+  }
+  window.addEventListener("resize", () => requestAnimationFrame(syncPageBg));
+  new MutationObserver(() => requestAnimationFrame(syncPageBg))
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+
+  // "alice liked your visit": floats up and fades, once each time the footer comes fully into view.
+  let likeArmed = true;
+  function playLike() {
+    const live = siteFooter?.querySelector(".site-footer__live");
+    if (!live || !live.animate) return;
+    const toast = live.querySelector(".site-footer__toast");
+    const still = reduceMotion.matches;
+    const rise = parseFloat(getComputedStyle(live).getPropertyValue("--like-rise")) || 96;
+    const k = rise / 96;
+    toast.animate(
+      still
+        ? [{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 1, offset: .7 }, { opacity: 0 }]
+        : [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, offset: .14 }, { opacity: 1, offset: .5 }, { opacity: 0, transform: `translateY(${-rise}px)` }],
+      { duration: 1900, easing: "cubic-bezier(.25,.6,.3,1)", fill: "both" },
+    );
+    if (still) return;
+    live.querySelectorAll(".site-footer__hearts i").forEach((heart, i) => heart.animate(
+      [{ opacity: 0, transform: "translate(0,0) scale(.7)" }, { opacity: .9, offset: .2 }, { opacity: 0, transform: `translate(${[8, 16, -4][i]}px,${[-70, -90, -110][i] * k}px) scale(1.1)` }],
+      { duration: 1500, delay: 150 + i * 140, easing: "ease-out", fill: "both" },
+    ));
   }
 
   // Case studies end with a simple row: "Previous project" on the left ("Back to home" on the first
@@ -441,23 +502,23 @@
     root.classList.toggle("site-at-end", atEnd);
     if (atEnd && localHeader?.dataset.hidden === "true") localHeader.dataset.hidden = "false"; // the dock comes back at the end
 
-    // The cat and any bubble it's showing, against the footer's sign-off and links.
-    const catParts = [...document.querySelectorAll(".mc-root:not(.static) :is(.mc-cat, .mc-bubble)")];
-    const footerParts = [...document.querySelectorAll(".site-footer__hand, .site-footer__links")];
-    let tuck = false;
-    if (catParts.length && footerParts.length && !document.querySelector(".mc-root .mc-panel")) {
-      // The cat's spot is fixed, so compare against where it sits when shown (ignore the tuck offset).
-      const shift = root.classList.contains("site-cat-tucked") ? 24 : 0;
-      tuck = catParts.some((part) => {
-        const c = part.getBoundingClientRect();
-        if (!c.width) return false;
-        return footerParts.some((item) => {
-          const l = item.getBoundingClientRect();
-          return l.right + 8 > c.left && l.left - 8 < c.right && l.bottom + 8 > c.top - shift && l.top - 8 < c.bottom - shift;
-        });
-      });
+    // How much of the footer shows: the footer is sticky behind the page, so measure the page's
+    // bottom edge (the last thing before the footer), not the footer itself.
+    let shown = 0;
+    if (siteFooter?.isConnected) {
+      const page = siteFooter.previousElementSibling;
+      const fh = siteFooter.offsetHeight;
+      // Footer taller than the window (short laptops, phones on their side): no sticky reveal.
+      root.classList.toggle("site-footer-static", fh > window.innerHeight - 24);
+      if (page) shown = Math.max(0, Math.min(1, (window.innerHeight - page.getBoundingClientRect().bottom) / fh));
     }
+    root.classList.toggle("site-footer-in", shown > 0.02);
+    // The cat stays out of the footer (not while its chat is open), and fades back on scrolling up.
+    const tuck = shown > 0.02 && !document.querySelector(".mc-root .mc-panel");
     root.classList.toggle("site-cat-tucked", tuck);
+    // The note plays once the footer is (nearly) all in view, and again only after leaving it.
+    if (shown > 0.9 && likeArmed) { likeArmed = false; setTimeout(playLike, 350); }
+    if (shown === 0) likeArmed = true;
   }
   function schedulePageEnd() {
     if (!endFrame) endFrame = requestAnimationFrame(syncPageEnd);
