@@ -37,6 +37,7 @@
       route: "playbooks",
       navTop: 82,
       navLeft: 0,
+      contentInset: 48,
       navWidth: "min(15vw, 216px)",
       legacySelector: ".pb-no-legacy-nav",
       sections: [
@@ -387,7 +388,9 @@
           if (r.width && r.height && r.left >= 0 && r.left < left) left = r.left;
         }
       }
-      return Number.isFinite(left) ? left : Math.min(...items.map((item) => item.target.getBoundingClientRect().left));
+      // contentInset: measure as if the content started that much further left (Playbooks matches UDS,
+      // whose wide panels start 48px left of its text)
+      return (Number.isFinite(left) ? left : Math.min(...items.map((item) => item.target.getBoundingClientRect().left))) - (config.contentInset || 0);
     }
     // In the full form the list slides right so its labels end NAV_GAP px before the content or panel edge.
     // When there isn't room for that, it sits halfway between the screen edge and the content instead.

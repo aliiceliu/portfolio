@@ -411,3 +411,6 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .site-footer, h
 .pb-lock .pp-form .pb-lock__msg { min-height: 20px; margin: 8px 0 0; font-size: 14px; line-height: 1.4; color: #b42318; }
 [data-theme="dark"] .pb-lock .pp-form .pb-lock__msg { color: #ff9b8f; }
 .pb-lock .pp-actions { margin-top: 4px !important; }
+
+/* Side menu and its phone drawer use the case studies' Switzer, not the page's default Poppins */
+.case-study-local-nav, .case-study-local-nav *, .case-study-drawer, .case-study-drawer * { font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; }
