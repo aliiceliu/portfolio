@@ -160,26 +160,23 @@ body:has(> .site-dock) .site-footer__inner { padding-bottom: calc(104px + env(sa
    as you reach the end. site-navigation.js sets --site-page-bg from the page's background. */
 :root { --site-footer-bg: #f4f3f0; }
 :root[data-theme="dark"] { --site-footer-bg: #0e0e0d; }
-/* The page color is drawn by a layer behind each block that spans the whole window
-   (--cap-left/--cap-w, set by site-navigation.js), since some pages' content is narrower.
-   site-navigation.js marks every block shown above the footer, and the last one. */
-body > .site-page-block { position: relative; z-index: 1; }
-body > .site-page-block::before {
-  content: "";
+/* The page color is one full-width layer (.site-page-cap) from the top of the page to the bottom
+   of the last block shown above the footer (--cap-h, set by site-navigation.js). It sits between
+   the footer and the page's own blocks, so a page that clips its own edges can't cut it off. */
+body > .site-page-block { position: relative; z-index: 2; }
+.site-page-cap {
   position: absolute;
   top: 0;
-  bottom: 0;
-  left: var(--cap-left, 0px);
-  width: var(--cap-w, 100%);
-  z-index: -1;
+  left: 0;
+  width: 100%;
+  height: var(--cap-h, 0px);
+  z-index: 1;
+  border-radius: 0 0 44px 44px;
   background: var(--site-page-bg, #fff);
+  box-shadow: 0 28px 48px -20px rgba(20, 20, 40, .22);
   pointer-events: none;
 }
-body > .site-page-last::before {
-  border-radius: 0 0 44px 44px;
-  box-shadow: 0 28px 48px -20px rgba(20, 20, 40, .22);
-}
-:root[data-theme="dark"] body > .site-page-last::before { box-shadow: 0 28px 48px -16px rgba(0, 0, 0, .7); }
+:root[data-theme="dark"] .site-page-cap { box-shadow: 0 28px 48px -16px rgba(0, 0, 0, .7); }
 
 .site-footer {
   position: sticky;
@@ -319,7 +316,7 @@ body > #main.site-page-last { padding-bottom: 72px !important; }
 @media (max-width: 640px) {
   .site-footer__inner { padding: 88px 20px 48px; }
   .site-footer__live { --like-rise: 32px; top: -54px; right: 6px; }
-  body > .site-page-last::before { border-radius: 0 0 32px 32px; }
+  .site-page-cap { border-radius: 0 0 32px 32px; }
   .site-footer__card { padding: 20px 18px 18px; border-radius: 24px; }
   .site-footer__top { gap: 14px; }
   .site-footer__ring { width: 68px; height: 68px; }

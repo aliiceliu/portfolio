@@ -134,6 +134,14 @@
   // The page lifts off the footer, so it needs a solid background in the page's own color.
   // Framer pages and the hand-built ones set it on <body> (or <html>), and dark mode changes it.
   let pageLast = null;
+  let pageCap = null;
+  // The cap ends where the last block ends; it follows that block as it grows (images, Play's tabs).
+  function syncCapHeight(last = pageLast) {
+    if (!pageCap || !last) return;
+    const height = `${Math.ceil(last.getBoundingClientRect().bottom + window.scrollY)}px`;
+    if (pageCap.style.getPropertyValue("--cap-h") !== height) pageCap.style.setProperty("--cap-h", height);
+  }
+  const capResizeObserver = new ResizeObserver(() => syncCapHeight());
   function syncPageBg() {
     const root = document.documentElement;
     const clear = (c) => !c || c === "transparent" || /rgba\(.*,\s*0\)$/.test(c);
@@ -142,24 +150,36 @@
     if (clear(bg)) bg = root.dataset.theme === "dark" ? "#000" : "#fff";
     if (root.style.getPropertyValue("--site-page-bg") !== bg) root.style.setProperty("--site-page-bg", bg);
     // Everything shown before the footer (the page, the Previous/Next row, a password screen) is a
-    // block of the page that lifts off it. Each block's page-color layer spans the whole window,
-    // however wide the block is, and the last one visible gets the rounded edge.
+    // block of the page that lifts off it. One page-color layer (the cap) spans the whole window
+    // from the top of the page to the bottom of the last block, with the rounded edge.
     let last = null;
     for (const el of document.body.children) {
       if (el === siteFooter) break;
+      if (el === pageCap) continue;
       const style = getComputedStyle(el);
       const block = Boolean(siteFooter?.isConnected) && style.display !== "none" && !/fixed|absolute/.test(style.position)
         && el.tagName !== "SCRIPT" && el.tagName !== "DIALOG" && el.getBoundingClientRect().height > 0;
       el.classList.toggle("site-page-block", block);
       el.classList.remove("site-page-last");
-      if (!block) continue;
-      const box = el.getBoundingClientRect();
-      const vars = { "--cap-left": `${-Math.round(box.left)}px`, "--cap-w": `${root.clientWidth}px` };
-      for (const [name, value] of Object.entries(vars)) if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
-      last = el;
+      if (block) last = el;
+    }
+    if (siteFooter?.isConnected) {
+      if (!pageCap) {
+        pageCap = document.createElement("div");
+        pageCap.className = "site-page-cap";
+        pageCap.setAttribute("aria-hidden", "true");
+      }
+      if (pageCap.nextElementSibling !== siteFooter) siteFooter.before(pageCap);
+    } else {
+      pageCap?.remove();
     }
     last?.classList.add("site-page-last");
+    if (last !== pageLast) {
+      if (pageLast) capResizeObserver.unobserve(pageLast);
+      if (last) capResizeObserver.observe(last, { box: "border-box" });
+    }
     pageLast = last;
+    syncCapHeight(last);
   }
   window.addEventListener("resize", () => requestAnimationFrame(syncPageBg));
   new MutationObserver(() => requestAnimationFrame(syncPageBg))
