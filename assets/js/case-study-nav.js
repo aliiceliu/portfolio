@@ -412,6 +412,7 @@
       if (shift > 0) nav.style.left = `${config.navLeft + shift}px`;
     }
 
+    let shownIndex = -1;
     function updateActive() {
       const trigger = window.innerHeight * 0.32;
       let activeIndex = 0;
@@ -422,6 +423,10 @@
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
         activeIndex = items.length - 1;
       }
+      // Most scroll steps stay in the same section: then nothing is rewritten, so the browser has
+      // nothing to restyle.
+      if (activeIndex === shownIndex) return;
+      shownIndex = activeIndex;
 
       links.forEach((link, index) => {
         if (index === activeIndex) {
@@ -455,10 +460,10 @@
     function scheduleUpdate() {
       if (updateScheduled) return;
       updateScheduled = true;
-      window.setTimeout(() => {
+      requestAnimationFrame(() => {
         updateScheduled = false;
         updateActive();
-      }, 0);
+      });
     }
     function handleResize() {
       updateLayout();

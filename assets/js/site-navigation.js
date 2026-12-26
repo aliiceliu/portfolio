@@ -152,16 +152,22 @@
     // Everything shown before the footer (the page, the Previous/Next row, a password screen) is a
     // block of the page that lifts off it. One page-color layer (the cap) spans the whole window
     // from the top of the page to the bottom of the last block, with the rounded edge.
+    // Measure every block first, then label them, and only touch a label that actually changes:
+    // each label change makes the browser restyle the page.
     let last = null;
+    const blocks = new Map();
     for (const el of document.body.children) {
       if (el === siteFooter) break;
       if (el === pageCap) continue;
       const style = getComputedStyle(el);
       const block = Boolean(siteFooter?.isConnected) && style.display !== "none" && !/fixed|absolute/.test(style.position)
         && el.tagName !== "SCRIPT" && el.tagName !== "DIALOG" && el.getBoundingClientRect().height > 0;
-      el.classList.toggle("site-page-block", block);
-      el.classList.remove("site-page-last");
+      blocks.set(el, block);
       if (block) last = el;
+    }
+    for (const [el, block] of blocks) {
+      el.classList.toggle("site-page-block", block);
+      el.classList.toggle("site-page-last", el === last);
     }
     if (siteFooter?.isConnected) {
       if (!pageCap) {
@@ -169,11 +175,12 @@
         pageCap.className = "site-page-cap";
         pageCap.setAttribute("aria-hidden", "true");
       }
-      if (pageCap.nextElementSibling !== siteFooter) siteFooter.before(pageCap);
+      // First in <body>: it's positioned on its own, and nothing that checks what sits next to the
+      // footer (syncFooter) should ever find it there.
+      if (document.body.firstElementChild !== pageCap) document.body.prepend(pageCap);
     } else {
       pageCap?.remove();
     }
-    last?.classList.add("site-page-last");
     if (last !== pageLast) {
       if (pageLast) capResizeObserver.unobserve(pageLast);
       if (last) capResizeObserver.observe(last, { box: "border-box" });
@@ -182,11 +189,47 @@
     syncCapHeight(last);
   }
   window.addEventListener("resize", () => requestAnimationFrame(syncPageBg));
-  new MutationObserver(() => requestAnimationFrame(syncPageBg))
-    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  // The page's regular check (scheduleScan) runs after any change anywhere on the page, often while
+  // scrolling (the cat, Home's typing note). The blocks only need measuring again when <body> gains
+  // or loses a child, or a password screen comes or goes; their heights are followed by the
+  // ResizeObserver above.
+  let bodyChildrenChanged = true;
+  let blocksKey = "";
+  new MutationObserver(() => { bodyChildrenChanged = true; }).observe(document.body, { childList: true });
+  function syncPageBgIfNeeded() {
+    const key = `${Boolean(siteFooter?.isConnected)}|${Boolean(document.getElementById("password-input"))}`;
+    if (!bodyChildrenChanged && key === blocksKey) return;
+    bodyChildrenChanged = false;
+    blocksKey = key;
+    syncPageBg();
+  }
+  // Only what changes the page itself: light/dark, or a password screen unlocking (Playbooks swaps a
+  // class on <html>). The footer's own scroll states live on <body>, so they never set this off.
+  let pageStateKey = "";
+  new MutationObserver(() => {
+    const root = document.documentElement;
+    const key = `${root.dataset.theme}|${root.classList.contains("pb-locked")}`;
+    if (key === pageStateKey) return;
+    pageStateKey = key;
+    requestAnimationFrame(syncPageBg);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
 
-  // "alice liked your visit": floats up and fades, once each time the footer comes fully into view.
+  // Whether the footer fits on screen for the lift, judged against the small viewport (a phone's
+  // height with its address bar showing), so the bar sliding in and out mid-scroll can't flip it.
+  let smallViewport = 0;
+  function measureSmallViewport() {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+    document.body.append(probe);
+    smallViewport = probe.offsetHeight || window.innerHeight;
+    probe.remove();
+  }
+
+  // "alice liked your visit": floats up and fades the first time a visitor reaches the footer.
+  // Remembered for the browser session, so it does not replay on later pages or scrolls.
+  const LIKE_KEY = "site-footer-liked";
   let likeArmed = true;
+  try { likeArmed = sessionStorage.getItem(LIKE_KEY) !== "1"; } catch {}
   function playLike() {
     const live = siteFooter?.querySelector(".site-footer__live");
     if (!live || !live.animate) return;
@@ -517,7 +560,7 @@
       syncFloatingToggle();
       syncNextProject();
       syncFooter();
-      syncPageBg();
+      syncPageBgIfNeeded();
       syncCatClearance();
       schedulePageEnd();
     }, 0);
@@ -532,6 +575,7 @@
   function syncPageEnd() {
     endFrame = 0;
     const root = document.documentElement;
+    const body = document.body;
     const pager = document.querySelector(".site-pager");
     const atEnd = Boolean(pager && pager.getBoundingClientRect().top < window.innerHeight - 24);
     root.classList.toggle("site-at-end", atEnd);
@@ -543,17 +587,27 @@
     if (siteFooter?.isConnected) {
       const page = pageLast?.isConnected ? pageLast : siteFooter.previousElementSibling;
       const fh = siteFooter.offsetHeight;
+      if (!smallViewport) measureSmallViewport();
       // Footer taller than the window (short laptops, phones on their side): no sticky reveal.
-      root.classList.toggle("site-footer-static", fh > window.innerHeight - 24);
-      if (page) shown = Math.max(0, Math.min(1, (window.innerHeight - page.getBoundingClientRect().bottom) / fh));
+      body.classList.toggle("site-footer-static", fh > smallViewport - 24);
+      if (page) {
+        const pageBottom = page.getBoundingClientRect().bottom;
+        shown = Math.max(0, Math.min(1, (window.innerHeight - pageBottom) / fh));
+        // Only drawn near the end of the page. Elsewhere nothing sits behind the page, so a part of
+        // it the browser hasn't painted yet during a fast scroll can't flash the footer's color.
+        body.classList.toggle("site-footer-near", pageBottom < window.innerHeight * 2.5);
+      }
     }
-    root.classList.toggle("site-footer-in", shown > 0.02);
+    body.classList.toggle("site-footer-in", shown > 0.02);
     // The cat stays out of the footer (not while its chat is open), and fades back on scrolling up.
     const tuck = shown > 0.02 && !document.querySelector(".mc-root .mc-panel");
-    root.classList.toggle("site-cat-tucked", tuck);
-    // The note plays once the footer is (nearly) all in view, and again only after leaving it.
-    if (shown > 0.9 && likeArmed) { likeArmed = false; setTimeout(playLike, 350); }
-    if (shown === 0) likeArmed = true;
+    body.classList.toggle("site-cat-tucked", tuck);
+    // The note plays once, the first time the footer is (nearly) all in view.
+    if (shown > 0.9 && likeArmed) {
+      likeArmed = false;
+      try { sessionStorage.setItem(LIKE_KEY, "1"); } catch {}
+      setTimeout(playLike, 350);
+    }
   }
   function schedulePageEnd() {
     if (!endFrame) endFrame = requestAnimationFrame(syncPageEnd);
@@ -594,7 +648,7 @@
   document.addEventListener("focusin", (event) => {
     if (localHeader?.contains(event.target)) localHeader.dataset.hidden = "false";
   });
-  window.addEventListener("resize", schedulePageEnd);
+  window.addEventListener("resize", () => { smallViewport = 0; schedulePageEnd(); });
 
   new MutationObserver(scheduleScan).observe(document.documentElement, {
     childList: true,

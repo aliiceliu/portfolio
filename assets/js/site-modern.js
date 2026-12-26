@@ -22,10 +22,14 @@
 
   // Text set in Poppins/Playfair by something the stylesheet can't see (the site's own scripts
   // and stylesheets): mark it so site-modern.css can switch it.
-  function sweep() {
-    for (const el of document.body.querySelectorAll("*:not([data-site-font])")) {
-      if (OLD_FONT.test(getComputedStyle(el).fontFamily)) el.setAttribute("data-site-font", "");
-    }
+  // The first pass checks the whole page; after that only what was just added, so a small change
+  // (a note typing, the cat moving) doesn't make the browser re-read the style of every element.
+  function mark(el) {
+    if (!el.hasAttribute("data-site-font") && OLD_FONT.test(getComputedStyle(el).fontFamily)) el.setAttribute("data-site-font", "");
+  }
+  function sweep(root = document.body) {
+    if (root !== document.body) mark(root);
+    for (const el of root.querySelectorAll("*:not([data-site-font])")) mark(el);
   }
 
   // Blur and grain belong to the case studies only; the font change is site-wide.
@@ -44,19 +48,32 @@
     document.body.append(blur, grain);
 
     // Hide the band once the page can't scroll any further, so the footer isn't left blurred.
+    let frame = 0;
     const update = () => {
+      frame = 0;
       const end = document.documentElement.scrollHeight - innerHeight - 4;
       blur.classList.toggle("is-at-end", scrollY >= end);
     };
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
     update();
   }
 
   let queued = false;
-  const run = () => { queued = false; sweep(); };
-  const observer = new MutationObserver(() => {
-    if (!queued) { queued = true; setTimeout(run, 150); }
+  let added = new Set();
+  const run = () => {
+    queued = false;
+    const roots = added;
+    added = new Set();
+    for (const el of roots) if (el.isConnected) sweep(el);
+  };
+  const observer = new MutationObserver((records) => {
+    for (const record of records) for (const node of record.addedNodes) {
+      const el = node.nodeType === 1 ? node : node.parentElement; // new text: check the element holding it
+      if (el) added.add(el);
+    }
+    if (added.size && !queued) { queued = true; setTimeout(run, 150); }
   });
   const start = () => {
     addLayers();
