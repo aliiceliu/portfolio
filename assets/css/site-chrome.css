@@ -166,10 +166,13 @@ body:has(> .site-dock) .site-footer__inner { padding-bottom: calc(104px + env(sa
 body > .site-page-block { position: relative; z-index: 2; }
 .site-page-cap {
   position: absolute;
-  top: 0;
+  /* Only the last three screens of the page: the footer can't show through anywhere above that
+     (it's only pinned near the end), and a shorter layer is less for the browser to keep drawn.
+     On short pages (password screens) this still covers the whole page. */
+  top: max(0px, calc(var(--cap-h, 0px) - 300vh));
   left: 0;
   width: 100%;
-  height: var(--cap-h, 0px);
+  height: min(var(--cap-h, 0px), 300vh);
   z-index: 1;
   border-radius: 0 0 44px 44px;
   background: var(--site-page-bg, #fff);
@@ -199,8 +202,11 @@ body > .site-page-block { position: relative; z-index: 2; }
   color: #1a1a1a;
   overflow-x: clip; /* the glow stays inside */
 }
-/* Footer taller than the window: it just sits at the end, no reveal. */
-body.site-footer-static .site-footer { position: relative; }
+/* Footer taller than the window: it just sits at the end, no reveal. And away from the end of the
+   page it isn't pinned either: a pinned footer makes the browser draw everything on top of it (the
+   page layer, the page itself) as separate page-tall layers, which costs smoothness on every scroll.
+   It is pinned only for the last stretch, where the reveal happens (site-footer-near). */
+body.site-footer-static .site-footer, body:not(.site-footer-near) .site-footer { position: relative; }
 /* Drawn only near the end of the page (site-navigation.js), so it never shows through the page
    mid-scroll. A keyboard user tabbing into it brings it into view either way. */
 .site-footer { opacity: 0; }
@@ -234,9 +240,9 @@ body > #main.site-page-last { padding-bottom: 72px !important; }
 .site-footer__card {
   padding: 26px 28px 24px;
   border-radius: 28px;
+  /* See-through over the glow, with no live blur: the glow behind is already soft, and a blur over
+     what's behind the card has to be redrawn on every frame while the page scrolls over it. */
   background: rgba(255, 255, 255, .74);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-  backdrop-filter: blur(22px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1px rgba(0, 0, 0, .06), 0 24px 60px rgba(30, 30, 70, .12);
   text-align: left;
 }

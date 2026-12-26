@@ -595,7 +595,9 @@
         shown = Math.max(0, Math.min(1, (window.innerHeight - pageBottom) / fh));
         // Only drawn near the end of the page. Elsewhere nothing sits behind the page, so a part of
         // it the browser hasn't painted yet during a fast scroll can't flash the footer's color.
-        body.classList.toggle("site-footer-near", pageBottom < window.innerHeight * 2.5);
+        // It's also only pinned then (site-chrome.css), so this stretch is kept short: a screen plus
+        // the footer's height, with a little room so it's pinned before any of it can show.
+        body.classList.toggle("site-footer-near", pageBottom < window.innerHeight + fh + 200);
       }
     }
     body.classList.toggle("site-footer-in", shown > 0.02);

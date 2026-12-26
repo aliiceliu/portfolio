@@ -1,8 +1,8 @@
-// Site-wide "modern" look: fonts on every page; bottom blur and grain on the case studies. On by default:
+// Site-wide "modern" look: fonts on every page; grain on the case studies. On by default:
 //   ?preview=0 shows the old look (remembered for this browser tab), ?preview=1 turns the new look back on.
 // Shares the switch with case-study-modern.js, so one ?preview=0 covers every page.
-// While on: <html> gets the class cs-modern (styled by assets/css/site-modern.css), the blur band
-// and grain layer are added, and any text still rendering in Poppins or Playfair gets
+// While on: <html> gets the class cs-modern (styled by assets/css/site-modern.css), the grain layer
+// is added, and any text still rendering in Poppins or Playfair gets
 // data-site-font so the stylesheet can switch it to Switzer.
 (() => {
   const KEY = "cs-modern-preview";
@@ -32,32 +32,18 @@
     for (const el of root.querySelectorAll("*:not([data-site-font])")) mark(el);
   }
 
-  // Blur and grain belong to the case studies only; the font change is site-wide.
+  // The grain belongs to the case studies only; the font change is site-wide.
   const CASE_STUDY = /\/(urban-design-system|playbooks|questionnaire|respulse)(\.html)?$/;
 
+  // The grain only. The bottom blur band was taken out: a blur over the page has to be redrawn on
+  // every frame while scrolling, and it made the case studies noticeably less smooth.
   function addLayers() {
     if (!CASE_STUDY.test(location.pathname)) return;
-    if (document.querySelector(".site-blur")) return;
-    const blur = document.createElement("div");
-    blur.className = "site-blur";
-    blur.setAttribute("aria-hidden", "true");
-    blur.innerHTML = "<i></i><i></i><i></i><i></i>";
+    if (document.querySelector(".site-grain")) return;
     const grain = document.createElement("div");
     grain.className = "site-grain";
     grain.setAttribute("aria-hidden", "true");
-    document.body.append(blur, grain);
-
-    // Hide the band once the page can't scroll any further, so the footer isn't left blurred.
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const end = document.documentElement.scrollHeight - innerHeight - 4;
-      blur.classList.toggle("is-at-end", scrollY >= end);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    addEventListener("scroll", schedule, { passive: true });
-    addEventListener("resize", schedule);
-    update();
+    document.body.append(grain);
   }
 
   let queued = false;
