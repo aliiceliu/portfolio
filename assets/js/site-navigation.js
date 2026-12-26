@@ -100,11 +100,12 @@
       const external = !href.startsWith("mailto:");
       return `<li><a class="site-footer__btn${i === 0 ? " site-footer__btn--main" : ""}" href="${href}"${external ? ' target="_blank" rel="noopener"' : ""}>${label}</a></li>`;
     }).join("");
+    // Each photo's caption fades in over it on hover, like the Play board (screen readers always get it).
     const photos = [
-      ["footer/totoro.jpg", "Alice posing with a Totoro statue", 480, 588],
-      ["footer/marathon.jpg", "Alice holding up her Austin Marathon finisher medal", 410, 640],
-      ["footer/rock.jpg", "Alice next to a wax figure at Madame Tussauds New York", 480, 640],
-    ].map(([file, alt, w, h]) => `<li><img src="${media(file)}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></li>`).join("");
+      ["footer/totoro.jpg", "Totoro spotted in China!", 480, 588],
+      ["footer/marathon.jpg", "Finish line @ Austin Marathon", 410, 640],
+      ["footer/rock.jpg", "Me &amp; The Rock in NYC", 480, 640],
+    ].map(([file, caption, w, h]) => `<li><figure><img src="${media(file)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async"><figcaption>${caption}</figcaption></figure></li>`).join("");
     footer.innerHTML = `
       <div class="site-footer__inner">
         <div class="site-footer__stage">
@@ -132,6 +133,7 @@
 
   // The page lifts off the footer, so it needs a solid background in the page's own color.
   // Framer pages and the hand-built ones set it on <body> (or <html>), and dark mode changes it.
+  let pageLast = null;
   function syncPageBg() {
     const root = document.documentElement;
     const clear = (c) => !c || c === "transparent" || /rgba\(.*,\s*0\)$/.test(c);
@@ -139,13 +141,25 @@
     if (clear(bg)) bg = getComputedStyle(root).backgroundColor;
     if (clear(bg)) bg = root.dataset.theme === "dark" ? "#000" : "#fff";
     if (root.style.getPropertyValue("--site-page-bg") !== bg) root.style.setProperty("--site-page-bg", bg);
-    // Each block's page-color layer spans the whole window, however wide the block is.
-    for (const block of document.querySelectorAll("body > :is(#main, .site-pager)")) {
-      const left = `${-Math.round(block.getBoundingClientRect().left)}px`;
-      const width = `${root.clientWidth}px`;
-      if (block.style.getPropertyValue("--cap-left") !== left) block.style.setProperty("--cap-left", left);
-      if (block.style.getPropertyValue("--cap-w") !== width) block.style.setProperty("--cap-w", width);
+    // Everything shown before the footer (the page, the Previous/Next row, a password screen) is a
+    // block of the page that lifts off it. Each block's page-color layer spans the whole window,
+    // however wide the block is, and the last one visible gets the rounded edge.
+    let last = null;
+    for (const el of document.body.children) {
+      if (el === siteFooter) break;
+      const style = getComputedStyle(el);
+      const block = Boolean(siteFooter?.isConnected) && style.display !== "none" && !/fixed|absolute/.test(style.position)
+        && el.tagName !== "SCRIPT" && el.tagName !== "DIALOG" && el.getBoundingClientRect().height > 0;
+      el.classList.toggle("site-page-block", block);
+      el.classList.remove("site-page-last");
+      if (!block) continue;
+      const box = el.getBoundingClientRect();
+      const vars = { "--cap-left": `${-Math.round(box.left)}px`, "--cap-w": `${root.clientWidth}px` };
+      for (const [name, value] of Object.entries(vars)) if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+      last = el;
     }
+    last?.classList.add("site-page-last");
+    pageLast = last;
   }
   window.addEventListener("resize", () => requestAnimationFrame(syncPageBg));
   new MutationObserver(() => requestAnimationFrame(syncPageBg))
@@ -483,6 +497,7 @@
       syncFloatingToggle();
       syncNextProject();
       syncFooter();
+      syncPageBg();
       syncCatClearance();
       schedulePageEnd();
     }, 0);
@@ -506,7 +521,7 @@
     // bottom edge (the last thing before the footer), not the footer itself.
     let shown = 0;
     if (siteFooter?.isConnected) {
-      const page = siteFooter.previousElementSibling;
+      const page = pageLast?.isConnected ? pageLast : siteFooter.previousElementSibling;
       const fh = siteFooter.offsetHeight;
       // Footer taller than the window (short laptops, phones on their side): no sticky reveal.
       root.classList.toggle("site-footer-static", fh > window.innerHeight - 24);

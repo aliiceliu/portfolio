@@ -12,17 +12,17 @@
   <script src="./assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="./assets/css/theme.css?v=7">
   <link rel="stylesheet" href="./assets/css/site-modern.css?v=9">
-  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=20">
+  <link rel="stylesheet" href="./assets/css/site-chrome.css?v=22">
   <link rel="stylesheet" href="./assets/css/delight.css?v=7">
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/playbooks.css?v=34">
+  <link rel="stylesheet" href="./assets/css/playbooks.css?v=36">
   <link rel="stylesheet" href="./assets/css/password-screen.css?v=4">
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
   <script src="./assets/js/site-modern.js?v=4"></script>
-  <script defer src="./assets/js/site-navigation.js?v=42"></script>
+  <script defer src="./assets/js/site-navigation.js?v=44"></script>
   <script defer src="./assets/js/case-study-nav.js?v=32"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
@@ -185,30 +185,32 @@
       <p class="pb-label">Decision 02</p>
       <h3 class="pb-sub">How much should property managers see at once?</h3>
       <p class="pb-body">Creating an automation means answering <strong>a lot of questions</strong>: what starts it, who it's for and what it sends. The old form asked them <strong>all at once</strong>.</p>
-      <p class="pb-body">I started with <strong>conditional fields</strong>, which only appear when they apply. The form got shorter, but property managers still <strong>didn't know where to look first</strong>.</p>
+      <p class="pb-body">I started with <strong>conditional fields</strong>, which only appear when they apply. The form got shorter, but property managers <strong>still struggled</strong>.</p>
       <blockquote class="pb-quote"><p>&ldquo;My eyes are going kinda crazy all over the page.&rdquo;</p><cite>Property manager</cite></blockquote>
       <p class="pb-body">To help them <strong>stay focused</strong>, I only show the <strong>required fields on load</strong>. Optional details stay one click away.</p>
       <div class="pb-steps">
-      <div class="pb-pair">
+        <p class="pb-steps__label">Description step</p>
         <figure class="pb-fig">
-          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-before.png" width="621" height="792" loading="lazy" alt="First version, Description step: name, stage, parent playbook, plus an open Description box and Tags, all on screen at once."><span class="pb-mk__mark" style="--x:2.7%;--y:76.4%;--w:92.8%;--h:15.2%" aria-hidden="true"></span></span></div>
-          <figcaption class="pb-caption">First version</figcaption>
+          <div class="pb-ba pb-ba--form" data-pb-ba>
+            <div class="pb-ba__panel"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-after.png?v=2" width="645" height="792" loading="lazy" alt="Final, Description step: only name, stage and parent playbook, with description, tags and timing folded into Optional details."><span class="pb-mk__mark" style="--x:5.4%;--y:75.5%;--w:91.2%;--h:9.1%" aria-hidden="true"></span></span></div>
+            <div class="pb-ba__panel pb-ba__before"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-before.png?v=2" width="645" height="792" loading="lazy" alt="First version, Description step: name, stage, parent playbook, plus an open Description box and Tags, all on screen at once."><span class="pb-mk__mark" style="--x:5.4%;--y:76.4%;--w:89.3%;--h:15.2%" aria-hidden="true"></span></span></div>
+            <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
+            <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
+            <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
+            <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final Description step. Use the arrow keys to move the divider.">
+          </div>
         </figure>
+        <p class="pb-steps__label">Condition step</p>
         <figure class="pb-fig">
-          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-after.png" width="645" height="792" loading="lazy" alt="Final, Description step: only name, stage and parent playbook, with description, tags and timing folded into Optional details."><span class="pb-mk__mark" style="--x:5.4%;--y:75.5%;--w:91.2%;--h:9.1%" aria-hidden="true"></span></span></div>
-          <figcaption class="pb-caption">Final</figcaption>
+          <div class="pb-ba pb-ba--form" data-pb-ba>
+            <div class="pb-ba__panel"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-after.png?v=2" width="641" height="792" loading="lazy" alt="Final, Condition step: no additional conditions until the property manager adds one with Add condition."><span class="pb-mk__mark" style="--x:3.7%;--y:55.3%;--w:91.7%;--h:11.65%" aria-hidden="true"></span></span></div>
+            <div class="pb-ba__panel pb-ba__before"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-before.png?v=2" width="641" height="792" loading="lazy" alt="First version, Condition step: an additional condition already open, with a long list of agent names to check."><span class="pb-mk__mark" style="--x:3.8%;--y:56.2%;--w:89.9%;--h:35%" aria-hidden="true"></span></span></div>
+            <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
+            <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
+            <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
+            <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final Condition step. Use the arrow keys to move the divider.">
+          </div>
         </figure>
-      </div>
-      <div class="pb-pair">
-        <figure class="pb-fig">
-          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-before.png" width="611" height="792" loading="lazy" alt="First version, Condition step: an additional condition already open, with a long list of agent names to check."><span class="pb-mk__mark" style="--x:3.3%;--y:56.2%;--w:94.3%;--h:35%" aria-hidden="true"></span></span></div>
-          <figcaption class="pb-caption">First version</figcaption>
-        </figure>
-        <figure class="pb-fig">
-          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-after.png" width="641" height="782" loading="lazy" alt="Final, Condition step: no additional conditions until the property manager adds one with Add condition."><span class="pb-mk__mark" style="--x:3.7%;--y:56%;--w:91.7%;--h:11.8%" aria-hidden="true"></span></span></div>
-          <figcaption class="pb-caption">Final</figcaption>
-        </figure>
-      </div>
       </div>
     </div>
 

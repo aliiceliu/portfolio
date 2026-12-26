@@ -402,7 +402,7 @@
 /* ---------- Password screen (shares assets/css/password-screen.css with the other protected case studies) ---------- */
 .pb-lock { display: none; }
 html.pb-locked .pb-lock { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 48px 20px 140px; box-sizing: border-box; }
-html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .site-footer, html.pb-locked .case-study-local-nav, html.pb-locked .case-study-drawer { display: none !important; }
+html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .case-study-local-nav, html.pb-locked .case-study-drawer { display: none !important; }
 .pb-lock .pp-main { display: flex; flex-direction: column; align-items: stretch; width: 100%; }
 .pb-lock .pp-form { position: relative; margin: 28px 0 0; }
 .pb-lock .pp-form input { display: block; width: 100%; box-sizing: border-box; -webkit-appearance: none; appearance: none; }
@@ -454,3 +454,13 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .site-footer, h
 /* Dark mode: slider labels turn light, so they don't vanish into the dark page and dark screenshots */
 [data-theme="dark"] .pb-ba__tag { color: #1a1a1a; background: rgba(255, 255, 255, .9); }
 .pb-steps .pb-pair + .pb-pair { margin-top: 24px; }
+
+/* Decision 02: form screenshots compared with the slider, amber outlines on what changed */
+.pb-ba--form .pb-ba__panel { min-height: 0; padding: 56px 32px 32px; }
+.pb-ba--form .pb-mk { width: min(100%, 420px); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); }
+.pb-ba--form .pb-mk__mark { border-radius: 8px; }
+.pb-steps .pb-steps__label + .pb-fig { margin-top: 0; }
+.pb-steps .pb-fig + .pb-steps__label { margin-top: 40px; }
+.pb-zoomview__stage > .pb-ba--form.pb-ba--zoom { width: min(100%, calc((100vh - 96px) * .74)); }
+.pb-ba--form.pb-ba--zoom .pb-mk { width: 100%; }
+@media (max-width: 809.98px) { .pb-ba--form .pb-ba__panel { padding: 40px 12px 16px; } }

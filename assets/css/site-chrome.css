@@ -161,9 +161,10 @@ body:has(> .site-dock) .site-footer__inner { padding-bottom: calc(104px + env(sa
 :root { --site-footer-bg: #f4f3f0; }
 :root[data-theme="dark"] { --site-footer-bg: #0e0e0d; }
 /* The page color is drawn by a layer behind each block that spans the whole window
-   (--cap-left/--cap-w, set by site-navigation.js), since some pages' content is narrower. */
-body:has(> .site-footer) > :is(#main, .site-pager) { position: relative; z-index: 1; }
-body:has(> .site-footer) > :is(#main, .site-pager)::before {
+   (--cap-left/--cap-w, set by site-navigation.js), since some pages' content is narrower.
+   site-navigation.js marks every block shown above the footer, and the last one. */
+body > .site-page-block { position: relative; z-index: 1; }
+body > .site-page-block::before {
   content: "";
   position: absolute;
   top: 0;
@@ -174,11 +175,11 @@ body:has(> .site-footer) > :is(#main, .site-pager)::before {
   background: var(--site-page-bg, #fff);
   pointer-events: none;
 }
-body > :is(#main, .site-pager):has(+ .site-footer)::before {
+body > .site-page-last::before {
   border-radius: 0 0 44px 44px;
   box-shadow: 0 28px 48px -20px rgba(20, 20, 40, .22);
 }
-:root[data-theme="dark"] body > :is(#main, .site-pager):has(+ .site-footer)::before { box-shadow: 0 28px 48px -16px rgba(0, 0, 0, .7); }
+:root[data-theme="dark"] body > .site-page-last::before { box-shadow: 0 28px 48px -16px rgba(0, 0, 0, .7); }
 
 .site-footer {
   position: sticky;
@@ -201,7 +202,7 @@ html.site-footer-static .site-footer { position: relative; }
 /* With the footer last on the page, it takes over the room #main kept for the cat. */
 body:has(> .site-footer) #main { padding-bottom: 0 !important; }
 /* Where the page itself is last (no Previous/Next row), leave room above its rounded edge. */
-body > #main:has(+ .site-footer) { padding-bottom: 72px !important; }
+body > #main.site-page-last { padding-bottom: 72px !important; }
 
 .site-footer__stage { position: relative; isolation: isolate; width: min(560px, 100%); }
 /* A soft pink and lilac glow behind the card. */
@@ -255,7 +256,24 @@ body > #main:has(+ .site-footer) { padding-bottom: 72px !important; }
 .site-footer__btn:focus-visible { outline: 2px solid var(--site-focus, #8c8c8c); outline-offset: 3px; }
 
 .site-footer__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-.site-footer__photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; background: rgba(0, 0, 0, .06); }
+.site-footer__photos figure { position: relative; margin: 0; border-radius: 12px; overflow: hidden; background: rgba(0, 0, 0, .06); }
+.site-footer__photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+/* Caption over the bottom of the photo, shown on hover (mouse and trackpad), as on the Play board. */
+.site-footer__photos figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 36px 10px 9px;
+  background: linear-gradient(to top, rgba(10, 10, 12, .74), rgba(10, 10, 12, .3) 55%, transparent);
+  color: #fff; font-size: 12.5px; font-weight: 500; line-height: 1.3; text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .4s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-footer__photos figure:hover img { transform: scale(1.03); }
+  .site-footer__photos figure:hover figcaption { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__photos img, .site-footer__photos figcaption { transition: none; }
+  .site-footer__photos figure:hover img { transform: none; }
+}
 .site-footer__photos li:nth-child(1) img { object-position: 30% 50%; }
 .site-footer__photos li:nth-child(2) img { object-position: 50% 35%; }
 .site-footer__photos li:nth-child(3) img { object-position: 50% 40%; }
@@ -301,7 +319,7 @@ body > #main:has(+ .site-footer) { padding-bottom: 72px !important; }
 @media (max-width: 640px) {
   .site-footer__inner { padding: 88px 20px 48px; }
   .site-footer__live { --like-rise: 32px; top: -54px; right: 6px; }
-  body > :is(#main, .site-pager):has(+ .site-footer)::before { border-radius: 0 0 32px 32px; }
+  body > .site-page-last::before { border-radius: 0 0 32px 32px; }
   .site-footer__card { padding: 20px 18px 18px; border-radius: 24px; }
   .site-footer__top { gap: 14px; }
   .site-footer__ring { width: 68px; height: 68px; }
