@@ -2252,3 +2252,15 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   .framer-mu8mU .cs-ba--q .cs-ep__badge { font-size: 11px; }
   .framer-mu8mU .cs-ba--q .cs-ep__edit { top: 14px; right: 12px; margin-top: 0; width: 16px; height: 16px; }
 }
+/* UDS decisions: insight box at the turn of each decision (same box as the How might we, centred, lightbulb on top) */
+.framer-Jaj3L .cs-insight { box-sizing: border-box; width: 100%; margin: 16px 0 32px; padding: 32px 48px 36px; border-radius: 12px; background: var(--cs-surface-soft); text-align: center; }
+:root:not([data-theme="dark"]) .framer-Jaj3L .cs-insight { background: #efefed; }
+.framer-Jaj3L .cs-insight::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 12px; background: var(--cs-ink-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.framer-Jaj3L .cs-insight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.framer-Jaj3L .cs-insight__text { max-width: 30em; margin: 0 auto; font: 500 22px/1.55 var(--cs-sans); letter-spacing: -0.005em; color: var(--cs-ink); }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-insight { margin: 12px 0 28px; padding: 24px 20px 28px; }
+  .framer-Jaj3L .cs-insight__text { font-size: 18px; }
+}

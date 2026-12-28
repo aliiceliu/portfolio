@@ -22,7 +22,7 @@
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
   <script src="./assets/js/site-modern.js?v=6"></script>
-  <script defer src="./assets/js/site-navigation.js?v=51"></script>
+  <script defer src="./assets/js/site-navigation.js?v=52"></script>
   <script defer src="./assets/js/case-study-nav.js?v=33"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
@@ -217,7 +217,7 @@
       <p class="pb-body">Before saving an automation, a property manager's questions are simple. What else runs at this stage, and will this clash with it?</p>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">01</span>Stats for the whole stage</p>
-        <p class="pb-opt__body">Shows everything, but property managers have to find the issue themselves.</p>
+        <p class="pb-opt__body">Shows <strong>everything</strong>, but property managers have to <strong>find the issue themselves</strong>.</p>
         <figure class="pb-fig">
           <div class="pb-still"><video src="./assets/media/pb-dec-preview-v1.mp4?v=1" poster="./assets/media/pb-dec-preview-v1-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="First version: Preview impact with a warning, four stat cards (26 automations in stage, 24 active, 2 paused, 1 same-day) and a long list of every automation, scrolling."></video></div>
         </figure>
@@ -235,7 +235,7 @@
       </div>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">03</span>A clear conflict, with a suggested fix</p>
-        <p class="pb-opt__body">Property managers get a clear next step without leaving the preview or switching context.</p>
+        <p class="pb-opt__body">Property managers get <strong>a clear next step</strong> without <strong>leaving the preview</strong> or switching context.</p>
         <figure class="pb-fig">
           <div class="pb-still"><img src="./assets/media/pb-dec-preview-final.jpg" width="760" height="800" loading="lazy" alt="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26, or keeping it as is."></div>
         </figure>
@@ -297,11 +297,18 @@
 </main>
 <script>
   (() => {
-    // Clips play on their own while on screen unless the visitor prefers reduced motion; then it shows controls instead.
+    // Clips wait until they're mostly in view, then play from the start, so nobody misses the opening.
+    // Scrolling a clip fully off screen rewinds it for next time. Reduced motion shows controls instead.
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const inView = (e) => e.intersectionRatio >= .7 || e.intersectionRect.height >= innerHeight * .7;
+    const steps = { threshold: [0, .25, .5, .7, .85, 1] };
     document.querySelectorAll("video[data-pb-auto]").forEach((v) => {
       if (still) { v.controls = true; return; }
-      new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .3 }).observe(v);
+      let rewind = true;
+      new IntersectionObserver(([e]) => {
+        if (inView(e)) { if (rewind) { v.currentTime = 0; rewind = false; } v.play().catch(() => {}); }
+        else { v.pause(); if (!e.isIntersecting) rewind = true; }
+      }, steps).observe(v);
     });
     // Side-by-side clips take turns: the first version plays once, then the final, then it starts over.
     document.querySelectorAll("[data-pb-seq]").forEach((pair) => {
@@ -315,9 +322,10 @@
       };
       vids.forEach((v, i) => v.addEventListener("ended", () => { if (on) play((i + 1) % vids.length); }));
       new IntersectionObserver(([e]) => {
-        on = e.isIntersecting;
-        on ? play(cur) : vids.forEach((v) => v.pause());
-      }, { threshold: .3 }).observe(pair);
+        const was = on; on = inView(e);
+        if (on && !was) play(cur);
+        else if (!on) { vids.forEach((v) => v.pause()); if (!e.isIntersecting) cur = 0; }
+      }, steps).observe(pair);
     });
     // Every screenshot and clip enlarges, like the other case studies: a magnifying-glass cursor on hover,
     // then a click (or Enter / Space) opens it full screen. Esc, the close button or a click outside closes it.

@@ -30,8 +30,8 @@
 
   // Case studies in the order of the cards on the home page (Shelf Life, the fourth, isn't live yet).
   const projects = [
-    { path: "urban-design-system", href: "./urban-design-system.html" },
     { path: "playbooks", href: "./playbooks.html" },
+    { path: "urban-design-system", href: "./urban-design-system.html" },
     { path: "questionnaire", href: "./questionnaire.html" },
     // Off the home page: still reachable by its own link and links back to Onboarding, but no page links forward to it.
     { path: "respulse", href: "./respulse.html", draft: true },
