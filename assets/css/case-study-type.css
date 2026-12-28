@@ -2264,3 +2264,6 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   .framer-Jaj3L .cs-insight { margin: 12px 0 28px; padding: 24px 20px 28px; }
   .framer-Jaj3L .cs-insight__text { font-size: 18px; }
 }
+/* UDS decision 01: a little more air between the token tree and the insight under it */
+.framer-Jaj3L .cs-tree + .cs-insight { margin-top: 32px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-tree + .cs-insight { margin-top: 28px; } }

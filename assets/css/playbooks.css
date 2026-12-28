@@ -95,6 +95,9 @@
 .pb-zoomview { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(12, 12, 12, .93); }
 .pb-zoomview[open] { animation: pb-zoom-in .18s ease-out; }
 .pb-zoomview::backdrop { background: transparent; }
+/* Open: lock the page behind, and keep swipes inside the view from scrolling it */
+html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
+.pb-zoomview { overscroll-behavior: contain; touch-action: none; }
 @keyframes pb-zoom-in { from { opacity: 0; } to { opacity: 1; } }
 .pb-zoomview__stage { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; padding: 64px 24px 24px; cursor: zoom-out; }
 .pb-zoomview__stage > * { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; cursor: default; }

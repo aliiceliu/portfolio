@@ -17,12 +17,12 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/playbooks.css?v=36">
+  <link rel="stylesheet" href="./assets/css/playbooks.css?v=37">
   <link rel="stylesheet" href="./assets/css/password-screen.css?v=5">
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
   <script src="./assets/js/site-modern.js?v=6"></script>
-  <script defer src="./assets/js/site-navigation.js?v=52"></script>
+  <script defer src="./assets/js/site-navigation.js?v=53"></script>
   <script defer src="./assets/js/case-study-nav.js?v=33"></script>
   <script defer src="./assets/js/delight.js?v=7"></script>
   <script defer src="./assets/js/mascot.js?v=15"></script>
@@ -222,16 +222,16 @@
           <div class="pb-still"><video src="./assets/media/pb-dec-preview-v1.mp4?v=1" poster="./assets/media/pb-dec-preview-v1-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="First version: Preview impact with a warning, four stat cards (26 automations in stage, 24 active, 2 paused, 1 same-day) and a long list of every automation, scrolling."></video></div>
         </figure>
       </div>
+      <div class="pb-hmw pb-insight">
+        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
+        <p class="pb-insight__text">A preview should answer &ldquo;what do I do?&rdquo;, not &ldquo;what's going on?&rdquo;</p>
+      </div>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">02</span>Conflicts only</p>
         <p class="pb-opt__body">Names <strong>the conflict</strong>, but property managers still have to <strong>go back to the page</strong> to work out <strong>what to change</strong>.</p>
         <figure class="pb-fig">
           <div class="pb-still pb-still--modal"><img src="./assets/media/pb-dec-preview-conflicts.png?v=1" width="896" height="485" loading="lazy" alt="Exploration: Preview impact lists one conflict with existing triggers, Send application link, which fires the same day, so a lead gets both."></div>
         </figure>
-      </div>
-      <div class="pb-hmw pb-insight">
-        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
-        <p class="pb-insight__text">A preview should answer &ldquo;what do I do?&rdquo;, not &ldquo;what's going on?&rdquo;</p>
       </div>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">03</span>A clear conflict, with a suggested fix</p>
@@ -250,7 +250,7 @@
         <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
         <p class="pb-insight__text">Silence reads as failure.</p>
       </div>
-      <p class="pb-body">To build trust subtly, I did two things:</p>
+      <p class="pb-body">To build trust in creating an automation, I did two things:</p>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">01</span>A stepper instead of plain tabs</p>
         <p class="pb-opt__body">Tabs showed the steps, but not progress. The stepper checks off each step as it's done.</p>
@@ -335,6 +335,8 @@
     box.innerHTML = '<button type="button" class="pb-zoomview__close" aria-label="Close"></button><div class="pb-zoomview__stage"></div>';
     document.body.append(box);
     const stage = box.querySelector(".pb-zoomview__stage");
+    // While it's open, the page behind stays put (phones otherwise keep scrolling it under the dialog)
+    const lockScroll = (on) => { document.documentElement.classList.toggle("pb-noscroll", on); };
     let from = null;
     const open = (frame) => {
       const media = frame.querySelector("img, video");
@@ -347,10 +349,10 @@
         big.setAttribute("aria-label", media.getAttribute("aria-label") || "");
       }
       stage.replaceChildren(big);
-      from = frame; box.showModal();
+      from = frame; box.showModal(); lockScroll(true);
       if (big.play) big.play().catch(() => {});
     };
-    box.addEventListener("close", () => { stage.replaceChildren(); if (from) from.focus({ preventScroll: true }); });
+    box.addEventListener("close", () => { lockScroll(false); stage.replaceChildren(); if (from) from.focus({ preventScroll: true }); });
     box.querySelector(".pb-zoomview__close").addEventListener("click", () => box.close());
     box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) box.close(); });
     document.querySelectorAll(".pb-fig :is(.pb-shot, .pb-still, .pb-panel:not(.pb-j), .pb-bare)").forEach((frame) => {
@@ -386,7 +388,7 @@
       big.classList.add("pb-ba--zoom"); big.removeAttribute("tabindex"); big.removeAttribute("role"); big.removeAttribute("aria-label"); big.classList.remove("pb-zoomable", "is-near");
       big.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
       stage.replaceChildren(big); initBA(big, false);
-      from = ba; box.showModal();
+      from = ba; box.showModal(); lockScroll(true);
     };
     document.querySelectorAll("[data-pb-ba]").forEach((ba) => {
       ba.classList.add("pb-zoomable"); ba.tabIndex = 0; ba.setAttribute("role", "button");
