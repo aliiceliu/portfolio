@@ -163,7 +163,7 @@ body:has(> .site-dock) .site-footer__inner { padding-bottom: calc(104px + env(sa
 /* The page color is one full-width layer (.site-page-cap) from the top of the page to the bottom
    of the last block shown above the footer (--cap-h, set by site-navigation.js). It sits between
    the footer and the page's own blocks, so a page that clips its own edges can't cut it off. */
-body > .site-page-block { position: relative; z-index: 2; }
+body > .site-page-block:not(.site-dock, .theme-toggle-floating) { position: relative; z-index: 2; }
 .site-page-cap {
   position: absolute;
   /* Only the last three screens of the page: the footer can't show through anywhere above that

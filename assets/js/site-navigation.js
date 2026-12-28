@@ -141,6 +141,7 @@
     const height = `${Math.ceil(last.getBoundingClientRect().bottom + window.scrollY)}px`;
     if (pageCap.style.getPropertyValue("--cap-h") !== height) pageCap.style.setProperty("--cap-h", height);
   }
+  const OVERLAYS = ".site-dock, .theme-toggle-floating, .mc-root:not(.static)";
   const capResizeObserver = new ResizeObserver(() => syncCapHeight());
   function syncPageBg() {
     const root = document.documentElement;
@@ -159,6 +160,10 @@
     for (const el of document.body.children) {
       if (el === siteFooter) break;
       if (el === pageCap) continue;
+      // Our own floating chrome is never part of the page. Checked by name, not by its computed
+      // position: if this runs before site-chrome.css applies, the dock still reads as static, and
+      // once labelled a block its position turns relative, so the label would keep itself in place.
+      if (el.matches(OVERLAYS)) { blocks.set(el, false); continue; }
       const style = getComputedStyle(el);
       const block = Boolean(siteFooter?.isConnected) && style.display !== "none" && !/fixed|absolute/.test(style.position)
         && el.tagName !== "SCRIPT" && el.tagName !== "DIALOG" && el.getBoundingClientRect().height > 0;
