@@ -56,7 +56,7 @@
     <h1 class="pb-title">Helping property managers confidently manage lead communications</h1>
     <dl class="pb-facts">
       <div><dt>Role</dt><dd>Sole product designer</dd></div>
-      <div><dt>Team</dt><dd>2 implementation specialists · Engineering</dd></div>
+      <div><dt>Team</dt><dd>2 admins · Engineering</dd></div>
       <div><dt>Tools</dt><dd>Figma · Cursor</dd></div>
     </dl>
     <div class="pb-overview">
@@ -69,8 +69,9 @@
   <!-- ============ The problem ============ -->
   <section id="pb-problem" class="pb-sec" aria-labelledby="pb-problem-title">
     <p class="pb-label">Challenge</p>
-    <h2 class="pb-title" id="pb-problem-title">Powerful automation, difficult to use</h2>
-    <p class="pb-body">The old interface was <strong>cluttered and overwhelming</strong>. It exposed everything at once, leaving property managers without guidance, a clear flow or confidence in what their leads would receive.</p>
+    <h2 class="pb-title" id="pb-problem-title">Property managers couldn't tell what their leads would receive</h2>
+    <p class="pb-body">Automations had names like TRI-T1732-48557097, and many rows looked almost the same as each other.</p>
+    <p class="pb-body">In one <strong>long, flat list</strong>, they got hard to tell apart at scale. Property managers struggled to see at a glance <strong>which automations they had</strong>, or what their leads would actually get.</p>
 
     <figure class="pb-fig">
       <div class="pb-shot">
@@ -119,12 +120,12 @@
   <!-- ============ Solution ============ -->
   <section id="pb-redesign" class="pb-sec" aria-labelledby="pb-redesign-title">
     <p class="pb-label">Solution</p>
-    <h2 class="pb-title" id="pb-redesign-title">Creating confidence through visibility and trust signals</h2>
+    <h2 class="pb-title" id="pb-redesign-title">Property managers can see what will happen before it happens</h2>
 
     <div class="pb-part">
       <p class="pb-label">Solution 01</p>
       <h3 class="pb-sub">See the whole system, stage by stage</h3>
-      <p class="pb-body">Automations follow the natural leasing cycle, from application to before and after a tour. Property managers can <strong>understand the whole system at a glance</strong>.</p>
+      <p class="pb-body">Automations are grouped into the stages a lead moves through, so property managers see what they've set up <strong>the way they actually work</strong>.</p>
       <figure class="pb-fig">
         <div class="pb-shot">
           <video src="./assets/media/pb-stages.mp4?v=6" poster="./assets/media/pb-stages-poster.jpg?v=6" width="1600" height="712" muted loop playsinline preload="none" data-pb-auto aria-label="Scrolling the lead automation interface: Application, Pre-tour and Post-tour stages, each with its automations in run order."></video>
@@ -163,53 +164,51 @@
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 01</p>
       <h3 class="pb-sub">How should property managers find an automation?</h3>
-      <p class="pb-body">I assumed that simplifying each row would make the whole table easier to read. At scale, though, it looked just like before: one long list with <strong>minimal visual hierarchy</strong>.</p>
-      <p class="pb-body">So I grouped automations by <strong>the stage a lead is in</strong>. Property managers see <strong>the shape of the whole system</strong> at a glance, and open a stage when they <strong>need more detail</strong>.</p>
-      <figure class="pb-fig">
-        <div class="pb-ba pb-ba--bare" data-pb-ba>
-          <div class="pb-ba__panel"><img src="./assets/media/pb-dec-list-final.png?v=2" width="1632" height="675" loading="lazy" alt="Final: an Application card with its own count of active and paused automations, showing the first eight and a Show 18 more link."></div>
-          <div class="pb-ba__panel pb-ba__before"><img src="./assets/media/pb-dec-list-v1.png?v=2" width="1632" height="675" loading="lazy" alt="First version: one flat list of 26 automations with a Stage column, every row repeating Application."></div>
-          <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
-          <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
-          <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
-          <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final design. Use the arrow keys to move the divider.">
-        </div>
-      </figure>
-      <details class="pb-callout pb-fold">
-        <summary class="pb-callout__title">A known ceiling changed the goal</summary>
-        <p class="pb-callout__body">Interviews showed that even larger clients had only <strong>50–70 automations</strong>, letting me shift focus away from accommodating <strong>longer tables and endless growth</strong>.</p>
-      </details>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">01</span>Simplified rows, one flat list</p>
+        <p class="pb-opt__body">Easier to read row by row, but still hard to make sense of at scale.</p>
+        <figure class="pb-fig">
+          <div class="pb-still pb-still--wide"><img src="./assets/media/pb-dec-list-v1.png?v=2" width="1632" height="675" loading="lazy" alt="First version: one flat list of 26 automations with a Stage column, every row repeating Application."></div>
+        </figure>
+      </div>
+      <p class="pb-body">I interviewed an admin to learn how many automations clients typically manage. Even larger clients had only <strong>50–70 automations</strong>, so I could <strong>design for that size instead of endless growth</strong>.</p>
+      <div class="pb-hmw pb-insight">
+        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
+        <p class="pb-insight__text">Cleaner rows didn't make a long list readable. Structure did.</p>
+      </div>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">02</span>Grouped by stage</p>
+        <p class="pb-opt__body">Automations are organized around <strong>the natural flow of leasing</strong>, making it easier to see <strong>where leads are in the process</strong> and find the right communication.</p>
+        <figure class="pb-fig">
+          <div class="pb-still pb-still--wide"><img src="./assets/media/pb-dec-list-final.png?v=2" width="1632" height="675" loading="lazy" alt="Final: an Application card with its own count of active and paused automations, showing the first eight and a Show 18 more link."></div>
+        </figure>
+      </div>
     </div>
 
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 02</p>
       <h3 class="pb-sub">How much should property managers see at once?</h3>
-      <p class="pb-body">Creating an automation means answering <strong>a lot of questions</strong>: what starts it, who it's for and what it sends. The old form asked them <strong>all at once</strong>.</p>
-      <p class="pb-body">I started with <strong>conditional fields</strong>, which only appear when they apply. The form got shorter, but property managers <strong>still struggled</strong>.</p>
-      <blockquote class="pb-quote"><p>&ldquo;My eyes are going kinda crazy all over the page.&rdquo;</p><cite>Property manager</cite></blockquote>
-      <p class="pb-body">To help them <strong>stay focused</strong>, I only show the <strong>required fields on load</strong>. Optional details stay one click away.</p>
-      <div class="pb-steps">
-        <p class="pb-steps__label">Description step</p>
+      <p class="pb-body">Creating an automation means answering <strong>a lot of questions</strong>: what starts it, who it's for and what it sends. I had to show enough that property managers didn't miss anything, <strong>without overwhelming them</strong>.</p>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">01</span>Required and optional fields on load</p>
+        <p class="pb-opt__body">The form was shorter, but property managers still felt overwhelmed.</p>
         <figure class="pb-fig">
-          <div class="pb-ba pb-ba--form" data-pb-ba>
-            <div class="pb-ba__panel"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-after.png?v=2" width="645" height="792" loading="lazy" alt="Final, Description step: only name, stage and parent playbook, with description, tags and timing folded into Optional details."><span class="pb-mk__mark" style="--x:5.4%;--y:75.5%;--w:91.2%;--h:9.1%" aria-hidden="true"></span></span></div>
-            <div class="pb-ba__panel pb-ba__before"><span class="pb-mk"><img src="./assets/media/pb-dec-desc-before.png?v=2" width="645" height="792" loading="lazy" alt="First version, Description step: name, stage, parent playbook, plus an open Description box and Tags, all on screen at once."><span class="pb-mk__mark" style="--x:5.4%;--y:76.4%;--w:89.3%;--h:15.2%" aria-hidden="true"></span></span></div>
-            <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
-            <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
-            <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
-            <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final Description step. Use the arrow keys to move the divider.">
-          </div>
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-before.png?v=2" width="641" height="792" loading="lazy" alt="First version, Condition step: an additional condition already open, with a long list of agent names to check."><span class="pb-mk__mark" style="--x:3.8%;--y:56.2%;--w:89.9%;--h:35%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">Condition step</figcaption>
         </figure>
-        <p class="pb-steps__label">Condition step</p>
+      </div>
+      <blockquote class="pb-quote"><p>&ldquo;My eyes are going kinda crazy all over the page.&rdquo;</p><cite>Property manager</cite></blockquote>
+      <div class="pb-hmw pb-insight">
+        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
+        <p class="pb-insight__text">Shorter wasn't the same as simpler.</p>
+        <p class="pb-insight__body">Hiding fields that don't apply still left too many on screen. Fields had to earn their place.</p>
+      </div>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">02</span>Only required fields shown</p>
+        <p class="pb-opt__body">Property managers finish the essentials first, then add detail when they need it.</p>
         <figure class="pb-fig">
-          <div class="pb-ba pb-ba--form" data-pb-ba>
-            <div class="pb-ba__panel"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-after.png?v=2" width="641" height="792" loading="lazy" alt="Final, Condition step: no additional conditions until the property manager adds one with Add condition."><span class="pb-mk__mark" style="--x:3.7%;--y:55.3%;--w:91.7%;--h:11.65%" aria-hidden="true"></span></span></div>
-            <div class="pb-ba__panel pb-ba__before"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-before.png?v=2" width="641" height="792" loading="lazy" alt="First version, Condition step: an additional condition already open, with a long list of agent names to check."><span class="pb-mk__mark" style="--x:3.8%;--y:56.2%;--w:89.9%;--h:35%" aria-hidden="true"></span></span></div>
-            <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
-            <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
-            <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
-            <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the first version and the final Condition step. Use the arrow keys to move the divider.">
-          </div>
+          <div class="pb-still"><span class="pb-mk"><img src="./assets/media/pb-dec-cond-after.png?v=2" width="641" height="792" loading="lazy" alt="Final, Condition step: no additional conditions until the property manager adds one with Add condition."><span class="pb-mk__mark" style="--x:3.7%;--y:55.3%;--w:91.7%;--h:11.65%" aria-hidden="true"></span></span></div>
+          <figcaption class="pb-caption">Condition step</figcaption>
         </figure>
       </div>
     </div>
@@ -218,44 +217,68 @@
       <p class="pb-label">Decision 03</p>
       <h3 class="pb-sub">What should the preview tell property managers?</h3>
       <p class="pb-body">Before saving an automation, a property manager's questions are simple. What else runs at this stage, and will this clash with it?</p>
-      <p class="pb-body">I tried <strong>showing everything</strong> first, so property managers could judge the impact themselves.</p>
-      <figure class="pb-fig">
-        <div class="pb-still"><video src="./assets/media/pb-dec-preview-v1.mp4?v=1" poster="./assets/media/pb-dec-preview-v1-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="First version: Preview impact with a warning, four stat cards (26 automations in stage, 24 active, 2 paused, 1 same-day) and a long list of every automation, scrolling."></video></div>
-        <figcaption class="pb-caption">First version: stats for the whole stage</figcaption>
-      </figure>
-      <p class="pb-body">But a wall of numbers didn't answer the question: <strong>what do I need to do?</strong> So I narrowed the preview to <strong>only the issue and a fix</strong> they can act on.</p>
-      <figure class="pb-fig">
-        <div class="pb-still"><img src="./assets/media/pb-dec-preview-final.jpg" width="760" height="800" loading="lazy" alt="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26, or keeping it as is."></div>
-        <figcaption class="pb-caption">Final</figcaption>
-      </figure>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">01</span>Stats for the whole stage</p>
+        <p class="pb-opt__body">Shows everything, but property managers have to find the issue themselves.</p>
+        <figure class="pb-fig">
+          <div class="pb-still"><video src="./assets/media/pb-dec-preview-v1.mp4?v=1" poster="./assets/media/pb-dec-preview-v1-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="First version: Preview impact with a warning, four stat cards (26 automations in stage, 24 active, 2 paused, 1 same-day) and a long list of every automation, scrolling."></video></div>
+        </figure>
+      </div>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">02</span>Conflicts only</p>
+        <p class="pb-opt__body">Names <strong>the conflict</strong>, but property managers still have to <strong>go back to the page</strong> to work out <strong>what to change</strong>.</p>
+        <figure class="pb-fig">
+          <div class="pb-still pb-still--modal"><img src="./assets/media/pb-dec-preview-conflicts.png?v=1" width="896" height="485" loading="lazy" alt="Exploration: Preview impact lists one conflict with existing triggers, Send application link, which fires the same day, so a lead gets both."></div>
+        </figure>
+      </div>
+      <div class="pb-hmw pb-insight">
+        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
+        <p class="pb-insight__text">A preview should answer &ldquo;what do I do?&rdquo;, not &ldquo;what's going on?&rdquo;</p>
+      </div>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">03</span>A clear conflict, with a suggested fix</p>
+        <p class="pb-opt__body">Property managers get a clear next step without leaving the preview or switching context.</p>
+        <figure class="pb-fig">
+          <div class="pb-still"><img src="./assets/media/pb-dec-preview-final.jpg" width="760" height="800" loading="lazy" alt="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26, or keeping it as is."></div>
+        </figure>
+      </div>
     </div>
 
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 04</p>
-      <h3 class="pb-sub">How should the interface confirm progress?</h3>
-      <p class="pb-body">I saw a chance to make small moments feel more reassuring, by <strong>confirming progress</strong> along the way.</p>
-      <p class="pb-body"><strong>While filling in the form</strong>, a stepper shows property managers <strong>how far along they are</strong>, and which steps are done.</p>
-      <figure class="pb-fig">
-        <div class="pb-ba pb-ba--strip" data-pb-ba>
-          <div class="pb-ba__panel"><img src="./assets/media/pb-dec-stepper.png" width="636" height="186" loading="lazy" alt="Final: a numbered stepper, Description, Condition and Action, with completed steps checked."></div>
-          <div class="pb-ba__panel pb-ba__before"><img src="./assets/media/pb-dec-tabs.png" width="636" height="186" loading="lazy" alt="First version: plain tabs for Description, Condition and Action."></div>
-          <span class="pb-ba__tag pb-ba__tag--before" aria-hidden="true">First version</span>
-          <span class="pb-ba__tag pb-ba__tag--after" aria-hidden="true">Final</span>
-          <div class="pb-ba__handle" aria-hidden="true"><span class="pb-ba__knob"></span></div>
-          <input class="pb-ba__range" type="range" min="0" max="100" value="50" aria-label="Compare tabs and the stepper. Use the arrow keys to move the divider.">
-        </div>
-      </figure>
-      <p class="pb-body"><strong>After saving</strong>, a loading state and a confirmation show <strong>the change going through</strong>. Before, the form simply closed, leaving property managers unsure whether it had saved.</p>
-      <figure class="pb-fig">
-        <div class="pb-still"><video src="./assets/media/pb-dec-save.mp4?v=1" poster="./assets/media/pb-dec-save-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="Save changes shows Moving with a spinner, then the confirmation Moved to Day 26 with a Done button."></video></div>
-      </figure>
+      <h3 class="pb-sub">How can small moments build trust?</h3>
+      <p class="pb-body">Before, there were <strong>few trust signals</strong> when property managers finished an action.</p>
+      <div class="pb-hmw pb-insight">
+        <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
+        <p class="pb-insight__text">Silence reads as failure.</p>
+      </div>
+      <p class="pb-body">To build trust subtly, I did two things:</p>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">01</span>A stepper instead of plain tabs</p>
+        <p class="pb-opt__body">Tabs showed the steps, but not progress. The stepper checks off each step as it's done.</p>
+        <figure class="pb-fig">
+          <div class="pb-still pb-still--strip"><img src="./assets/media/pb-dec-tabs.png" width="636" height="186" loading="lazy" alt="Before: plain tabs for Description, Condition and Action."></div>
+          <figcaption class="pb-caption">Before: plain tabs</figcaption>
+        </figure>
+        <figure class="pb-fig">
+          <div class="pb-still pb-still--strip"><img src="./assets/media/pb-dec-stepper.png" width="636" height="186" loading="lazy" alt="Final: a numbered stepper, Description, Condition and Action, with completed steps checked."></div>
+          <figcaption class="pb-caption">Stepper</figcaption>
+        </figure>
+      </div>
+      <div class="pb-opt">
+        <p class="pb-opt__title"><span class="pb-opt__num">02</span>A loading state and a confirmation</p>
+        <p class="pb-opt__body">Instead of closing silently, the form shows the change going through, then confirms it.</p>
+        <figure class="pb-fig">
+          <div class="pb-still"><video src="./assets/media/pb-dec-save.mp4?v=1" poster="./assets/media/pb-dec-save-poster.jpg?v=1" width="760" height="800" muted loop playsinline preload="none" data-pb-auto aria-label="Save changes shows Moving with a spinner, then the confirmation Moved to Day 26 with a Done button."></video></div>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ============ Outcome ============ -->
   <section id="pb-outcome" class="pb-sec" aria-labelledby="pb-outcome-title">
     <p class="pb-label">Outcome</p>
-    <h2 class="pb-title" id="pb-outcome-title">Property managers move with more confidence.</h2>
+    <h2 class="pb-title" id="pb-outcome-title">Property managers set up automations without leaning on admin</h2>
     <div class="pb-stats">
       <div class="pb-stat"><strong>30%</strong><span>Fewer training requests</span><small>Over 6 months</small></div>
     </div>

@@ -302,6 +302,32 @@
 .pb-fold > summary:focus-visible { outline: 2px solid var(--pb-link); outline-offset: 4px; border-radius: 4px; }
 .pb-callout__body strong { font-weight: 500; color: var(--pb-ink); }
 .pb-callout + .pb-body { margin-top: 32px; }
+/* Decisions: stacked, numbered explorations, with the insight at the turn of the story */
+.pb-opt { margin-top: 40px; }
+.pb-opt__title { font: 500 16px/1.5 var(--pb-sans); color: var(--pb-ink); }
+.pb-opt__num { margin-right: 10px; color: var(--pb-ink-2); font-variant-numeric: tabular-nums; }
+.pb-opt__body { margin-top: 4px; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-opt > .pb-fig, .pb-opt > .pb-pair { margin-top: 16px; }
+.pb-opt > .pb-fig + .pb-fig { margin-top: 24px; }
+.pb-opt .pb-pair .pb-fig { margin-top: 0; }
+/* Insight: same box as the How might we (.pb-hmw supplies the box, label and headline type) */
+.pb-insight { margin-top: 48px; margin-bottom: 8px; padding: 32px 48px 36px; text-align: center; }
+.pb-hmw .pb-insight__icon { display: flex; justify-content: center; margin-bottom: 12px; color: var(--pb-ink-2); line-height: 0; }
+.pb-insight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pb-hmw .pb-insight__text { max-width: 30em; margin: 0 auto; }
+.pb-hmw .pb-insight__body { max-width: 36em; margin-left: auto; margin-right: auto; }
+.pb-hmw .pb-insight__body { margin-top: 10px; font: 400 16px/1.75 var(--pb-sans); letter-spacing: 0; color: var(--pb-ink-2); }
+.pb-opt + .pb-body, .pb-insight + .pb-body, .pb-quote + .pb-insight { margin-top: 40px; }
+.pb-still .pb-mk { width: min(100%, 420px); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); }
+.pb-still .pb-mk img { width: 100%; border-radius: 0; box-shadow: none; }
+.pb-still .pb-mk__mark { border-radius: 8px; }
+.pb-still--modal img { width: min(100%, 560px); }
+.pb-still--strip img { width: min(100%, 600px); }
+@media (max-width: 809.98px) {
+  .pb-opt { margin-top: 32px; }
+  .pb-opt__body, .pb-hmw .pb-insight__body { font-size: 15px; }
+  .pb-insight { margin-top: 40px; padding: 24px 20px 28px; }
+}
 
 /* ---------- Outcome ---------- */
 .pb-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
