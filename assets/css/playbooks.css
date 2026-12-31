@@ -60,7 +60,7 @@
   letter-spacing: -.01em;
   color: var(--pb-ink);
 }
-.pb-body { margin-top: 16px; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-body { margin-top: 16px; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
 .pb-body + .pb-body { margin-top: 16px; }
 .pb-fig + .pb-body { margin-top: 40px; }
 .pb-caption { margin-top: 12px; font: 400 13px/1.5 var(--pb-sans); color: var(--pb-ink-2); text-align: center; }
@@ -181,7 +181,7 @@ html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
 .pb-acc[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
 .pb-acc > summary:focus-visible { outline: 2px solid var(--pb-link); outline-offset: 4px; border-radius: 6px; }
 .pb-acc[open] > summary { padding-bottom: 8px; }
-.pb-acc__body { margin: 0 0 24px 136px; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-acc__body { margin: 0 0 24px 136px; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
 
 /* ---------- How might we ---------- */
 /* Right under the section label when there's no title */
@@ -211,11 +211,11 @@ html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
 .pb-story { margin-top: 24px; border-top: 1px solid var(--pb-line); }
 .pb-story li { display: grid; grid-template-columns: 136px minmax(0, 1fr); align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--pb-line); }
 .pb-story b { font: 500 11px/1.5 var(--pb-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--pb-ink-2); }
-.pb-story p { font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-story p { font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
 
 /* Numbered list inside a decision */
 .pb-list { margin-top: 16px; }
-.pb-list li { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; padding: 4px 0; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-list li { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; padding: 4px 0; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
 .pb-list b { font: 500 13px/1 var(--pb-sans); letter-spacing: .06em; color: var(--pb-link); }
 
 /* ---------- Before / after slider (same look as UDS) ---------- */
@@ -295,7 +295,7 @@ html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
 /* ---------- Callout (soft grey, green bar) ---------- */
 .pb-callout { margin-top: 32px; padding: 16px 24px; border-radius: 0 12px 12px 0; background: var(--pb-soft); box-shadow: inset 3px 0 0 var(--pb-link); }
 .pb-callout__title { font: 500 16px/1.5 var(--pb-sans); color: var(--pb-ink); }
-.pb-callout__body { margin-top: 8px; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-3); }
+.pb-callout__body { margin-top: 8px; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-3); }
 /* Collapsible callout: the title is the toggle, the chevron turns when open */
 .pb-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
 .pb-fold > summary::-webkit-details-marker { display: none; }
@@ -309,7 +309,7 @@ html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
 .pb-opt { margin-top: 40px; }
 .pb-opt__title { font: 500 16px/1.5 var(--pb-sans); color: var(--pb-ink); }
 .pb-opt__num { margin-right: 10px; color: var(--pb-ink-2); font-variant-numeric: tabular-nums; }
-.pb-opt__body { margin-top: 4px; font: 400 16px/1.75 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-opt__body { margin-top: 4px; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
 .pb-opt > .pb-fig, .pb-opt > .pb-pair { margin-top: 16px; }
 .pb-opt > .pb-fig + .pb-fig { margin-top: 24px; }
 .pb-opt .pb-pair .pb-fig { margin-top: 0; }
@@ -319,7 +319,7 @@ html.pb-noscroll, html.pb-noscroll body { overflow: hidden; }
 .pb-insight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .pb-hmw .pb-insight__text { max-width: 30em; margin: 0 auto; }
 .pb-hmw .pb-insight__body { max-width: 36em; margin-left: auto; margin-right: auto; }
-.pb-hmw .pb-insight__body { margin-top: 10px; font: 400 16px/1.75 var(--pb-sans); letter-spacing: 0; color: var(--pb-ink-2); }
+.pb-hmw .pb-insight__body { margin-top: 10px; font: 400 16px/1.6 var(--pb-sans); letter-spacing: 0; color: var(--pb-ink-2); }
 .pb-opt + .pb-body, .pb-insight + .pb-body, .pb-quote + .pb-insight { margin-top: 40px; }
 .pb-still .pb-mk { width: min(100%, 420px); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px rgba(0, 0, 0, .08); }
 .pb-still .pb-mk img { width: 100%; border-radius: 0; box-shadow: none; }
@@ -493,3 +493,58 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .case-study-loc
 .pb-zoomview__stage > .pb-ba--form.pb-ba--zoom { width: min(100%, calc((100vh - 96px) * .74)); }
 .pb-ba--form.pb-ba--zoom .pb-mk { width: 100%; }
 @media (max-width: 809.98px) { .pb-ba--form .pb-ba__panel { padding: 40px 12px 16px; } }
+
+/* ---------- Section headlines: large and calm, so the eye jumps headline to headline ---------- */
+.pb-sec > .pb-title { margin-top: 8px; font: 400 30px/1.25 var(--pb-sans); letter-spacing: -.02em; }
+.pb-sub { margin-top: 8px; font-size: 22px; }
+.pb-sub + .pb-body { margin-top: 10px; }
+#pb-redesign .pb-part > .pb-label + .pb-sub { margin-top: 4px; }
+#pb-redesign .pb-part > .pb-sub + .pb-body { margin-top: 8px; }
+
+/* ---------- Explorations as pros and cons ---------- */
+.pb-pc { margin-top: 8px; display: grid; gap: 6px; }
+.pb-pc li { position: relative; padding-left: 22px; font: 400 16px/1.6 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-pc li::before { content: "+"; position: absolute; left: 0; top: 0; width: 12px; font-weight: 500; color: var(--pb-ink); text-align: center; }
+.pb-pc .pb-pc__con::before { content: "\2212"; }
+.pb-pc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pb-head > .pb-title { margin-top: 8px; font: 500 40px/1.2 var(--pb-sans); letter-spacing: -.02em; }
+@media (max-width: 809.98px) {
+  .pb-head > .pb-title { font-size: 32px; }
+  .pb { padding-left: 16px; padding-right: 16px; }
+  .pb-sec > .pb-title { font-size: 25px; line-height: 1.25; }
+  .pb-body, .pb-opt__body, .pb-acc__body, .pb-story p, .pb-list li, .pb-learn p, .pb-callout__body, .pb-hmw .pb-insight__body, .pb-pc li { line-height: 1.5; }
+  .pb-sub { font-size: 19px; }
+  .pb-pc li { font-size: 15px; }
+}
+
+/* ---------- Solutions: text above the clip on desktop; on phones the clip leads and the text reads as its caption ---------- */
+.pb-feat { border-top: 0; padding-top: 0; margin-top: 72px; }
+.pb-sec > .pb-title + .pb-feat { margin-top: 40px; }
+.pb-dec > .pb-sub + .pb-opt { margin-top: 16px; }
+/* Pros and cons line up with the option name, not its number */
+.pb-opt__num { display: inline-block; width: 20px; margin-right: 10px; }
+.pb-opt > .pb-pc { padding-left: 30px; }
+.pb-feat > .pb-sub { margin-top: 0; }
+.pb-feat > .pb-body + .pb-fig { margin-top: 16px; }
+@media (max-width: 809.98px) {
+  .pb-feat { display: flex; flex-direction: column; margin-top: 56px; }
+  .pb-sec > .pb-title + .pb-feat { margin-top: 32px; }
+  .pb-feat > .pb-fig, .pb-feat > .pb-body + .pb-fig { order: -1; margin-top: 0; margin-bottom: 16px; }
+}
+
+/* Phones: facts as label / value rows split by hairlines */
+@media (max-width: 809.98px) {
+  .pb-facts { display: block; margin-top: 24px; }
+  .pb-facts > div { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--pb-line); }
+  .pb-facts > div:last-child { border-bottom: 1px solid var(--pb-line); }
+  .pb-facts dt { font: 400 14px/1.5 var(--pb-sans); letter-spacing: 0; text-transform: none; }
+  .pb-facts dd { margin: 0; font: 400 15px/1.5 var(--pb-sans); }
+}
+
+/* How might we: 48px between the box and each divider, like the other case studies (32px on phones) */
+#pb-challenge { padding-top: 48px; }
+#pb-challenge + .pb-sec { margin-top: 48px; }
+@media (max-width: 809.98px) {
+  #pb-challenge { padding-top: 32px; }
+  #pb-challenge + .pb-sec { margin-top: 32px; }
+}

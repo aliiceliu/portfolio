@@ -2253,17 +2253,158 @@ html.cs-modern .framer-Jaj3L .cs-comp__pp { font-weight: 500; }
   .framer-mu8mU .cs-ba--q .cs-ep__edit { top: 14px; right: 12px; margin-top: 0; width: 16px; height: 16px; }
 }
 /* UDS decisions: insight box at the turn of each decision (same box as the How might we, centred, lightbulb on top) */
-.framer-Jaj3L .cs-insight { box-sizing: border-box; width: 100%; margin: 16px 0 32px; padding: 32px 48px 36px; border-radius: 12px; background: var(--cs-surface-soft); text-align: center; }
-:root:not([data-theme="dark"]) .framer-Jaj3L .cs-insight { background: #efefed; }
-.framer-Jaj3L .cs-insight::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 12px; background: var(--cs-ink-2);
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-insight { box-sizing: border-box; width: 100%; margin: 16px 0 32px; padding: 32px 48px 36px; border-radius: 12px; background: var(--cs-surface-soft); text-align: center; }
+:root:not([data-theme="dark"]) :is(.framer-Jaj3L, .framer-mu8mU) .cs-insight { background: #efefed; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-insight::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 12px; background: var(--cs-ink-2);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E") center / contain no-repeat; }
-.framer-Jaj3L .cs-insight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.framer-Jaj3L .cs-insight__text { max-width: 30em; margin: 0 auto; font: 500 22px/1.55 var(--cs-sans); letter-spacing: -0.005em; color: var(--cs-ink); }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-insight__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:is(.framer-Jaj3L, .framer-mu8mU) .cs-insight__text { max-width: 30em; margin: 0 auto; font: 500 22px/1.55 var(--cs-sans); letter-spacing: -0.005em; color: var(--cs-ink); }
 @media (max-width: 809.98px) {
-  .framer-Jaj3L .cs-insight { margin: 12px 0 28px; padding: 24px 20px 28px; }
-  .framer-Jaj3L .cs-insight__text { font-size: 18px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-insight { margin: 12px 0 28px; padding: 24px 20px 28px; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-insight__text { font-size: 18px; }
 }
 /* UDS decision 01: a little more air between the token tree and the insight under it */
 .framer-Jaj3L .cs-tree + .cs-insight { margin-top: 32px; }
 @media (max-width: 809.98px) { .framer-Jaj3L .cs-tree + .cs-insight { margin-top: 28px; } }
+
+/* ---------------------------------------------------------------------------------------------
+   UDS type pass (matches Playbooks): large, calm section headlines, a bigger page title, slightly
+   larger subheadings and a tighter body line height. Scoped to UDS so Questionnaire is unchanged.
+   The doubled class beats case-study-modern.css, which loads after this file.
+   --------------------------------------------------------------------------------------------- */
+.framer-Jaj3L { --cs-body-line-height: 1.6em; }
+html.cs-modern .framer-Jaj3L.framer-Jaj3L [data-cs-role="title"] {
+  --framer-font-size: 30px !important;
+  --framer-font-weight: 400 !important;
+  --framer-letter-spacing: -0.02em !important;
+  --framer-line-height: 1.25em !important;
+}
+html.cs-modern .framer-Jaj3L.framer-Jaj3L .framer-dzjwgj [data-cs-role="title"] {
+  --framer-font-size: 40px !important;
+  --framer-font-weight: 500 !important;
+  --framer-line-height: 1.2em !important;
+}
+html.cs-modern .framer-Jaj3L .cs-next__title { font: 400 30px/1.25 var(--cs-sans); letter-spacing: -0.02em; }
+html.cs-modern .framer-Jaj3L.framer-Jaj3L [data-cs-role="body"] { --framer-line-height: 1.6em !important; }
+html.cs-modern .framer-Jaj3L .cs-next__body { line-height: 1.6; }
+.framer-Jaj3L .cs-aiy__head .cs-comp__title { font-size: 22px !important; }
+.framer-Jaj3L .cs-aiy__head { margin-bottom: 10px; }
+
+/* Solutions: no eyebrows or dividers; title, text, then the visual 16px below, as one group */
+.framer-Jaj3L #uds-walkthrough .cs-next__title + .cs-sol { margin-top: 24px !important; }
+.framer-Jaj3L #uds-walkthrough .cs-sol { border-top: 0; padding-top: 0 !important; }
+.framer-Jaj3L #uds-walkthrough .cs-sol + .cs-sol { margin-top: 72px; }
+.framer-Jaj3L #uds-walkthrough .cs-sol .cs-comp__label { display: none; }
+.framer-Jaj3L #uds-walkthrough .cs-sol .cs-flow__label { display: none; }  /* the title names the loop */
+.framer-Jaj3L #uds-walkthrough .cs-sol > .cs-aiy__head { margin-bottom: 8px; }
+.framer-Jaj3L #uds-walkthrough .cs-sol > .cs-aiy__body { margin-bottom: 0; }
+.framer-Jaj3L #uds-walkthrough .cs-sol > .cs-aiy__body + :is(.cs-wtv, .cs-flow, .cs-lofi) { margin-top: 16px !important; }
+
+@media (max-width: 809.98px) {
+  html.cs-modern .framer-Jaj3L.framer-Jaj3L [data-cs-role="title"] { --framer-font-size: 25px !important; }
+  html.cs-modern .framer-Jaj3L.framer-Jaj3L .framer-dzjwgj [data-cs-role="title"] { --framer-font-size: 32px !important; }
+  html.cs-modern .framer-Jaj3L .cs-next__title { font-size: 25px; }
+  .framer-Jaj3L { --cs-body-line-height: 1.5em; }
+  html.cs-modern .framer-Jaj3L.framer-Jaj3L [data-cs-role="body"] { --framer-line-height: 1.5em !important; }
+  html.cs-modern .framer-Jaj3L .cs-next__body { line-height: 1.5; }
+  .framer-Jaj3L .cs-aiy__head .cs-comp__title { font-size: 19px !important; }
+
+  /* Phones: the visual leads and the text reads as its caption */
+  .framer-Jaj3L #uds-walkthrough .cs-next__title + .cs-sol { margin-top: 16px !important; }
+  .framer-Jaj3L #uds-walkthrough .cs-sol + .cs-sol { margin-top: 56px; }
+  .framer-Jaj3L #uds-walkthrough .cs-sol > :is(.cs-wtv, .cs-flow, .cs-lofi),
+  .framer-Jaj3L #uds-walkthrough .cs-sol > .cs-aiy__body + :is(.cs-wtv, .cs-flow, .cs-lofi) { order: -1; margin-top: 0 !important; margin-bottom: 16px; }
+  .framer-Jaj3L #uds-walkthrough .cs-sol > .cs-note { margin-top: 16px !important; }
+}
+
+/* Phones: the feedback loops become a compact numbered timeline (no boxes, no arrows) so they stay short */
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-loop .cs-loop__steps { gap: 0; }
+  .framer-Jaj3L .cs-loop .cs-loop__step + .cs-loop__step::before { content: none; }
+  .framer-Jaj3L .cs-loop .cs-loop__box,
+  .framer-Jaj3L .cs-loop .cs-loop__step--key .cs-loop__box { position: relative; gap: 2px; padding: 8px 0 14px 36px; border: 0; border-radius: 0; background: none; }
+  .framer-Jaj3L .cs-loop .cs-loop__num {
+    position: absolute; left: 0; top: 6px; display: grid; place-items: center; box-sizing: border-box;
+    width: 24px; height: 24px; border: 1.5px solid var(--cs-ink-2); border-radius: 50%;
+    font-size: 10px; letter-spacing: 0; background: var(--cs-surface-soft);
+  }
+  .framer-Jaj3L .cs-loop .cs-loop__step--key .cs-loop__num { border-color: var(--cs-link); }
+  .framer-Jaj3L .cs-loop .cs-loop__step:not(:last-child)::after {
+    content: ""; position: absolute; left: 11.25px; top: 32px; bottom: -4px; width: 1.5px; background: var(--cs-line);
+  }
+  .framer-Jaj3L .cs-loop .cs-loop__title { font-size: 15px; }
+  .framer-Jaj3L .cs-loop .cs-loop__human { margin-top: 6px; }
+  .framer-Jaj3L .cs-loop .cs-loop__return { margin-top: 4px; text-align: left; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Questionnaire type pass (matches Playbooks and UDS). Doubled class beats case-study-modern.css.
+   --------------------------------------------------------------------------------------------- */
+.framer-mu8mU { --cs-body-line-height: 1.6em; }
+html.cs-modern .framer-mu8mU.framer-mu8mU [data-cs-role="title"] {
+  --framer-font-size: 30px !important;
+  --framer-font-weight: 400 !important;
+  --framer-letter-spacing: -0.02em !important;
+  --framer-line-height: 1.25em !important;
+}
+html.cs-modern .framer-mu8mU.framer-mu8mU .framer-7wsllw [data-cs-role="title"] {
+  --framer-font-size: 40px !important;
+  --framer-font-weight: 500 !important;
+  --framer-line-height: 1.2em !important;
+}
+html.cs-modern .framer-mu8mU.framer-mu8mU [data-cs-role="body"] { --framer-line-height: 1.6em !important; }
+html.cs-modern .framer-mu8mU .cs-next__body { line-height: 1.6; }
+.framer-mu8mU .cs-wt__title { font: 400 30px/1.25 var(--cs-sans); letter-spacing: -0.02em; }
+.framer-mu8mU .cs-it__title { font-size: 22px; }
+
+/* Solution: no eyebrows, captions or grey container; title, text, then the visual 16px below */
+.framer-mu8mU .cs-wt__label + .cs-wt__title { margin-top: 0; }
+.framer-mu8mU .cs-wt__title + .cs-wt__flows { margin-top: 40px; }
+.framer-mu8mU .cs-wt__flows { gap: 72px; }
+.framer-mu8mU .cs-wt__flow { display: flex; flex-direction: column; }
+.framer-mu8mU .cs-wt__name { font-size: 22px; line-height: 1.35; }
+.framer-mu8mU .cs-wt__text .cs-wt__body { margin-top: 8px; }
+.framer-mu8mU .cs-wt__media,
+.framer-mu8mU .cs-wt__media--sl { margin-top: 16px; padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* Decision 02 explorations as pros and cons, lined up with the option name */
+.framer-mu8mU .cs-step__num { display: inline-block; width: 20px; }
+.framer-mu8mU .cs-pc { margin: 8px 0 0; padding: 0 0 0 30px; list-style: none; display: grid; gap: 6px; }
+.framer-mu8mU .cs-pc li { position: relative; padding-left: 22px; font: 400 16px/1.6 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-mu8mU .cs-pc li::before { content: "+"; position: absolute; left: 0; top: 0; width: 12px; font-weight: 500; color: var(--cs-ink); text-align: center; }
+.framer-mu8mU .cs-pc .cs-pc__con::before { content: "\2212"; }
+.framer-mu8mU .cs-pc__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 809.98px) {
+  html.cs-modern .framer-mu8mU.framer-mu8mU [data-cs-role="title"] { --framer-font-size: 25px !important; }
+  html.cs-modern .framer-mu8mU.framer-mu8mU .framer-7wsllw [data-cs-role="title"] { --framer-font-size: 32px !important; }
+  .framer-mu8mU { --cs-body-line-height: 1.5em; }
+  html.cs-modern .framer-mu8mU.framer-mu8mU [data-cs-role="body"] { --framer-line-height: 1.5em !important; }
+  html.cs-modern .framer-mu8mU .cs-next__body { line-height: 1.5; }
+  .framer-mu8mU .cs-wt__title { font-size: 25px; }
+  .framer-mu8mU .cs-it__title, .framer-mu8mU .cs-wt__name { font-size: 19px; }
+  .framer-mu8mU .cs-wt__title + .cs-wt__flows { margin-top: 32px; }
+  .framer-mu8mU .cs-wt__flows { gap: 56px; }
+  /* Phones: the visual leads and the text reads as its caption */
+  .framer-mu8mU .cs-wt__flow > .cs-wt__media { order: -1; margin: 0 0 16px; padding: 0; }
+  .framer-mu8mU .cs-pc li { font-size: 15px; line-height: 1.5; }
+}
+
+/* Questionnaire: insight boxes sit inside a step; keep them clear of the title and the visual */
+.framer-mu8mU .cs-step .cs-insight { margin: 16px 0 0; }
+/* Feedback note: same box, no lightbulb, a small label instead; sits right above the step it led to */
+.framer-mu8mU .cs-insight--note::before { content: none; }
+.framer-mu8mU .cs-step > .cs-insight--note:first-child { margin: 0 0 40px; }
+.framer-mu8mU .cs-insight__label { margin: 0 0 8px; font: 500 11px/1.5 var(--cs-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cs-ink-2); }
+@media (max-width: 809.98px) { .framer-mu8mU .cs-step > .cs-insight--note:first-child { margin-bottom: 32px; } }
+.framer-mu8mU .cs-insight__body { max-width: 36em; margin: 10px auto 0; font: 400 16px/1.6 var(--cs-sans); color: var(--cs-ink-2); }
+
+/* Phones: facts as label / value rows split by hairlines (matches Playbooks) */
+@media (max-width: 809.98px) {
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts { display: block; width: 100%; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__item { display: grid; grid-template-columns: 96px 1fr; column-gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--cs-line); }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__item:last-child { border-bottom: 1px solid var(--cs-line); }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__label { margin: 0; font: 400 14px/1.5 var(--cs-sans); letter-spacing: 0; text-transform: none; }
+  :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__value { margin: 0; font: 400 15px/1.5 var(--cs-sans); }
+}
