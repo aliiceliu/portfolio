@@ -185,8 +185,8 @@ a.board:focus-visible .hp-live { opacity: 1; }
 .cover-desc > span { max-width: 34ch; }
 @media (hover: hover) and (pointer: fine) { .board:hover .cover-desc { opacity: 1; } }
 a.board:focus-visible .cover-desc { opacity: 1; }
-/* touch screens can't hover: the description shows under the caption instead */
-@media (hover: none), (pointer: coarse) { .cover-desc { display: none; } .hp-boards .desc { display: block; margin: 6px 0 0; } }
+/* touch screens can't hover: no description, just title and "Company · Status" */
+@media (hover: none), (pointer: coarse) { .cover-desc { display: none; } }
 @media (prefers-reduced-motion: reduce) { .cover-desc { transition: none; } }
 @media (max-width: 760px) {
   .hp-boards { columns: auto; display: flex; flex-direction: column; gap: 36px; }   /* one column keeps the case-study order */
