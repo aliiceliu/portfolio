@@ -2537,3 +2537,52 @@ html.cs-modern .framer-mu8mU .cs-next__body { line-height: 1.6; }
   .framer-Jaj3L .cs-ba__panel .cs-sk__page { gap: 6px; padding: 10px; }
   .framer-Jaj3L .cs-sk__mark { padding: 1px 4px; font-size: 9px; white-space: normal; }
 }
+
+/* Questionnaire challenge sketch: the same answers re-typed on every property's form */
+.framer-mu8mU .cs-rp { box-sizing: border-box; width: 100%; margin: 24px 0 0; padding: 24px 28px 28px; border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); font-family: var(--cs-sans); text-align: left; }
+.framer-mu8mU .cs-rp__title { margin: 0; font: 400 17px/1.4 var(--cs-sans); color: var(--cs-ink, #1a1a1a); }
+.framer-mu8mU .cs-rp__box { margin-top: 16px; padding: 28px 24px 30px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__box { background: var(--c-surface-2, #2a2926); }
+.framer-mu8mU .cs-rp__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.framer-mu8mU .cs-rp__card { padding: 14px 14px 10px; border: 1px solid var(--cs-line); border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); font: 400 12px/1.35 var(--cs-sans); color: #3a3a38; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__card { background: #33322f; border-color: rgba(255,255,255,.14); color: #e8e7e2; }
+.framer-mu8mU .cs-rp__head { margin: 0 0 10px; font-size: 13px; font-weight: 500; }
+.framer-mu8mU .cs-rp__row { display: grid; gap: 4px; padding: 6px 0; border-top: 1px solid var(--cs-line); }
+.framer-mu8mU .cs-rp__lab { color: #6b6b69; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__lab { color: #c9c8c2; }
+.framer-mu8mU .cs-rp__mark { justify-self: start; padding: 2px 6px; border-radius: 4px; background: #fde8e8; color: #b42318; font-weight: 500; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__mark { background: #4a1f1c; color: #ffb4ab; }
+.framer-mu8mU .cs-rp__bar { display: block; height: 8px; border-radius: 4px; background: #dcdcd8; }
+.framer-mu8mU .cs-rp__in { display: block; height: 18px; border: 1.5px solid #d0d0cc; border-radius: 4px; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__bar { background: #4a4945; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__in { border-color: #55544f; }
+.framer-mu8mU .cs-rp__more { margin: 16px 0 0; font: 400 13px/1.4 var(--cs-sans); color: #6b6b69; text-align: center; }
+:root[data-theme="dark"] .framer-mu8mU .cs-rp__more { color: #c9c8c2; }
+.framer-mu8mU .cs-rp__note { margin: 14px 0 0; font: 400 18px/1.4 var(--cs-sans); color: var(--cs-ink, #1a1a1a); text-align: center; }
+:root[data-theme="dark"] .framer-mu8mU :is(.cs-rp__title, .cs-rp__note) { color: #f1f0ec; }
+@media (max-width: 640px) {
+  .framer-mu8mU .cs-rp { padding: 16px 14px 20px; }
+  .framer-mu8mU .cs-rp__title { font-size: 15px; }
+  .framer-mu8mU .cs-rp__box { margin-top: 12px; padding: 18px 12px 22px; }
+  .framer-mu8mU .cs-rp__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .framer-mu8mU .cs-rp__card:nth-child(3) { display: none; }
+  .framer-mu8mU .cs-rp__card { padding: 10px 10px 6px; font-size: 11px; }
+  .framer-mu8mU .cs-rp__note { font-size: 15px; }
+}
+
+/* dark mode: the comparison panels had light greys hard-coded (#f3f3f1 / #e9e9e6), so they stayed light.
+   Dark equivalents keep the same two-tone before/after split; the product cards inside stay light, like screenshots */
+:root[data-theme="dark"] :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels,
+:root[data-theme="dark"] :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--panels .cs-ba__before { background: #262624; }
+:root[data-theme="dark"] :is(.framer-Jaj3L, .framer-mu8mU) .cs-ba--mid .cs-ba__panel--before { background: #1d1d1b; }
+/* the challenge sketch sits 16px under "In practice, it was anything but…" (24px container gap − 8px), so they read as one group */
+.framer-mu8mU .framer-1nc8weq > .cs-rp { margin-top: -8px; }
+
+/* dark mode: the Cursor thread (Questionnaire decision 03) had light colours hard-coded, so it stayed light */
+:root[data-theme="dark"] .framer-mu8mU .cs-thread { background: #1f1f1d; color: #f1f0ec; }
+:root[data-theme="dark"] .framer-mu8mU :is(.cs-thread__who, .cs-thread__skill) { color: #b9b8b2; }
+:root[data-theme="dark"] .framer-mu8mU .cs-thread__who::before { background: #e8e8e6; box-shadow: inset 0 0 0 4px #e8e8e6, inset 0 0 0 6px #1b1d1c; }
+:root[data-theme="dark"] .framer-mu8mU .cs-thread__skill::before { box-shadow: inset 0 0 0 5px #2563eb, inset 0 0 0 7px #1f1f1d; }
+:root[data-theme="dark"] .framer-mu8mU .cs-thread__q { background: #2c2c29; border-color: rgba(255,255,255,.14); color: #f1f0ec; }
+:root[data-theme="dark"] .framer-mu8mU .cs-thread__reply::before { border-color: #5a5a55; }
+:root[data-theme="dark"] .framer-mu8mU .cs-thread__card { background: #121312; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }

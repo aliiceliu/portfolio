@@ -642,3 +642,9 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .case-study-loc
 :root[data-theme="dark"] .pb-cf__bar { background: #3a3a37; }
 :root[data-theme="dark"] .pb-cf__bar.on { background: #6a6a65; }
 @media (max-width: 640px) { .pb-cf__steps .pb-cf__bar { width: 40px !important; } }
+/* dark mode: the outer sketch card and its inner box were the same colour (#1f1f1d), so the box disappeared.
+   Lift the inner box one step, and the pills inside it one more, mirroring light mode's white-on-grey */
+:root[data-theme="dark"] :is(.pb-sk__box, .pb-tb__box, .pb-cf__box) { background: #2a2a27; }
+:root[data-theme="dark"] :is(.pb-tb__tag, .pb-cf__chip) { background: #3a3a37; }
+:root[data-theme="dark"] .pb-cf__fade { background: linear-gradient(to bottom, rgba(42,42,39,0), #2a2a27); }
+:root[data-theme="dark"] .pb-cf__form { border-color: rgba(255,255,255,.14); }
