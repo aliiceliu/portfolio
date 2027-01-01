@@ -1,4 +1,4 @@
-/* About page (about.html): the four sticky notes and the "Design Philosophy" heading.
+/* About page (about.html): the four sticky notes and the rows below the photo strip.
    Layered over Framer's markup by class name, so it survives hydration:
    - every note is the same cream paper;
    - each note's tape (its last child) becomes a different washi tape with torn ends;
@@ -103,20 +103,59 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 5l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.7L24 34l-11.3 6 2.2-12.7-9.2-8.9 12.7-1.8z' fill='%23fff' stroke='%23fff' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M24 5l5.6 11.6 12.7 1.8-9.2 8.9 2.2 12.7L24 34l-11.3 6 2.2-12.7-9.2-8.9 12.7-1.8z' fill='%23ffcf3f' stroke='%23f0b323' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M18.5 21.5c.6-2 2-3.4 3.6-4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E");
 }
 
-/* ---------- "Design Philosophy": Playfair Display, italic and bold ---------- */
-.framer-1qjvd3r > h2,
-html.cs-modern .framer-1qjvd3r > h2,
-html.cs-modern .framer-1qjvd3r > h2[data-site-font] {
-  font-family: "Playfair Display", Georgia, serif !important;
-  font-style: italic !important;
-  font-weight: 700 !important;
-  font-size: 36px !important;
-  letter-spacing: -0.015em !important;
+/* ---------- Below the photo strip: label-and-list rows ----------
+   "Design philosophy" and "Currently loving": a quiet label on the left, the list on the right, a
+   hairline between rows. Same width as the notes above; the label moves on top on phones. */
+.about-rows {
+  --rows-ink: #1a1a1a;
+  --rows-ink-2: #6b6b69;   /* 5.3:1 on white */
+  --rows-line: rgba(0, 0, 0, .1);
+  align-self: center;
+  width: min(1080px, calc(100% - 48px));
+  margin: 40px auto 112px;
+  font-family: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  color: var(--rows-ink);
 }
+:root[data-theme="dark"] .about-rows {
+  --rows-ink: var(--c-text);
+  --rows-ink-2: var(--c-text-3);
+  --rows-line: var(--c-border);
+}
+.about-rows__row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2.6fr;
+  gap: 24px 48px;
+  padding: 36px 0;
+  border-top: 1px solid var(--rows-line);
+}
+.about-rows__row:last-child { border-bottom: 1px solid var(--rows-line); }
+.about-rows .about-rows__label,
+html.cs-modern .about-rows .about-rows__label {
+  margin: 0;
+  font: 400 17px/1.5 "Switzer", "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  color: var(--rows-ink) !important;
+}
+.about-rows__list { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+
+/* Design philosophy: a small number, the idea in bold, then one line of why */
+.about-rows__item { display: grid; grid-template-columns: 32px 1fr; align-items: baseline; }
+.about-rows__num { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--rows-ink-2); }
+.about-rows__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--rows-ink-2); }
+.about-rows__text strong { font-weight: 500; color: var(--rows-ink); }
+
+/* Currently loving: what kind of thing, then what it is (and who made it) */
+.about-rows__list--pairs { gap: 14px; }
+.about-rows__pair { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; }
+.about-rows__pair dt { font-size: 14px; color: var(--rows-ink-2); }
+.about-rows__pair dd { margin: 0; font-size: 16px; line-height: 1.5; }
+.about-rows__pair strong { font-weight: 500; color: var(--rows-ink); }
+.about-rows__by { color: var(--rows-ink-2); }
+
 @media (max-width: 809.98px) {
-  .framer-1qjvd3r > h2,
-  html.cs-modern .framer-1qjvd3r > h2,
-  html.cs-modern .framer-1qjvd3r > h2[data-site-font] { font-size: 30px !important; }
+  .about-rows { width: calc(100% - 40px); margin: 24px auto 72px; }
+  .about-rows__row { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+  .about-rows__text, .about-rows__pair dd { font-size: 15px; }
 }
 
 /* The tablet and phone versions of Out-of-Office and Education (and their wrappers) clip what sticks out;
