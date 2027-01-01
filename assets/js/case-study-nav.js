@@ -115,6 +115,16 @@
       /* The current link turns slightly heavier; each label reserves that width up front so it never re-wraps. */
       .case-study-local-nav__label { display: inline-grid; min-width: 0; }
       .case-study-local-nav__label::after { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 500; }
+      /* Back button at the top of the nav: a soft square with a return arrow */
+      .case-study-local-nav a.case-study-local-nav__back {
+        display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0; margin: 0 0 24px 4px;
+        border-radius: 12px; background: var(--case-nav-back-bg, rgba(0, 0, 0, .06)); color: var(--case-nav-back, #5c5c5a);
+        transition: background-color .2s ease, color .2s ease;
+      }
+      .case-study-local-nav a.case-study-local-nav__back:hover { background: var(--case-nav-back-bg-hover, rgba(0, 0, 0, .1)); color: var(--case-nav-current, #000); }
+      .case-study-local-nav__back svg { width: 16px; height: 16px; }
+      [data-theme="dark"] .case-study-local-nav a.case-study-local-nav__back { --case-nav-back-bg: rgba(255, 255, 255, .08); --case-nav-back-bg-hover: rgba(255, 255, 255, .14); --case-nav-back: #c9c8c2; }
+      .case-study-local-nav[data-mode="drawer"] .case-study-local-nav__back { display: none; }
       .case-study-local-nav__rail { display: none; }
       .case-study-local-nav[data-mode="drawer"] {
         top: 50% !important;
@@ -290,7 +300,19 @@
       rail.append(dot);
       return dot;
     });
-    nav.append(linkList, rail);
+    // Back: returns to the page you came from on this site (keeping its scroll), otherwise home
+    const back = document.createElement("a");
+    back.className = "case-study-local-nav__back";
+    back.href = "./index.html";
+    back.setAttribute("aria-label", "Back");
+    back.title = "Back";
+    back.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.5 3 7.5l3 3"/><path d="M3 7.5h6.5a3.5 3.5 0 0 1 0 7H8"/></svg>';
+    back.addEventListener("click", (event) => {
+      let sameSite = false;
+      try { sameSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch {}
+      if (sameSite && history.length > 1) { event.preventDefault(); history.back(); }
+    });
+    nav.append(back, linkList, rail);
     document.body.append(nav);
 
     const drawer = document.createElement("div");

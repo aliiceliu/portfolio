@@ -133,3 +133,7 @@ html.play-locked { overflow: hidden; }
 .home .play-photo__media--phone { aspect-ratio: 4 / 5; }
 .home .play-photo__media--phone .phone-clip { top: 11cqw; width: 60cqw; padding: 1.8cqw; border-radius: 9cqw; }
 .home .play-photo__media--phone .phone-clip video { border-radius: 7.4cqw; }
+/* the phone tile keeps a still under its video, so copies made while swiping (which drop videos) still show it */
+.home .play-photo__media--phone .phone-clip { display: grid; }
+.home .play-photo__media--phone .phone-clip > * { grid-area: 1 / 1; display: block; width: 100%; height: auto; aspect-ratio: 480 / 756; border-radius: 7.4cqw; object-fit: cover; }
+.home .play-photo__media--phone .phone-clip video { background: transparent; }

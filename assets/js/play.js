@@ -243,6 +243,19 @@
       stop() { video.pause(); video.classList.remove("is-playing"); },
     };
   });
+  // Phone screen recordings (video[data-clip], e.g. AutoHDR) link out instead of opening the lightbox,
+  // but follow the same rules: load on first view, and wait while the board slides or is dragged
+  for (const video of board.querySelectorAll("video[data-clip]")) {
+    previews.push({
+      a: video.closest("a"),
+      play() {
+        if (calm || sliding || dragging) return;
+        if (!video.getAttribute("src")) { video.preload = "auto"; video.src = video.dataset.src; }
+        video.play().catch(() => {});
+      },
+      stop() { video.pause(); },
+    });
+  }
   const stopPreviews = () => previews.forEach((v) => v.stop());
   // After a slide: start the previews of tiles that are mostly on screen
   const resumePreviews = () => {
