@@ -597,3 +597,48 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .case-study-loc
   .pb-tb__tag { padding: 3px 8px; font-size: 11px; }
   .pb-tb__note { font-size: 15px; }
 }
+
+/* Challenge sketch: the old Create Trigger form (Condition step), every rule stacked with "And" */
+.pb-cf__box { margin-top: 16px; padding: 28px 40px 32px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .pb-cf__box { background: var(--pb-frame); }
+.pb-cf__form { max-width: 520px; margin: 0 auto; padding: 18px 20px 6px; border: 1px solid var(--pb-line); border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); font: 400 13px/1.4 var(--pb-sans); color: var(--pb-ink); }
+.pb-cf__head { display: flex; justify-content: space-between; font-size: 15px; }
+.pb-cf__head span { color: var(--pb-ink-2); }
+.pb-cf__steps { display: flex; gap: 14px; margin: 12px 0 6px; padding-bottom: 10px; border-bottom: 1px solid var(--pb-line); font-size: 12px; color: var(--pb-ink-2); }
+.pb-cf__steps i { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 5px; border: 1px solid currentColor; border-radius: 50%; font-style: normal; font-size: 10px; }
+.pb-cf__steps .on { color: var(--pb-ink); font-weight: 500; }
+.pb-cf__row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 12px; padding: 7px 0; }
+.pb-cf__lab { color: var(--pb-ink-2); }
+.pb-cf__and { padding: 1px 5px; margin-right: 3px; border-radius: 4px; background: #fde8e8; color: #b42318; font-weight: 500; }
+.pb-cf__val { display: flex; flex-wrap: wrap; gap: 5px; }
+.pb-cf__in { display: inline-block; min-width: 90px; height: 24px; border: 1.5px solid #c4c4c0; border-radius: 4px; }
+.pb-cf__in--wide { min-width: 160px; }
+.pb-cf__chip { padding: 2px 8px; border-radius: 4px; background: #ececea; font-size: 12px; }
+.pb-cf__chk { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+.pb-cf__chk::before { content: ""; width: 11px; height: 11px; border: 1.5px solid #8a8a86; border-radius: 2px; }
+.pb-cf__fade { height: 34px; margin: 0 -20px; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff); }
+:root[data-theme="dark"] .pb-cf__fade { background: linear-gradient(to bottom, rgba(0,0,0,0), var(--pb-frame)); }
+:root[data-theme="dark"] .pb-cf__chip { background: var(--pb-soft); }
+:root[data-theme="dark"] .pb-cf__and { background: #4a1f1c; color: #ffb4ab; }
+.pb-cf__more { margin-top: 14px; font: 400 13px/1.4 var(--pb-sans); color: var(--pb-ink-2); text-align: center; }
+.pb-cf__note { margin-top: 18px; font: 400 18px/1.4 var(--pb-sans); color: var(--pb-ink); text-align: center; }
+@media (max-width: 640px) {
+  .pb-cf__box { margin-top: 12px; padding: 18px 12px 22px; }
+  .pb-cf__form { padding: 14px 12px 4px; font-size: 12px; }
+  .pb-cf__row { grid-template-columns: 1fr; gap: 4px; padding: 6px 0; }
+  .pb-cf__steps { gap: 8px; font-size: 11px; }
+  .pb-cf__in { min-width: 70px; height: 20px; } .pb-cf__in--wide { min-width: 120px; }
+  .pb-cf__note { font-size: 15px; }
+}
+/* lo-fi parts of the form: grey bars and shapes, so only the stacked And rules read as text */
+.pb-cf__bar { display: inline-block; height: 8px; border-radius: 4px; background: #dcdcd8; }
+.pb-cf__bar.on { background: #a9a9a4; }
+.pb-cf__dot { display: inline-block; flex: none; width: 14px; height: 14px; border: 1.5px solid #c4c4c0; border-radius: 50%; }
+.pb-cf__dot.on { border-color: #8a8a86; }
+.pb-cf__steps { align-items: center; gap: 8px; }
+.pb-cf__head { align-items: center; }
+.pb-cf__box2 { display: inline-block; width: 11px; height: 11px; border: 1.5px solid #c4c4c0; border-radius: 2px; }
+.pb-cf__row--lo .pb-cf__val { align-items: center; gap: 6px; }
+:root[data-theme="dark"] .pb-cf__bar { background: #3a3a37; }
+:root[data-theme="dark"] .pb-cf__bar.on { background: #6a6a65; }
+@media (max-width: 640px) { .pb-cf__steps .pb-cf__bar { width: 40px !important; } }

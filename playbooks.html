@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/playbooks.css?v=58">
+  <link rel="stylesheet" href="./assets/css/playbooks.css?v=60">
   <link rel="stylesheet" href="./assets/css/password-screen.css?v=5">
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
@@ -87,9 +87,23 @@
     </figure>
 
     <p class="pb-body"><strong>New property managers</strong> struggled most. Creating an automation meant navigating a single form with <strong>every condition and action visible at once</strong>, leaving many <strong>unsure where to start</strong>.</p>
-    <figure class="pb-fig">
-      <div class="pb-panel pb-panel--stage">
-        <video src="./assets/media/uds-old-create-trigger.mp4#t=0.1" width="704" height="854" muted loop playsinline preload="metadata" data-pb-auto aria-label="The old create form, scrolling through its fields: description, conditions and actions, all shown at once."></video>
+    <figure class="pb-fig pb-sk pb-cf">
+      <p class="pb-sk__title">The old Create Trigger form</p>
+      <div class="pb-cf__box" role="img" aria-label="A sketch of the old Create Trigger form: the surrounding fields are grey placeholders, and the readable part is a stack of rules each starting with And: status is, lead origin is, created by, and leads.">
+        <div class="pb-cf__form" aria-hidden="true">
+          <div class="pb-cf__head"><span class="pb-cf__bar" style="width:34%"></span><span class="pb-cf__bar" style="width:12px"></span></div>
+          <div class="pb-cf__steps"><span class="pb-cf__dot"></span><span class="pb-cf__bar" style="width:60px"></span><span class="pb-cf__dot on"></span><span class="pb-cf__bar on" style="width:60px"></span><span class="pb-cf__dot"></span><span class="pb-cf__bar" style="width:60px"></span></div>
+          <div class="pb-cf__row pb-cf__row--lo"><span class="pb-cf__bar" style="width:60%"></span><span class="pb-cf__val"><span class="pb-cf__box2"></span><span class="pb-cf__bar" style="width:70px"></span><span class="pb-cf__box2"></span><span class="pb-cf__bar" style="width:60px"></span></span></div>
+          <div class="pb-cf__row pb-cf__row--lo"><span class="pb-cf__bar" style="width:75%"></span><span class="pb-cf__val"><span class="pb-cf__in pb-cf__in--wide"></span></span></div>
+          <div class="pb-cf__row"><span class="pb-cf__lab"><span class="pb-cf__and">And</span>status is</span><span class="pb-cf__val"><span class="pb-cf__chip">Inquiry</span><span class="pb-cf__chip">Showing set</span><span class="pb-cf__chip">Showing completed</span><span class="pb-cf__chip">Application pending</span></span></div>
+          <div class="pb-cf__row"><span class="pb-cf__lab"><span class="pb-cf__and">And</span>lead origin is</span><span class="pb-cf__val"><span class="pb-cf__in pb-cf__in--wide"></span></span></div>
+          <div class="pb-cf__row"><span class="pb-cf__lab"><span class="pb-cf__and">And</span>created by</span><span class="pb-cf__val"><span class="pb-cf__chk">Property</span><span class="pb-cf__chk">AnyoneHome</span><span class="pb-cf__chk">Internal CC</span><span class="pb-cf__chk">AI</span></span></div>
+          <div class="pb-cf__row"><span class="pb-cf__lab"><span class="pb-cf__and">And</span>leads</span><span class="pb-cf__val"><span class="pb-cf__in"></span><span class="pb-cf__in"></span><span class="pb-cf__in"></span></span></div>
+          <div class="pb-cf__row pb-cf__row--lo"><span class="pb-cf__bar" style="width:55%"></span><span class="pb-cf__val"><span class="pb-cf__in pb-cf__in--wide"></span></span></div>
+          <div class="pb-cf__fade"></div>
+        </div>
+        <p class="pb-cf__more">+ more rules, then every action field</p>
+        <p class="pb-cf__note">Where do I start?</p>
       </div>
     </figure>
   </section>
@@ -105,7 +119,7 @@
   <!-- ============ Solution ============ -->
   <section id="pb-redesign" class="pb-sec" aria-labelledby="pb-redesign-title">
     <p class="pb-label">Solution</p>
-    <h2 class="pb-title" id="pb-redesign-title">Property managers can see what will happen before it happens</h2>
+    <h2 class="pb-title" id="pb-redesign-title">Confidence through visibility at every step</h2>
 
     <div class="pb-part pb-feat">
       <h3 class="pb-sub">A natural fit for their workflow</h3>
@@ -141,11 +155,12 @@
   <!-- ============ Iterations and key decisions ============ -->
   <section id="pb-decisions" class="pb-sec" aria-labelledby="pb-decisions-title">
     <p class="pb-label">Key decisions</p>
-    <h2 class="pb-title" id="pb-decisions-title">Showing the right thing at the right moment</h2>
+    <h2 class="pb-title" id="pb-decisions-title">Earning the user’s trust</h2>
 
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 01</p>
       <h3 class="pb-sub">How should property managers find an automation?</h3>
+      <p class="pb-body">Because this was the first page our clients landed on, it was important that they immediately understood where things were at a glance.</p>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">01</span>Simplified rows, one flat list</p>
         <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Easier to read row by row</li><li class="pb-pc__con"><span class="pb-pc__sr">Con: </span>Difficult to make sense of at scale</li></ul>
