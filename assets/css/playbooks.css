@@ -548,3 +548,52 @@ html.pb-locked #main, html.pb-locked .site-pager, html.pb-locked .case-study-loc
   #pb-challenge { padding-top: 32px; }
   #pb-challenge + .pb-sec { margin-top: 32px; }
 }
+
+/* Insights in Key decisions: more room above and below so they breathe (was 48px each side) */
+.pb-dec > .pb-insight { margin-top: 64px; margin-bottom: 0; }
+.pb-dec > .pb-insight + * { margin-top: 64px; }
+@media (max-width: 809.98px) {
+  .pb-dec > .pb-insight { margin-top: 48px; }
+  .pb-dec > .pb-insight + * { margin-top: 48px; }
+}
+
+/* Decision 02 overview: three abstract form sketches, each with a label and a one-line verdict */
+.pb-sk { padding: 24px 28px 28px; border: 1px solid var(--pb-line); border-radius: 12px; background: var(--pb-soft); }
+.pb-sk__title { font: 400 17px/1.4 var(--pb-sans); color: var(--pb-ink); }
+.pb-sk__box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; padding: 32px 20px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .pb-sk__box { background: var(--pb-frame); }
+.pb-sk__card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pb-sk__form { box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; width: 112px; height: 164px; padding: 14px 12px; border: 1px solid var(--pb-line); border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.pb-sk__f { display: block; flex: none; height: 10px; border-radius: 3px; border: 1.5px solid #8a8a86; background: #fff; }
+.pb-sk__f--opt { border-color: #d0d0cc; background: #f3f3f1; }
+.pb-sk__f--cond { border: 1.5px dashed #b8b8b4; }
+.pb-sk__more { display: block; width: 46%; height: 4px; margin-top: 4px; border-radius: 2px; background: #b8b8b4; }
+.pb-sk__label { margin-top: 20px; font: 400 13px/1.5 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-sk__verdict { margin-top: 2px; font: 400 17px/1.4 var(--pb-sans); color: var(--pb-ink); }
+@media (max-width: 809.98px) {
+  .pb-sk { padding: 16px 14px 20px; }
+  .pb-sk__title { font-size: 15px; }
+  .pb-sk__box { gap: 8px; margin-top: 12px; padding: 20px 10px 24px; }
+  .pb-sk__form { width: 100%; max-width: 88px; height: 132px; padding: 10px 9px; gap: 5px; }
+  .pb-sk__f { height: 8px; }
+  .pb-sk__label { margin-top: 12px; font-size: 11px; }
+  .pb-sk__verdict { font-size: 13px; }
+}
+
+/* Challenge: the old list as a sketch (readable codes, identical events) */
+.pb-tb__box { margin-top: 16px; padding: 28px 40px 32px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .pb-tb__box { background: var(--pb-frame); }
+.pb-tb__row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--pb-line); }
+.pb-tb__row--head { padding-top: 0; font: 400 13px/1.4 var(--pb-sans); color: var(--pb-ink-2); }
+.pb-tb__code { font: 400 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--pb-ink); overflow-wrap: anywhere; }
+.pb-tb__tag { justify-self: start; padding: 4px 12px; border-radius: 999px; background: #ececea; font: 400 13px/1.4 var(--pb-sans); color: var(--pb-ink); white-space: nowrap; }
+:root[data-theme="dark"] .pb-tb__tag { background: var(--pb-soft); }
+.pb-tb__more { margin-top: 14px; font: 400 13px/1.4 var(--pb-sans); color: var(--pb-ink-2); text-align: center; }
+.pb-tb__note { margin-top: 18px; font: 400 18px/1.4 var(--pb-sans); color: var(--pb-ink); text-align: center; }
+@media (max-width: 809.98px) {
+  .pb-tb__box { margin-top: 12px; padding: 18px 14px 22px; }
+  .pb-tb__row { gap: 10px; padding: 8px 0; }
+  .pb-tb__code { font-size: 12px; }
+  .pb-tb__tag { padding: 3px 8px; font-size: 11px; }
+  .pb-tb__note { font-size: 15px; }
+}

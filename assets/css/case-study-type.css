@@ -2408,3 +2408,132 @@ html.cs-modern .framer-mu8mU .cs-next__body { line-height: 1.6; }
   :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__label { margin: 0; font: 400 14px/1.5 var(--cs-sans); letter-spacing: 0; text-transform: none; }
   :is(.framer-Jaj3L, .framer-mu8mU) .cs-facts__value { margin: 0; font: 400 15px/1.5 var(--cs-sans); }
 }
+
+/* Questionnaire Key decisions headline → first decision */
+.framer-mu8mU .cs-it > .cs-wt__title + .cs-it__item { margin-top: 40px; }
+@media (max-width: 809.98px) { .framer-mu8mU .cs-it > .cs-wt__title + .cs-it__item { margin-top: 32px; } }
+
+/* Questionnaire Decision 01: before and after side by side in one panel, each with a short label
+   and a one-line verdict under its mock (replaces the slider) */
+.framer-mu8mU .cs-cmp { margin: 8px 0 0; padding: 24px 28px 28px; border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); text-align: left; font-family: var(--cs-sans); }
+.framer-mu8mU .cs-cmp__title { margin: 0 0 16px; font: 400 17px/1.4 var(--cs-sans); color: var(--cs-ink); }
+.framer-mu8mU .cs-cmp__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 32px 24px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .framer-mu8mU .cs-cmp__cards { background: var(--c-surface-2, #2a2926); }
+.framer-mu8mU .cs-cmp__card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.framer-mu8mU .cs-cmp__card .cs-qn { max-width: 240px; }
+.framer-mu8mU .cs-cmp__label { margin: 20px 0 0; font: 400 13px/1.5 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-mu8mU .cs-cmp__verdict { margin: 2px 0 0; font: 400 18px/1.4 var(--cs-sans); color: var(--cs-ink); }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-cmp { padding: 16px 16px 20px; }
+  .framer-mu8mU .cs-cmp__title { margin-bottom: 12px; font-size: 15px; }
+  .framer-mu8mU .cs-cmp__cards { gap: 12px; padding: 20px 12px; }
+  .framer-mu8mU .cs-cmp__label { margin-top: 14px; font-size: 11px; }
+  .framer-mu8mU .cs-cmp__verdict { font-size: 14px; }
+}
+
+/* Decision 01 sketches: a tiny page of grey lines; the words live in the label and verdict */
+.framer-mu8mU .cs-mini { box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; width: 104px; height: 136px; padding: 14px 12px; border: 1px solid var(--cs-line); border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.framer-mu8mU .cs-mini__bar { display: block; height: 4px; border-radius: 2px; background: #d9d9d6; }
+.framer-mu8mU .cs-mini--list .cs-mini__bar:nth-child(3n) { width: 80%; }
+.framer-mu8mU .cs-mini--list .cs-mini__bar:nth-child(3n+1) { width: 92%; }
+.framer-mu8mU .cs-mini__bar--bad { background: #f4b4b0; }
+.framer-mu8mU .cs-mini--groups { gap: 11px; }
+.framer-mu8mU .cs-mini__group { display: flex; flex-direction: column; gap: 4px; padding-left: 7px; border-left: 2px solid #2563eb; }
+.framer-mu8mU .cs-mini__bar--head { width: 70%; height: 5px; background: #9a9a96; }
+.framer-mu8mU .cs-mini__bar--sub { width: 88%; height: 3px; }
+.framer-mu8mU .cs-mini__bar--sub:nth-child(odd) { width: 74%; }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-mini { width: 88px; height: 116px; padding: 12px 10px; gap: 6px; }
+  .framer-mu8mU .cs-mini--groups { gap: 9px; }
+}
+/* After sketch: the group names show in place of the heading lines */
+.framer-mu8mU .cs-mini--groups { width: 132px; }
+.framer-mu8mU .cs-mini__head { display: block; font: 500 10px/1.2 var(--cs-sans); color: #3a3a38; text-align: left; white-space: nowrap; }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-mini--groups { width: 112px; }
+  .framer-mu8mU .cs-mini__head { font-size: 9px; }
+}
+
+/* Questionnaire Decision 01: the new grouping as a tree (root, three groups, their tabs) */
+.framer-mu8mU .cs-gt { --gt-line: #cfcfcc; margin: 8px 0 0; padding: 24px 28px 28px; border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); font-family: var(--cs-sans); text-align: left; }
+:root[data-theme="dark"] .framer-mu8mU .cs-gt { --gt-line: var(--c-border, #444); }
+.framer-mu8mU .cs-gt__title { margin: 0 0 16px; font: 400 17px/1.4 var(--cs-sans); color: var(--cs-ink); }
+.framer-mu8mU .cs-gt__box { padding: 32px 24px 36px; border-radius: 12px; background: #fff; text-align: center; }
+:root[data-theme="dark"] .framer-mu8mU .cs-gt__box { background: var(--c-surface-2, #2a2926); }
+.framer-mu8mU .cs-gt__pill { position: relative; z-index: 1; display: inline-block; margin: 0; padding: 8px 14px; border-radius: 999px; background: #ececea; font: 400 14px/1.3 var(--cs-sans); color: var(--cs-ink); }
+:root[data-theme="dark"] .framer-mu8mU .cs-gt__pill { background: var(--c-surface, #1f1f1d); }
+.framer-mu8mU .cs-gt__pill--group { background: var(--cs-ink) !important; color: var(--cs-surface-soft); font-weight: 500; }
+.framer-mu8mU .cs-gt__cols { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 30px 0 0; list-style: none; }
+/* root → bar → each group */
+.framer-mu8mU .cs-gt__cols::before { content: ""; position: absolute; top: 14px; left: calc((100% - 32px) / 6); right: calc((100% - 32px) / 6); height: 16px; border: 1.5px solid var(--gt-line); border-bottom: 0; border-radius: 12px 12px 0 0; }
+.framer-mu8mU .cs-gt__cols::after { content: ""; position: absolute; top: 0; left: 50%; width: 1.5px; height: 30px; background: var(--gt-line); }
+.framer-mu8mU .cs-gt__col { display: flex; flex-direction: column; align-items: center; }
+/* group → its tabs */
+.framer-mu8mU .cs-gt__subs { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; padding: 12px 0 0; list-style: none; }
+.framer-mu8mU .cs-gt__subs::before { content: ""; position: absolute; top: 0; bottom: 16px; left: 50%; width: 1.5px; background: var(--gt-line); }
+@media (max-width: 809.98px) {
+  .framer-mu8mU .cs-gt { padding: 16px 16px 20px; }
+  .framer-mu8mU .cs-gt__title { margin-bottom: 12px; font-size: 15px; }
+  .framer-mu8mU .cs-gt__box { padding: 24px 12px 28px; }
+  .framer-mu8mU .cs-gt__pill { padding: 6px 10px; font-size: 12px; }
+  .framer-mu8mU .cs-gt__cols { gap: 8px; }
+  .framer-mu8mU .cs-gt__cols::before { left: calc((100% - 16px) / 6); right: calc((100% - 16px) / 6); }
+  .framer-mu8mU .cs-gt__subs { gap: 8px; }
+}
+/* Small phones: keep the three columns like Megan's tree; labels wrap inside rounded boxes */
+@media (max-width: 559.98px) {
+  .framer-mu8mU .cs-gt__box { padding: 20px 10px 24px; }
+  .framer-mu8mU .cs-gt__cols { gap: 6px; }
+  .framer-mu8mU .cs-gt__cols::before { left: calc((100% - 12px) / 6); right: calc((100% - 12px) / 6); }
+  .framer-mu8mU .cs-gt__col .cs-gt__pill { display: block; width: 100%; box-sizing: border-box; padding: 6px 6px; border-radius: 8px; font-size: 11.5px; line-height: 1.3; }
+  .framer-mu8mU .cs-gt__subs { align-items: stretch; width: 100%; gap: 6px; }
+}
+
+/* UDS Decision 02: "What changed in the code" is folded into an accordion under the slider */
+.framer-Jaj3L .cs-note--code { margin-top: 24px; }
+.framer-Jaj3L .cs-note--code .cs-note__body { padding-bottom: 20px; }
+@media (max-width: 809.98px) { .framer-Jaj3L .cs-note--code { margin-top: 16px; } }
+
+/* UDS Decision 03: guidelines as two sketch cards (prose vs YAML), each with a label and a verdict */
+.framer-Jaj3L .cs-sk { box-sizing: border-box; width: 100%; margin: 24px 0 0; padding: 24px 28px 28px; border: 1px solid var(--cs-line); border-radius: 12px; background: var(--cs-surface-soft); font-family: var(--cs-sans); text-align: left; }
+.framer-Jaj3L .cs-sk__title { margin: 0 0 16px; font: 400 17px/1.4 var(--cs-sans); color: var(--cs-ink); }
+.framer-Jaj3L .cs-sk__box { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 32px 24px; border-radius: 12px; background: #fff; }
+:root[data-theme="dark"] .framer-Jaj3L .cs-sk__box { background: var(--c-surface-2, #2a2926); }
+.framer-Jaj3L .cs-sk__card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.framer-Jaj3L .cs-sk__page { box-sizing: border-box; display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 200px; height: 150px; padding: 16px; border: 1px solid var(--cs-line); border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); text-align: left; }
+.framer-Jaj3L .cs-sk__bar { display: block; height: 5px; border-radius: 3px; background: #dcdcd8; }
+.framer-Jaj3L .cs-sk__bar--head { width: 40%; height: 6px; margin-top: 4px; background: #a3a39f; }
+.framer-Jaj3L .cs-sk__bar--head:first-child { margin-top: 0; }
+.framer-Jaj3L .cs-sk__bar--short { width: 62%; }
+.framer-Jaj3L .cs-sk__bar--vague { background: #f4b4b0; }
+.framer-Jaj3L .cs-sk__page--yaml { justify-content: center; gap: 8px; font: 400 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: #3a3a38; }
+.framer-Jaj3L .cs-sk__y { display: block; white-space: pre; }
+.framer-Jaj3L .cs-sk__k { color: #1a1a1a; font-weight: 600; }
+.framer-Jaj3L .cs-sk__v { color: #57534e; }
+.framer-Jaj3L .cs-sk__label { margin: 20px 0 0; font: 400 13px/1.5 var(--cs-sans); color: var(--cs-ink-2); }
+.framer-Jaj3L .cs-sk__verdict { margin: 2px 0 0; font: 400 18px/1.4 var(--cs-sans); color: var(--cs-ink); }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-sk { margin-top: 18px; padding: 16px 14px 20px; }
+  .framer-Jaj3L .cs-sk__title { margin-bottom: 12px; font-size: 15px; }
+  .framer-Jaj3L .cs-sk__box { gap: 10px; padding: 20px 10px 24px; }
+  .framer-Jaj3L .cs-sk__page { height: 120px; padding: 10px; gap: 6px; }
+  .framer-Jaj3L .cs-sk__page--yaml { font-size: 9.5px; gap: 6px; }
+  .framer-Jaj3L .cs-sk__bar { height: 4px; }
+  .framer-Jaj3L .cs-sk__label { margin-top: 12px; font-size: 11px; }
+  .framer-Jaj3L .cs-sk__verdict { font-size: 14px; }
+}
+@media (max-width: 559.98px) {
+  .framer-Jaj3L .cs-sk__page { height: auto; min-height: 120px; }
+  .framer-Jaj3L .cs-sk__page--yaml { font-size: 9px; }
+  .framer-Jaj3L .cs-sk__y { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
+
+/* UDS Decision 03 slider, before side: the guidelines as a sketch, with the vague phrases highlighted */
+.framer-Jaj3L .cs-ba__panel .cs-sk__page { max-width: none; height: auto; gap: 9px; padding: 20px; }
+.framer-Jaj3L .cs-sk__row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.framer-Jaj3L .cs-sk__bar--grow { flex: 1 1 24px; min-width: 16px; }
+.framer-Jaj3L .cs-sk__mark { flex: none; padding: 2px 6px; border-radius: 4px; background: #fde8e8; color: #b42318; font: 500 12px/1.3 var(--cs-sans); white-space: nowrap; }
+@media (max-width: 809.98px) {
+  .framer-Jaj3L .cs-ba__panel .cs-sk__page { gap: 6px; padding: 10px; }
+  .framer-Jaj3L .cs-sk__mark { padding: 1px 4px; font-size: 9px; white-space: normal; }
+}

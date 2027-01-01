@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
   <link rel="stylesheet" href="./assets/css/home.css?v=12">
-  <link rel="stylesheet" href="./assets/css/playbooks.css?v=55">
+  <link rel="stylesheet" href="./assets/css/playbooks.css?v=58">
   <link rel="stylesheet" href="./assets/css/password-screen.css?v=5">
   <!-- Locked on every load, like the other protected case studies -->
   <script>document.documentElement.classList.add("pb-locked")</script>
@@ -72,11 +72,18 @@
     <h2 class="pb-title" id="pb-problem-title">Property managers couldn't tell what their leads would receive</h2>
     <p class="pb-body">Automations had <strong>cryptic names</strong> like TRI-T1732-48557097, and many looked <strong>nearly identical</strong>. In <strong>one long list</strong>, there was little to help property managers distinguish between them.</p>
 
-    <figure class="pb-fig">
-      <div class="pb-shot">
-        <img src="./assets/media/uds-old-playbooks-list.png" width="1140" height="520" alt="The old lead automation interface: a flat table of automations named with system codes like TRI-T1732-48557097, every row showing the same automation event, Unit Availability.">
+    <figure class="pb-fig pb-sk pb-tb">
+      <p class="pb-sk__title">The old automation list</p>
+      <div class="pb-tb__box" role="img" aria-label="A flat list of automations with codes like TRI-T1732-48557097, every row showing the same event, Unit availability, followed by dozens more rows.">
+        <div class="pb-tb__row pb-tb__row--head"><span>Automation</span><span>Event</span></div>
+          <div class="pb-tb__row"><span class="pb-tb__code">TRI-T1732-48557097</span><span class="pb-tb__tag">Unit availability</span></div>
+          <div class="pb-tb__row"><span class="pb-tb__code">TRI-T1732-48557112</span><span class="pb-tb__tag">Unit availability</span></div>
+          <div class="pb-tb__row"><span class="pb-tb__code">TRI-T1733-48557098</span><span class="pb-tb__tag">Unit availability</span></div>
+          <div class="pb-tb__row"><span class="pb-tb__code">TRI-T1732-48557105</span><span class="pb-tb__tag">Unit availability</span></div>
+          <div class="pb-tb__row"><span class="pb-tb__code">TRI-T1734-48557097</span><span class="pb-tb__tag">Unit availability</span></div>
+        <p class="pb-tb__more">+ dozens more, in one flat list</p>
+        <p class="pb-tb__note">Which one is which?</p>
       </div>
-      <figcaption class="pb-caption">One flat list, with no order or stages</figcaption>
     </figure>
 
     <p class="pb-body"><strong>New property managers</strong> struggled most. Creating an automation meant navigating a single form with <strong>every condition and action visible at once</strong>, leaving many <strong>unsure where to start</strong>.</p>
@@ -85,27 +92,6 @@
         <video src="./assets/media/uds-old-create-trigger.mp4#t=0.1" width="704" height="854" muted loop playsinline preload="metadata" data-pb-auto aria-label="The old create form, scrolling through its fields: description, conditions and actions, all shown at once."></video>
       </div>
     </figure>
-
-    <div class="pb-group">
-      <span class="pb-label">The property manager's journey</span>
-      <figure class="pb-fig">
-        <div class="pb-panel pb-j">
-          <svg class="pb-j__chart" viewBox="0 0 800 230" aria-hidden="true">
-            <defs><marker id="pbj-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="pb-j__arrow" d="M0 0 L10 5 L0 10 z"/></marker></defs>
-            <path class="pb-j__loop" d="M700 184 V 40 Q700 16 676 16 H 124 Q100 16 100 40 V 50" marker-end="url(#pbj-arrow)"/>
-            <path class="pb-j__curve" d="M100 66 C 200 66, 200 116, 300 116 S 400 160, 500 160 S 600 200, 700 200"/>
-            <circle class="pb-j__dot" cx="100" cy="66" r="8"/><circle class="pb-j__dot" cx="300" cy="116" r="8"/><circle class="pb-j__dot" cx="500" cy="160" r="8"/><circle class="pb-j__dot" cx="700" cy="200" r="8"/>
-          </svg>
-          <ol class="pb-j__steps">
-            <li><b>Opens the automation list</b><span>Overwhelmed</span></li>
-            <li><b>Tries to create an automation</b><span>Frustrated</span></li>
-            <li><b>Doesn't know where to begin</b><span>Lost</span></li>
-            <li><b>Needs training or asks the Admin team</b><span>Dependent</span></li>
-          </ol>
-          <p class="pb-j__loopnote"><span aria-hidden="true">↺</span> Then the next automation starts the same confusion again.</p>
-        </div>
-      </figure>
-    </div>
   </section>
 
   <!-- ============ How might we ============ -->
@@ -143,7 +129,7 @@
 
     <div class="pb-part pb-feat">
       <h3 class="pb-sub">Preview impact</h3>
-      <p class="pb-body">Property managers see how a new automation fits with the rest of its stage, so they <strong>save with confidence</strong>. If it clashes with another one, the preview suggests a fix.</p>
+      <p class="pb-body">Property managers see how a new automation fits with the rest of its stage, so they <strong>save with confidence</strong>.</p>
       <figure class="pb-fig">
         <div class="pb-shot">
           <video src="./assets/media/pb-preview.mp4?v=5" poster="./assets/media/pb-preview-poster.jpg?v=5" width="1600" height="716" muted loop playsinline preload="none" data-pb-auto aria-label="Preview impact: a same-day conflict with Send email, the suggested fix to move this automation to Day 26, saving, and the confirmation Moved to Day 26."></video>
@@ -195,11 +181,10 @@
       <div class="pb-hmw pb-insight">
         <p class="pb-insight__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span class="pb-insight__sr">Insight</span></p>
         <p class="pb-insight__text">Shorter wasn't the same as simpler.</p>
-        <p class="pb-insight__body">Even with conditional fields hidden, optional and required questions still competed for attention on one screen.</p>
       </div>
       <div class="pb-opt">
-        <p class="pb-opt__title"><span class="pb-opt__num">02</span>Only required fields shown</p>
-        <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Shorter form</li><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Fewer elements competing for attention</li></ul>
+        <p class="pb-opt__title"><span class="pb-opt__num">02</span>Only required fields shown on load</p>
+        <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Necessary elements prioritized</li><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Less overwhelming</li></ul>
         <figure class="pb-fig">
           <div class="pb-still"><video src="./assets/media/pb-dec-optional-fields.mp4?v=1" width="574" height="704" muted loop playsinline preload="metadata" data-pb-auto aria-label="Final: the Create Trigger flyout shows only required fields, with optional fields tucked away until opened."></video></div>
         </figure>
@@ -209,7 +194,7 @@
     <div class="pb-part pb-dec">
       <p class="pb-label">Decision 03</p>
       <h3 class="pb-sub">What should the preview tell property managers?</h3>
-      <p class="pb-body">Before saving an automation, a property manager's questions are simple. What else runs at this stage, and will this clash with it?</p>
+      <p class="pb-body">Before saving an automation, a property manager's questions are simple. <strong>What else runs at this stage, and will this clash with it?</strong></p>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">01</span>Stats for the whole stage</p>
         <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Comprehensive overview</li><li class="pb-pc__con"><span class="pb-pc__sr">Con: </span>Have to identify the issue on their own</li></ul>
@@ -230,7 +215,7 @@
       </div>
       <div class="pb-opt">
         <p class="pb-opt__title"><span class="pb-opt__num">03</span>A clear conflict, with a suggested fix</p>
-        <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Clearly labeled conflict</li><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Suggested CTA resolves the issue without changing context</li></ul>
+        <ul class="pb-pc"><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Clearly labeled conflict</li><li class="pb-pc__pro"><span class="pb-pc__sr">Pro: </span>Offers a fix without leaving the preview</li></ul>
         <figure class="pb-fig">
           <div class="pb-still"><img src="./assets/media/pb-dec-preview-final.jpg" width="760" height="800" loading="lazy" alt="Final: Preview impact names the same-day conflict with Send email and suggests moving this automation to Day 26, or keeping it as is."></div>
         </figure>
