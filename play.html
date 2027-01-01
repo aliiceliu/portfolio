@@ -28,9 +28,9 @@
   <link rel="stylesheet" href="./assets/css/delight.css?v=7">
   <link rel="stylesheet" href="./assets/css/mascot.css?v=4">
   <link id="mc-fonts" rel="stylesheet" href="./assets/css/css2-c99fb2e8.css">
-  <link rel="stylesheet" href="./assets/css/home.css?v=12">
+  <link rel="stylesheet" href="./assets/css/home.css?v=13">
   <link rel="stylesheet" href="./assets/css/explorations.css?v=20">
-  <link rel="stylesheet" href="./assets/css/play.css?v=18">
+  <link rel="stylesheet" href="./assets/css/play.css?v=20">
   <!-- Photos fade in as each one arrives instead of drawing in strips. Runs before the body, so it sees every photo load. -->
   <script>(()=>{const d=document,mark=(e)=>{const t=e.target;if(t.tagName==="IMG")t.classList.add("is-in");};d.documentElement.classList.add("pl-fade");d.addEventListener("load",mark,true);d.addEventListener("error",mark,true);addEventListener("load",()=>d.querySelectorAll(".play-photo__media img").forEach((i)=>{if(i.complete&&i.naturalWidth)i.classList.add("is-in");}));})();</script>
   <script defer src="./assets/js/site-navigation.js?v=54"></script>
@@ -39,6 +39,7 @@
   <script type="module" src="./assets/js/mascot-mount.js?v=1"></script>
   <script defer src="./assets/js/explorations.js?v=30"></script>
   <script defer src="./assets/js/play.js?v=17"></script>
+  <script defer src="./assets/js/phone-clips.js?v=1"></script>
 </head>
 <body>
 <div data-site-nav-source></div>
@@ -58,9 +59,9 @@
   <ul class="play-board" aria-label="Things I make">
     <li class="is-key" data-kind="build" data-exploration="asawa-weave" data-tab="AI tinkering"></li>
 
-    <li data-kind="build">
+    <li class="is-key" data-kind="build">
       <a class="folder play-photo" href="https://autohdr-website-final-bounty.vercel.app/#/tools" target="_blank" rel="noopener">
-        <span class="play-photo__media"><img src="./assets/media/explorations/autohdr-preview.jpg?v=1" width="1600" height="1000" alt="AutoHDR tools page: a dark sidebar with Feed and Leaderboard, and rows of real estate photo and video styles" loading="eager" decoding="async"></span>
+        <span class="play-photo__media play-photo__media--phone"><span class="phone-clip"><video data-clip src="./assets/media/explorations/autohdr-flow.mp4?v=1" poster="./assets/media/explorations/autohdr-flow-poster.jpg?v=1" muted loop playsinline preload="none" aria-label="Screen recording of the AutoHDR redesign on a phone: uploading photos, picking a style, posting to the feed, and giving kudos"></video></span></span>
         <span class="play-photo__caption" data-meta="Live site ↗︎">Redesigning a photo app for real estate photographers<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"> (opens live site in a new tab)</span></span>
       </a>
     </li>

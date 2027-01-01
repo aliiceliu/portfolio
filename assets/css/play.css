@@ -128,3 +128,8 @@ html.play-locked { overflow: hidden; }
   .home .play-board a.folder:hover :is(img, video) { transform: none; }
   .play-lb[open] { animation: none; }
 }
+.home .play-photo__media--phone { aspect-ratio: 16 / 10; background: var(--cover-bg); container-type: inline-size; }
+/* the phone tile is portrait, so it sits with the tall tiles in the grid */
+.home .play-photo__media--phone { aspect-ratio: 4 / 5; }
+.home .play-photo__media--phone .phone-clip { top: 11cqw; width: 60cqw; padding: 1.8cqw; border-radius: 9cqw; }
+.home .play-photo__media--phone .phone-clip video { border-radius: 7.4cqw; }

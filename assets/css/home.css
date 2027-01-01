@@ -266,3 +266,15 @@ body { color: var(--home-ink); font: 400 16px/1.6 var(--home-sans); -webkit-font
 .mc-cat img, .mascot-layer { will-change: transform; }
 /* home.js adds .is-offscreen when the hero or a folder is scrolled out of view. */
 .home .is-offscreen, .home .is-offscreen *, .home .is-offscreen *::before, .home .is-offscreen *::after { animation-play-state: paused !important; }
+
+/* One neutral panel behind every cover (home boards and strip, Play phone tile) */
+:root { --cover-bg: #eeeeec; }
+:root[data-theme="dark"] { --cover-bg: #222220; }
+
+/* A phone screen recording on a card: a bezel centred on the neutral panel.
+   Sized in cqw, so the card it sits in needs container-type: inline-size. */
+.phone-clip { position: absolute; left: 50%; top: 5cqw; translate: -50% 0; width: 33cqw; padding: 1cqw; border-radius: 5.2cqw; background: #141416; box-shadow: inset 0 0 0 .25cqw #2c2d31, 0 3cqw 6cqw -2.5cqw rgba(20, 20, 30, .35); transition: scale .6s cubic-bezier(.22, 1, .36, 1); }
+.phone-clip video { display: block; width: 100%; height: auto; aspect-ratio: 480 / 756; border-radius: 4.2cqw; background: #000; object-fit: cover; }
+:root[data-theme="dark"] .phone-clip { box-shadow: 0 0 0 1.5px #55585f, inset 0 0 0 .25cqw #33363c, 0 3cqw 6cqw -2cqw rgba(0, 0, 0, .6); }
+a:hover .phone-clip { scale: 1.02; }
+@media (prefers-reduced-motion: reduce) { .phone-clip { transition: none; } }

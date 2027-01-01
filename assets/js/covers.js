@@ -76,14 +76,20 @@
     async shelf(cover, alive) {
       const steps = [...cover.querySelectorAll("[data-s]")], tool = cover.querySelector(".sl__tool"), label = tool.querySelector("span:last-child"), add = cover.querySelector("[data-add]"), tap = cover.querySelector(".tap");
       const show = n => steps.filter(s => s.dataset.s == n).forEach(s => s.classList.add("in"));
+      const msgs = cover.querySelector(".ph__msgs");
+      const fit = () => {   // the phone runs off the card's bottom: scroll the chat so the button stays in view
+        const c = cover.getBoundingClientRect(), now = new DOMMatrix(getComputedStyle(msgs).transform).m42;
+        const over = add.getBoundingClientRect().bottom - now - (c.bottom - c.width * .05);
+        msgs.style.transform = `translateY(${Math.min(0, -over)}px)`;
+      };
       const touch = el => { const c = cover.getBoundingClientRect(), r = el.getBoundingClientRect(); tap.style.transform = `translate(${r.left - c.left + r.width * .5}px, ${r.top - c.top + r.height * .55}px)`; };
       while (alive()) {
-        steps.forEach(s => s.classList.remove("in")); tool.classList.remove("done"); add.classList.remove("done"); add.textContent = "Add to Thursday"; label.textContent = "Reading your pantry"; tap.style.opacity = 0;
+        msgs.style.transform = ""; steps.forEach(s => s.classList.remove("in")); tool.classList.remove("done"); add.classList.remove("done"); add.textContent = "Add to Thursday"; label.textContent = "Reading your pantry"; tap.style.opacity = 0;
         await wait(700); show(1);
         await wait(900); show(2);
         await wait(1300); tool.classList.add("done"); label.textContent = "Checked your pantry · 24 items";
         await wait(500); show(3);
-        await wait(500); show(4);
+        await wait(500); show(4); fit();
         await wait(500); show(5);
         await wait(700); if (!alive()) return;
         touch(add); await wait(60); tap.style.opacity = 1; await wait(450);
@@ -100,6 +106,24 @@
       const add = q(".pbx-new"), peek = q(".pbx-peek"), box = q(".pbx"), fix = q("[data-fix]"), save = q("[data-save]"), label = save.querySelector("span:last-child"), done = q(".pbx__done span"), row = q(".pbx-added");
       const stage = (name) => { cover.classList.toggle("s-panel", name === "panel"); cover.classList.toggle("s-preview", name === "preview"); };
       const reset = () => { stage(""); box.classList.remove("saved"); fix.classList.remove("on"); save.classList.remove("busy"); label.textContent = "Save changes"; row.classList.remove("in", "settled"); };
+      // data-frame="modal": the cover shows only the Preview impact modal, so skip the table and panel steps
+      if (cover.dataset.frame === "modal") {
+        stage("preview"); reset(); stage("preview");
+        while (alive()) {
+          await wait(900);
+          point(cover, fix, .3, .55); await wait(650); if (!alive()) return;
+          await click(cover); fix.classList.add("on"); await wait(600);
+          point(cover, save, .5, .6); await wait(600); if (!alive()) return;
+          save.classList.add("press"); await click(cover); save.classList.remove("press");
+          save.classList.add("busy"); label.textContent = "Moving…";
+          await wait(1100); if (!alive()) return;
+          box.classList.add("saved"); await wait(500);
+          point(cover, done, .5, .6); await wait(1000); if (!alive()) return;
+          await click(cover); await wait(250);
+          reset(); stage("preview");
+        }
+        return;
+      }
       reset();
       while (alive()) {
         await wait(1000);
@@ -129,7 +153,7 @@
     if (still) {   // finished state, no motion
       if (kind === "onb") { const o = cover.querySelectorAll("[data-open] span"), e = cover.querySelectorAll("[data-ex] span"); o[3].classList.remove("on"); e[3].classList.add("on"); cover.querySelector("[data-thu]").classList.add("in"); cover.querySelector("[data-from] .ob__v").innerHTML = "12 : 00 <b>PM</b>"; cover.querySelector(".ob__check").classList.add("on");  const ob = cover.querySelector(".ob"), sv = cover.querySelector("[data-save]"), c = cover.getBoundingClientRect(); ob.style.transition = "none"; ob.style.transform = `translateY(${Math.min(0, -(sv.getBoundingClientRect().bottom - (c.bottom - c.width * .07)))}px)`; }
       if (kind === "pb") { cover.classList.add("s-preview"); cover.querySelector("[data-fix]").classList.add("on"); }
-      if (kind === "shelf") { cover.querySelectorAll("[data-s]").forEach(s => s.classList.add("in")); cover.querySelector(".sl__tool").classList.add("done"); cover.querySelector(".sl__tool span:last-child").textContent = "Checked your pantry · 24 items"; }
+      if (kind === "shelf") { cover.querySelectorAll("[data-s]").forEach(s => s.classList.add("in")); cover.querySelector(".sl__tool").classList.add("done"); cover.querySelector(".sl__tool span:last-child").textContent = "Checked your pantry · 24 items";  const m = cover.querySelector(".ph__msgs"), b = cover.querySelector("[data-add]"), c = cover.getBoundingClientRect(); m.style.transform = `translateY(${Math.min(0, -(b.getBoundingClientRect().bottom - (c.bottom - c.width * .05)))}px)`; }
       return;
     }
     // One loop at a time: a running loop keeps going while the cover stays on screen,

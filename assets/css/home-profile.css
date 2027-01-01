@@ -160,3 +160,44 @@ a.board[href]:focus-visible { outline: 2px solid var(--home-ink); outline-offset
 /* Desktop only: touch screens have no hover, so the label never shows there */
 @media (hover: hover) and (pointer: fine) { a.board:hover .hp-live { opacity: 1; } }
 a.board:focus-visible .hp-live { opacity: 1; }
+.board .cover--phone { background: var(--cover-bg); }
+
+/* Selected work: a staggered two-column grid. Short and tall covers alternate, so each column pairs one of each */
+.hp-boards { display: block; columns: 2; column-gap: 20px; }
+.hp-boards > li { break-inside: avoid; margin: 0 0 32px; }
+.hp-boards .cover { aspect-ratio: 16 / 9; }
+.hp-boards .cover.c-pb, .hp-boards .cover.c-onb { aspect-ratio: 4 / 3.3; }
+.hp-boards .cover, .hp-strip .cover { border-radius: 0; box-shadow: none !important; outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
+[data-theme="dark"] .hp-boards .cover, [data-theme="dark"] .hp-strip .cover { outline-color: rgba(255,255,255,.1); }
+.hp-boards .lock { border-radius: 6px; }
+/* caption row: black title, grey company, status as plain text */
+.board .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 12px 0 0; }
+.board .cap h3 { margin: 0; font: 500 15px/1.35 var(--home-sans); letter-spacing: 0; color: var(--home-ink); }
+.board .cap .co { font-weight: 400; color: var(--home-ink-2); }
+.board .cap__s { flex: none; font: 400 15px/1.35 var(--home-sans); color: var(--home-ink-2); }
+.board .cap__co { display: none; }   /* phones: the company moves down next to the status */
+.hp-boards .desc { display: none; }
+.hp-strip h3 { font: 500 15px/1.35 var(--home-sans); color: var(--home-ink); margin: 12px 0 0; }
+.hp-strip .desc { display: none; }
+/* hover: the description shows over the bottom of the cover only; the band behind the text is dark enough
+   for white text at 4.5:1+ even over a white screenshot, and fades out above it */
+.cover-desc { position: absolute; inset: 0; z-index: 6; display: flex; align-items: flex-end; padding: 24px; background: linear-gradient(to top, rgba(10,10,12,.86) 0, rgba(10,10,12,.82) 150px, rgba(10,10,12,0) 250px); color: #fff; font: 400 16px/1.45 var(--home-sans); text-shadow: 0 1px 2px rgba(0,0,0,.25); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.cover-desc > span { max-width: 34ch; }
+@media (hover: hover) and (pointer: fine) { .board:hover .cover-desc { opacity: 1; } }
+a.board:focus-visible .cover-desc { opacity: 1; }
+/* touch screens can't hover: the description shows under the caption instead */
+@media (hover: none), (pointer: coarse) { .cover-desc { display: none; } .hp-boards .desc { display: block; margin: 6px 0 0; } }
+@media (prefers-reduced-motion: reduce) { .cover-desc { transition: none; } }
+@media (max-width: 760px) {
+  .hp-boards { columns: auto; display: flex; flex-direction: column; gap: 36px; }   /* one column keeps the case-study order */
+  .hp-boards > li { margin: 0; }
+  .hp-boards > li:has(.c-pb) { order: 1; } .hp-boards > li:has(.c-onb) { order: 2; } .hp-boards > li:has(.c-shelf) { order: 3; }
+  /* title, then description, then "Company · Status" on its own line, so nothing crowds the title */
+  .hp-boards .board { display: flex; flex-direction: column; }
+  .hp-boards .board .cap { display: contents; }
+  .hp-boards .board .cap h3 { order: 1; margin-top: 12px; }
+  .hp-boards .board .desc { order: 2; }
+  .hp-boards .board .cap__s { order: 3; margin-top: 6px; font-size: 14px; }
+  .hp-boards .board .cap h3 .co { display: none; }
+  .hp-boards .board .cap__co { display: inline; }
+}

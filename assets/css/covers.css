@@ -253,3 +253,23 @@ a.board:hover .ud, a.board:hover .ob, a.board:hover .rp__mark { scale: 1.02; }
 .hp-boards .pbx.saved .pbx__done { opacity: 1; }
 a.board:hover .pbx-app { scale: 1.02; }
 @media (prefers-reduced-motion: reduce) { .hp-boards .pbx__spin { animation: none; } }
+
+/* Simplified palette: two flat neutrals, alternating across the staggered grid (light and dark) */
+.hp-boards { --fill-a: #f7f6f3; --fill-b: #ececec; }
+[data-theme="dark"] .hp-boards { --fill-a: #1e1e1c; --fill-b: #262624; }
+.hp-boards .cover.c-uds, .hp-boards .cover.c-shelf, [data-theme="dark"] .hp-boards .cover.c-uds, [data-theme="dark"] .hp-boards .cover.c-shelf { --tint: var(--fill-a); }
+.hp-boards .cover.c-pb, .hp-boards .cover.c-onb, [data-theme="dark"] .hp-boards .cover.c-pb, [data-theme="dark"] .hp-boards .cover.c-onb { --tint: var(--fill-b); }
+
+/* Framings: each cover is framed differently, so the four don't read alike */
+/* Design system: the dashboard, centred with space on all sides */
+.hp-boards .c-uds .ud { left: 0; right: 0; top: 0; bottom: 0; scale: .8; transform-origin: 50% 50%; }
+.hp-boards a.board:hover .c-uds .ud { scale: .82; }
+/* Playbooks (data-frame="modal"): just the Preview impact modal, floating on empty grey */
+.hp-boards .c-pb[data-frame="modal"] .pbx-app { display: none; }
+.hp-boards .c-pb[data-frame="modal"] .pbx { opacity: 1; width: 62cqw; top: 50%; transform: translate(-50%, -50%) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 4cqw 8cqw -3cqw rgba(0,0,0,.45); }
+.hp-boards .c-pb[data-frame="modal"]:not(.s-preview) .cursor { opacity: 0; }
+/* Questionnaire: the whole form, smaller and centred, so the day chips read as the focus */
+.hp-boards .c-onb .ob { left: 12cqw; right: 12cqw; top: 5cqw; scale: .84; transform-origin: 50% 0; }
+.hp-boards a.board:hover .c-onb .ob { scale: .86; }
+/* Shelf Life: the chat scrolls up (covers.js) so the last button stays inside the card */
+.hp-boards .ph__msgs { transition: transform .7s var(--ease); }
